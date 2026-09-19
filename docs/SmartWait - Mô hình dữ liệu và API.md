@@ -151,7 +151,7 @@ Các giá trị sau được tính khi đọc, theo quy tắc ở tài liệu lu
 
 ## 2. Danh sách API
 
-Tất cả route có tiền tố `/api`. Body và response là JSON, trường theo kiểu camelCase.
+Tất cả route có tiền tố `/api`. Body và response là JSON, trường theo kiểu camelCase. Quy ước response và mã lỗi: tài liệu "SmartWait - Quy ước response API".
 
 ### Bệnh nhân (S01–S03)
 
@@ -199,18 +199,7 @@ Tất cả route có tiền tố `/api`. Body và response là JSON, trường t
 
 ### Lỗi
 
-Response lỗi có dạng `{ "error": { "code": "...", "message": "..." } }`.
-
-| Mã | HTTP | Khi nào |
-|---|---|---|
-| `INVALID_REQUEST` | 400 | Body hoặc tham số không hợp lệ |
-| `ORDER_NOT_FOUND` | 404 | Mã phiếu không tồn tại trong HIS |
-| `ROOM_NOT_FOUND` | 404 | Mã phòng không tồn tại |
-| `TICKET_NOT_FOUND` | 404 | Lượt không tồn tại hoặc không thuộc phiếu |
-| `INVALID_TRANSITION` | 409 | Chuyển trạng thái không hợp lệ, ví dụ hoàn tất lượt đang `WAITING` |
-| `ROOM_BUSY` | 409 | Gọi tiếp khi phòng còn lượt `CALLED` |
-
-Gọi tiếp khi không có lượt nào sẵn sàng không phải lỗi: response trả `current: null`.
+Dạng response lỗi, danh sách mã lỗi và các quy ước response khác: xem tài liệu "SmartWait - Quy ước response API".
 
 ## 3. Cập nhật thời gian thực
 

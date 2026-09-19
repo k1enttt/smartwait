@@ -64,6 +64,8 @@ export interface RoomQueueSnapshot {
 }
 
 export type ErrorCode =
+  | 'INTERNAL'
+  | 'NOT_FOUND'
   | 'INVALID_REQUEST'
   | 'ORDER_NOT_FOUND'
   | 'ROOM_NOT_FOUND'

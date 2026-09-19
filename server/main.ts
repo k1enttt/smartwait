@@ -5,12 +5,19 @@ import * as store from './store.ts'
 
 const app = Fastify({ logger: true })
 
-app.setErrorHandler((err: FastifyError, _req, reply) => {
-  if (err instanceof store.ApiFail)
-    return reply.code(err.statusCode).send({ error: { code: err.code, message: err.message } } satisfies ApiError)
-  if (err.validation)
-    return reply.code(400).send({ error: { code: 'INVALID_REQUEST', message: err.message } } satisfies ApiError)
-  reply.send(err)
+const fail = (code: ApiError['error']['code'], message: string): ApiError => ({ error: { code, message } })
+
+app.setErrorHandler((err: FastifyError, req, reply) => {
+  if (err instanceof store.ApiFail) return reply.code(err.statusCode).send(fail(err.code, err.message))
+  // Lỗi 4xx của Fastify: sai schema, JSON hỏng, sai Content-Type...
+  if (err.statusCode && err.statusCode < 500)
+    return reply.code(err.statusCode).send(fail('INVALID_REQUEST', err.message))
+  req.log.error(err)
+  reply.code(500).send(fail('INTERNAL', 'Lỗi máy chủ, vui lòng thử lại'))
+})
+
+app.setNotFoundHandler((req, reply) => {
+  reply.code(404).send(fail('NOT_FOUND', `Không có đường dẫn ${req.method} ${req.url}`))
 })
 
 type OrderParams = { Params: { orderCode: string } }
