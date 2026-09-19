@@ -1,6 +1,6 @@
 # SmartWait – Quy ước response API
 
-> Áp dụng cho mọi route `/api/*`. Danh sách route ở tài liệu "SmartWait - Mô hình dữ liệu và API". Kiểu dữ liệu nằm trong `core/types.ts`, đó là nguồn chính xác nhất; tài liệu này và code phải khớp nhau.
+> Áp dụng cho mọi route `/api/*`. Danh sách route và kiểu response thành công của từng route: cột "Response" trong mục 2 tài liệu "SmartWait - Mô hình dữ liệu và API". Kiểu dữ liệu nằm trong `core/types.ts`, đó là nguồn chính xác nhất; tài liệu này và code phải khớp nhau.
 
 ## 1. Quy tắc chung
 
@@ -9,7 +9,7 @@
 | 1 | Body gửi lên và trả về là JSON, tên trường theo camelCase | `orderCode`, `peopleAhead` |
 | 2 | **Thành công**: mã HTTP 2xx, body là **chính dữ liệu**, không bọc trong `{ data: ... }` | `GET /api/journeys/CD-0001` trả thẳng `JourneySnapshot` |
 | 3 | **Thao tác ghi** trả về dữ liệu mới của thứ vừa bị thay đổi, để màn hình cập nhật ngay không cần gọi lại | `POST /api/rooms/:roomCode/call-next` trả `RoomQueueSnapshot` của phòng đó |
-| 4 | Thao tác không gắn với dữ liệu cụ thể trả `{ "ok": true }` | `GET /api/health`, `POST /api/reset` |
+| 4 | Thao tác không gắn với dữ liệu cụ thể trả `{ "ok": true }` (kiểu `OkResponse`) | `GET /api/health`, `POST /api/simulation/reset` |
 | 5 | Trường không có giá trị vẫn có mặt, gán `null`. Không bỏ trường | `"current": null`, `"estimatedStartAt": null` |
 | 6 | Thời gian dạng ISO 8601 có múi giờ | `"2026-09-21T08:00:00+07:00"` |
 | 7 | **Lỗi**: mã HTTP 4xx hoặc 5xx, body luôn có dạng `{ "error": { "code", "message" } }` | Xem mục 2 |
@@ -84,7 +84,7 @@ const journey = (await res.json()) as JourneySnapshot
 
 ## 6. Kiểm tra trước khi merge route mới
 
-- [ ] Response thành công đúng kiểu trong `core/types.ts`, không bọc thêm lớp.
+- [ ] Response thành công đúng kiểu trong `core/types.ts`, không bọc thêm lớp, và đã ghi vào cột "Response" của tài liệu API.
 - [ ] Mọi lỗi đi qua `ApiFail` hoặc schema, không có response lỗi tự chế.
 - [ ] Mã lỗi mới (nếu có) đã thêm vào `ErrorCode` và mục 2.
 - [ ] Route ghi đã bọc `mutate(...)`.

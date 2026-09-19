@@ -9,6 +9,7 @@ import type {
   JourneySnapshot,
   JourneyTicket,
   RoomQueueSnapshot,
+  RoomSummary,
   TicketStatus,
 } from '../core/types.ts'
 
@@ -34,7 +35,7 @@ interface Ticket {
 }
 
 const services = new Map(hospitalMap.services.map((s) => [s.code, s]))
-const rooms = hospitalMap.floors.flatMap((f) =>
+const rooms: RoomSummary[] = hospitalMap.floors.flatMap((f) =>
   f.rooms
     .filter((r) => r.serviceCode !== null)
     .map((r) => ({ code: r.code, name: r.name, floor: f.number, serviceCode: r.serviceCode! })),

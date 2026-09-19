@@ -155,47 +155,48 @@ Tất cả route có tiền tố `/api`. Body và response là JSON, trường t
 
 ### Bệnh nhân (S01–S03)
 
-| Method | Route | Mô tả | Màn hình | Quy tắc |
-|---|---|---|---|---|
-| `POST` | `/journeys` | Body `{ orderCode }`. Lấy phiếu từ HIS, bốc số mọi dịch vụ, trả về hành trình. Gọi lại với cùng mã thì trả về các lượt đã có, không bốc số mới | S01 | F03 |
-| `GET` | `/journeys/:orderCode` | Hành trình: các lượt kèm dữ liệu tính toán, lượt nên đi, giờ dự kiến hoàn tất | S02 | R4, R6, R9 |
-| `GET` | `/journeys/:orderCode/tickets/:ticketId` | Chi tiết một lượt kèm thông tin phòng và chỉ đường | S03 | F09 |
-| `POST` | `/journeys/:orderCode/push-subscriptions` | Body là `PushSubscription` của trình duyệt | S02 | F08 |
+| Method | Route | Mô tả | Response | Màn hình | Quy tắc |
+|---|---|---|---|---|---|
+| `POST` | `/journeys` | Body `{ orderCode }`. Lấy phiếu từ HIS, bốc số mọi dịch vụ, trả về hành trình. Gọi lại với cùng mã thì trả về các lượt đã có, không bốc số mới | `JourneySnapshot` | S01 | F03 |
+| `GET` | `/journeys/:orderCode` | Hành trình: các lượt kèm dữ liệu tính toán, lượt nên đi, giờ dự kiến hoàn tất | `JourneySnapshot` | S02 | R4, R6, R9 |
+| `GET` | `/journeys/:orderCode/tickets/:ticketId` | Chi tiết một lượt kèm thông tin phòng và chỉ đường | Định nghĩa khi làm S03 | S03 | F09 |
+| `POST` | `/journeys/:orderCode/push-subscriptions` | Body là `PushSubscription` của trình duyệt | `OkResponse` | S02 | F08 |
 
 ### Kỹ thuật viên (S04)
 
-| Method | Route | Mô tả | Quy tắc |
-|---|---|---|---|
-| `GET` | `/rooms` | Danh sách phòng cận lâm sàng, cho ô chọn phòng | |
-| `GET` | `/rooms/:roomCode/queue` | Lượt đang phục vụ, danh sách giữ chỗ, danh sách chờ | R3 |
-| `POST` | `/rooms/:roomCode/call-next` | Chọn lượt theo R3 và chuyển sang `CALLED`, các lượt bị vượt qua chuyển sang `HELD`. Lượt `CALLED` trước đó phải được hoàn tất hoặc báo vắng trước | R1–R3, R8 |
-| `POST` | `/tickets/:ticketId/complete` | `CALLED` → `DONE` | R8 |
-| `POST` | `/tickets/:ticketId/absent` | `CALLED` → `WAITING` lùi 3 lượt, hoặc `CANCELLED` khi vắng lần 3 | R7, R8 |
-| `POST` | `/tickets/:ticketId/priority` | Đánh dấu ca ưu tiên (Có thì tốt) | R10 |
+| Method | Route | Mô tả | Response | Quy tắc |
+|---|---|---|---|---|
+| `GET` | `/rooms` | Danh sách phòng cận lâm sàng, cho ô chọn phòng | `RoomSummary[]` | |
+| `GET` | `/rooms/:roomCode/queue` | Lượt đang phục vụ, danh sách giữ chỗ, danh sách chờ | `RoomQueueSnapshot` | R3 |
+| `POST` | `/rooms/:roomCode/call-next` | Chọn lượt theo R3 và chuyển sang `CALLED`, các lượt bị vượt qua chuyển sang `HELD`. Lượt `CALLED` trước đó phải được hoàn tất hoặc báo vắng trước | `RoomQueueSnapshot` sau khi gọi; `current: null` nếu không ai sẵn sàng | R1–R3, R8 |
+| `POST` | `/tickets/:ticketId/complete` | `CALLED` → `DONE` | `RoomQueueSnapshot` của phòng chứa lượt | R8 |
+| `POST` | `/tickets/:ticketId/absent` | `CALLED` → `WAITING` lùi 3 lượt, hoặc `CANCELLED` khi vắng lần 3 | `RoomQueueSnapshot` của phòng chứa lượt | R7, R8 |
+| `POST` | `/tickets/:ticketId/priority` | Đánh dấu ca ưu tiên (Có thì tốt) | `RoomQueueSnapshot` của phòng chứa lượt | R10 |
 
 ### Danh mục
 
-| Method | Route | Mô tả |
-|---|---|---|
-| `GET` | `/hospital-map` | Tầng, phòng, toạ độ, dịch vụ. Dữ liệu tĩnh, frontend có thể đọc thẳng `mock/hospital-map.json` |
+| Method | Route | Mô tả | Response |
+|---|---|---|---|
+| `GET` | `/health` | Kiểm tra server còn chạy | `OkResponse` |
+| `GET` | `/hospital-map` | Tầng, phòng, toạ độ, dịch vụ. Dữ liệu tĩnh, frontend có thể đọc thẳng `mock/hospital-map.json` | Nội dung `mock/hospital-map.json` |
 
 ### Mô phỏng và HIS giả lập (S05, S07, S08)
 
-| Method | Route | Mô tả | Mức |
-|---|---|---|---|
-| `GET` | `/simulation` | Cấu hình và trạng thái mô phỏng | Phải có |
-| `PUT` | `/simulation` | Bật/tắt, chỉnh tốc độ, chọn phòng tự động | Phải có |
-| `POST` | `/simulation/reset` | Xoá toàn bộ lượt trong ngày để demo lại từ đầu | Phải có |
-| `GET` | `/orders?simulated=false` | Danh sách phiếu mẫu để đưa cho giám khảo (F01) | Phải có |
-| `POST` | `/orders` | Tạo phiếu chỉ định từ form bác sĩ (F13) | Nên có |
-| `POST` | `/simulation/compare` | Chạy thí nghiệm so sánh, trả về số liệu cho biểu đồ (F16) | Nên có |
+| Method | Route | Mô tả | Response | Mức |
+|---|---|---|---|---|
+| `GET` | `/simulation` | Cấu hình và trạng thái mô phỏng | Định nghĩa khi làm S05 | Phải có |
+| `PUT` | `/simulation` | Bật/tắt, chỉnh tốc độ, chọn phòng tự động | Định nghĩa khi làm S05 | Phải có |
+| `POST` | `/simulation/reset` | Xoá toàn bộ lượt trong ngày để demo lại từ đầu | `OkResponse` | Phải có |
+| `GET` | `/orders?simulated=false` | Danh sách phiếu mẫu để đưa cho giám khảo (F01) | Định nghĩa khi làm S05 | Phải có |
+| `POST` | `/orders` | Tạo phiếu chỉ định từ form bác sĩ (F13) | Định nghĩa khi làm S07 | Nên có |
+| `POST` | `/simulation/compare` | Chạy thí nghiệm so sánh, trả về số liệu cho biểu đồ (F16) | Định nghĩa khi làm S08 | Nên có |
 
 ### Quản lý (S06, S10)
 
-| Method | Route | Mô tả | Mức |
-|---|---|---|---|
-| `GET` | `/dashboard/rooms` | Mỗi phòng: số người chờ, thời gian chờ ước tính, lần gọi gần nhất, cảnh báo | Nên có |
-| `GET` | `/dashboard/reports?from=&to=` | Thời gian chờ trung bình theo giờ, theo ngày | Có thì tốt |
+| Method | Route | Mô tả | Response | Mức |
+|---|---|---|---|---|
+| `GET` | `/dashboard/rooms` | Mỗi phòng: số người chờ, thời gian chờ ước tính, lần gọi gần nhất, cảnh báo | Định nghĩa khi làm S06 | Nên có |
+| `GET` | `/dashboard/reports?from=&to=` | Thời gian chờ trung bình theo giờ, theo ngày | Định nghĩa khi làm S10 | Có thì tốt |
 
 ### Lỗi
 

@@ -40,6 +40,19 @@ export interface JourneyTicket {
   estimatedEndAt: IsoDateTime | null
 }
 
+/** GET /api/health, POST /api/simulation/reset: thao tác không gắn với dữ liệu cụ thể */
+export interface OkResponse {
+  ok: true
+}
+
+/** Phần tử của GET /api/rooms */
+export interface RoomSummary {
+  code: string
+  name: string
+  floor: number
+  serviceCode: string
+}
+
 /** GET /api/journeys/:orderCode và luồng SSE /api/journeys/:orderCode/events */
 export interface JourneySnapshot {
   orderCode: string

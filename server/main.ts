@@ -1,5 +1,5 @@
 import Fastify, { type FastifyError } from 'fastify'
-import type { ApiError } from '../core/types.ts'
+import type { ApiError, OkResponse } from '../core/types.ts'
 import { publishAll, subscribe } from './sse.ts'
 import * as store from './store.ts'
 
@@ -30,7 +30,9 @@ const mutate = <T>(fn: () => T) => {
   return result
 }
 
-app.get('/api/health', async () => ({ ok: true }))
+const ok: OkResponse = { ok: true }
+
+app.get('/api/health', async () => ok)
 
 app.post<{ Body: { orderCode: string } }>(
   '/api/journeys',
@@ -63,6 +65,6 @@ app.post<RoomParams>('/api/rooms/:roomCode/call-next', async (req) =>
 app.post<{ Params: { ticketId: string } }>('/api/tickets/:ticketId/complete', async (req) =>
   mutate(() => store.complete(req.params.ticketId)),
 )
-app.post('/api/reset', async () => mutate(() => (store.reset(), { ok: true })))
+app.post('/api/simulation/reset', async () => mutate(() => (store.reset(), ok)))
 
 await app.listen({ port: Number(process.env.PORT ?? 3000), host: '0.0.0.0' })
