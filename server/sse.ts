@@ -10,7 +10,12 @@ const channels = new Map<string, Channel>()
 
 const send = (res: ServerResponse, data: unknown) => res.write(`data: ${JSON.stringify(data)}\n\n`)
 
-export function subscribe(req: FastifyRequest, reply: FastifyReply, key: string, snapshot: () => unknown) {
+export function subscribe(
+  req: FastifyRequest,
+  reply: FastifyReply,
+  key: string,
+  snapshot: () => unknown,
+) {
   const first = snapshot() // ném lỗi 404 trước khi mở luồng
   reply.hijack()
   const res = reply.raw

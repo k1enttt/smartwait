@@ -142,7 +142,9 @@ export function journeySnapshot(orderCode: string): JourneySnapshot {
   return {
     orderCode,
     patient: { code: order.patient.code, fullName: order.patient.fullName },
-    status: own.every((t) => t.status === 'DONE' || t.status === 'CANCELLED') ? 'DONE' : 'IN_PROGRESS',
+    status: own.every((t) => t.status === 'DONE' || t.status === 'CANCELLED')
+      ? 'DONE'
+      : 'IN_PROGRESS',
     computedAt: new Date().toISOString(),
     estimatedFinishAt: null,
     recommendedTicketId: recommended?.id ?? null,
@@ -161,11 +163,21 @@ export function roomSnapshot(roomCode: string): RoomQueueSnapshot {
     serviceCode: r.serviceCode,
     avgMinutes: services.get(r.serviceCode)!.avgMinutes,
     current: current
-      ? { ticketId: current.id, number: current.number, status: current.status, calledAt: current.calledAt! }
+      ? {
+          ticketId: current.id,
+          number: current.number,
+          status: current.status,
+          calledAt: current.calledAt!,
+        }
       : null,
     held: active
       .filter((t) => t.status === 'HELD')
-      .map((t) => ({ ticketId: t.id, number: t.number, holdReason: t.holdReason!, ready: isReady(t) })),
+      .map((t) => ({
+        ticketId: t.id,
+        number: t.number,
+        holdReason: t.holdReason!,
+        ready: isReady(t),
+      })),
     waiting: active
       .filter((t) => t.status === 'WAITING')
       .map((t) => ({ ticketId: t.id, number: t.number, ready: isReady(t), isPriority: false })),
@@ -199,7 +211,11 @@ export function complete(ticketId: string) {
   const t = tickets.find((x) => x.id === ticketId)
   if (!t) throw new ApiFail(404, 'TICKET_NOT_FOUND', `Không có lượt ${ticketId}`)
   if (t.status !== 'CALLED')
-    throw new ApiFail(409, 'INVALID_TRANSITION', `Không thể hoàn tất lượt đang ở trạng thái ${t.status}`)
+    throw new ApiFail(
+      409,
+      'INVALID_TRANSITION',
+      `Không thể hoàn tất lượt đang ở trạng thái ${t.status}`,
+    )
   t.status = 'DONE'
   return roomSnapshot(t.roomCode)
 }

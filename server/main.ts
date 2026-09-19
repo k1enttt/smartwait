@@ -5,10 +5,13 @@ import * as store from './store.ts'
 
 const app = Fastify({ logger: true })
 
-const fail = (code: ApiError['error']['code'], message: string): ApiError => ({ error: { code, message } })
+const fail = (code: ApiError['error']['code'], message: string): ApiError => ({
+  error: { code, message },
+})
 
 app.setErrorHandler((err: FastifyError, req, reply) => {
-  if (err instanceof store.ApiFail) return reply.code(err.statusCode).send(fail(err.code, err.message))
+  if (err instanceof store.ApiFail)
+    return reply.code(err.statusCode).send(fail(err.code, err.message))
   // Lỗi 4xx của Fastify: sai schema, JSON hỏng, sai Content-Type...
   if (err.statusCode && err.statusCode < 500)
     return reply.code(err.statusCode).send(fail('INVALID_REQUEST', err.message))
@@ -47,14 +50,18 @@ app.post<{ Body: { orderCode: string } }>(
   },
   async (req) => mutate(() => store.startJourney(req.body.orderCode.trim().toUpperCase())),
 )
-app.get<OrderParams>('/api/journeys/:orderCode', async (req) => store.journeySnapshot(req.params.orderCode))
+app.get<OrderParams>('/api/journeys/:orderCode', async (req) =>
+  store.journeySnapshot(req.params.orderCode),
+)
 app.get<OrderParams>('/api/journeys/:orderCode/events', (req, reply) => {
   const { orderCode } = req.params
   subscribe(req, reply, `journey:${orderCode}`, () => store.journeySnapshot(orderCode))
 })
 
 app.get('/api/rooms', async () => store.listRooms())
-app.get<RoomParams>('/api/rooms/:roomCode/queue', async (req) => store.roomSnapshot(req.params.roomCode))
+app.get<RoomParams>('/api/rooms/:roomCode/queue', async (req) =>
+  store.roomSnapshot(req.params.roomCode),
+)
 app.get<RoomParams>('/api/rooms/:roomCode/events', (req, reply) => {
   const { roomCode } = req.params
   subscribe(req, reply, `room:${roomCode}`, () => store.roomSnapshot(roomCode))

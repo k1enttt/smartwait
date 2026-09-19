@@ -13,8 +13,8 @@ function serveUntil(roomCode: string, ticketId: string) {
 
 it('bệnh nhân bận ở phòng khác thì được giữ chỗ, rảnh thì được gọi trước', () => {
   store.reset()
-  const [xq, , sa] = ['XQ', 'XN_MAU', 'SA_BUNG'].map(
-    (code) => store.startJourney('CD-0001').tickets.find((t) => t.serviceCode === code)!,
+  const [xq, , sa] = ['XQ', 'XN_MAU', 'SA_BUNG'].map((code) =>
+    store.startJourney('CD-0001').tickets.find((t) => t.serviceCode === code)!,
   )
   // Cần một bệnh nhân khác xếp sau trong phòng siêu âm, để phòng có người gọi thay
   let behind
