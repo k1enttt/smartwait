@@ -13,8 +13,9 @@
 | 5 | [Danh sách màn hình](SmartWait%20-%20Danh%20sách%20màn%20hình.md) | Màn hình S01–S10, route, nội dung chính, điều hướng | Frontend |
 | 6 | [Mô hình dữ liệu và API](SmartWait%20-%20Mô%20hình%20dữ%20liệu%20và%20API.md) | Bảng dữ liệu, endpoint REST, luồng SSE, dữ liệu mẫu | Backend, frontend |
 | 7 | [Tech stack và cách làm việc nhóm](SmartWait%20-%20Tech%20stack%20và%20cách%20làm%20việc%20nhóm.md) | Công nghệ, cấu trúc thư mục, quy ước nhánh và commit, phân công, mốc thời gian | Cả nhóm |
+| 8 | [Đối chiếu thể lệ](SmartWait%20-%20Đối%20chiếu%20thể%20lệ.md) | Thể lệ RE:ACT (hạn nộp 23:59 ngày 22/09/2026), đối chiếu 6 tiêu chí lựa chọn, những gì còn thiếu, kế hoạch thử nghiệm Living Lab | Cả nhóm |
 
-Người mới vào dự án: đọc 1, 2, 7 trước, sau đó đọc tài liệu theo mảng mình phụ trách.
+Người mới vào dự án: đọc 1, 2, 7, 8 trước, sau đó đọc tài liệu theo mảng mình phụ trách.
 
 ## Mã tham chiếu
 
