@@ -63,7 +63,13 @@ export interface RoomQueueSnapshot {
   waiting: { ticketId: string; number: number; ready: boolean; isPriority: boolean }[]
 }
 
-export type ErrorCode = 'ORDER_NOT_FOUND' | 'TICKET_NOT_FOUND' | 'INVALID_TRANSITION' | 'ROOM_BUSY'
+export type ErrorCode =
+  | 'INVALID_REQUEST'
+  | 'ORDER_NOT_FOUND'
+  | 'ROOM_NOT_FOUND'
+  | 'TICKET_NOT_FOUND'
+  | 'INVALID_TRANSITION'
+  | 'ROOM_BUSY'
 
 export interface ApiError {
   error: { code: ErrorCode; message: string }
