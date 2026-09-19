@@ -1,6 +1,6 @@
 # SmartWait – Luồng nghiệp vụ và quy tắc phân luồng
 
-> Tài liệu gốc: "SmartWait - Tóm tắt ý tưởng", "SmartWait - Phạm vi MVP". ID tính năng (F01...) theo tài liệu Phạm vi MVP. Mã dịch vụ và mã phòng theo `mock/so-do-benh-vien.json`.
+> Tài liệu gốc: "SmartWait - Tóm tắt ý tưởng", "SmartWait - Phạm vi MVP". ID tính năng (F01...) theo tài liệu Phạm vi MVP. Mã dịch vụ và mã phòng theo `mock/hospital-map.json`.
 
 ## 1. Thuật ngữ
 
@@ -210,7 +210,7 @@ Tình huống giữ chỗ: phòng lấy máu chạy chậm, bệnh nhân vào l�
 | Số lần vắng tối đa trước khi huỷ | 3 | R7 |
 | Thời gian di chuyển | 2 phút + 1 phút mỗi tầng chênh lệch | R4, R9 |
 | Ngưỡng hoà khi đề xuất phòng | 2 phút | R6 |
-| `t_tb` từng dịch vụ | Theo `mock/so-do-benh-vien.json` | R4, R9 |
+| `t_tb` từng dịch vụ | Theo `mock/hospital-map.json` | R4, R9 |
 
 ## 7. Câu hỏi còn mở
 

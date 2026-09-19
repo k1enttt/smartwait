@@ -1,0 +1,125 @@
+{
+  "_note": "Giả định, cần bác sĩ hoặc điều dưỡng xác nhận.",
+  "rules": [
+    {
+      "before": "SA_BUNG",
+      "after": "XN_NUOC_TIEU",
+      "reason": "Siêu âm bụng cần bàng quang đầy"
+    },
+    {
+      "before": "XN_MAU",
+      "after": "NOI_SOI_DD",
+      "reason": "Nội soi cần kết quả xét nghiệm máu"
+    },
+    {
+      "before": "XN_MAU",
+      "after": "NOI_SOI_DT",
+      "reason": "Nội soi cần kết quả xét nghiệm máu"
+    },
+    {
+      "before": "XN_MAU",
+      "after": "CT",
+      "reason": "CT cản quang cần chỉ số chức năng thận"
+    },
+    {
+      "before": "XN_NUOC_TIEU",
+      "after": "NOI_SOI_DD",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "XN_NUOC_TIEU",
+      "after": "NOI_SOI_DT",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "DIEN_TIM",
+      "after": "NOI_SOI_DD",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "DIEN_TIM",
+      "after": "NOI_SOI_DT",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "XQ",
+      "after": "NOI_SOI_DD",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "XQ",
+      "after": "NOI_SOI_DT",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "CT",
+      "after": "NOI_SOI_DD",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "CT",
+      "after": "NOI_SOI_DT",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "MRI",
+      "after": "NOI_SOI_DD",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "MRI",
+      "after": "NOI_SOI_DT",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "SA_BUNG",
+      "after": "NOI_SOI_DD",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "SA_BUNG",
+      "after": "NOI_SOI_DT",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "SA_GIAP_VU",
+      "after": "NOI_SOI_DD",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "SA_GIAP_VU",
+      "after": "NOI_SOI_DT",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "NHU_ANH",
+      "after": "NOI_SOI_DD",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "NHU_ANH",
+      "after": "NOI_SOI_DT",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "PET_CT",
+      "after": "NOI_SOI_DD",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "PET_CT",
+      "after": "NOI_SOI_DT",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "XA_HINH_XUONG",
+      "after": "NOI_SOI_DD",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    },
+    {
+      "before": "XA_HINH_XUONG",
+      "after": "NOI_SOI_DT",
+      "reason": "Nội soi có gây mê làm cuối, sau đó cần hồi tỉnh"
+    }
+  ]
+}

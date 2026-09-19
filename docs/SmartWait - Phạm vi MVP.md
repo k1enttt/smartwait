@@ -140,4 +140,4 @@ Phần giả lập được gọi qua một hàm duy nhất cho mỗi hệ thố
 | Thời gian thực hiện trung bình từng dịch vụ | Số giả định (ví dụ X-quang 3 phút, siêu âm 10 phút) | Xin số liệu thật từ bệnh viện nếu có thể |
 | Tích hợp với hệ thống bốc số thật | Hệ thống thật cần cho SmartWait đọc hàng chờ và nhận lệnh giữ chỗ | Chưa xác định bệnh viện có hỗ trợ không |
 | Mã phiếu dùng làm "chìa khoá" truy cập | Mã khó đoán để người khác không xem được lộ trình của nhau | Chấp nhận cho demo |
-| Backend và cơ chế thời gian thực | Supabase (Postgres + Realtime) | Chưa chốt |
+| Backend và cơ chế thời gian thực | Node + Fastify, SQLite, Server-Sent Events | Đã chốt, xem tài liệu "Tech stack và cách làm việc nhóm" |

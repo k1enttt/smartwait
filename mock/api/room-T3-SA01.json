@@ -1,0 +1,13 @@
+{
+  "_note": "Mẫu response GET /api/rooms/T3-SA01/queue lúc 8:46, tình huống giữ chỗ ở mục 5 tài liệu luồng nghiệp vụ.",
+  "roomCode": "T3-SA01", "roomName": "Siêu âm 1", "floor": 3,
+  "serviceCode": "SA_BUNG", "avgMinutes": 10,
+  "current": { "ticketId": "9c2e0000-0000-4000-8000-000000000024", "number": 24, "status": "CALLED", "calledAt": "2026-09-21T08:46:00+07:00" },
+  "held": [
+    { "ticketId": "5b1f0c1e-0000-4000-8000-000000000003", "number": 23, "holdReason": "BUSY_IN_OTHER_ROOM", "ready": false }
+  ],
+  "waiting": [
+    { "ticketId": "9c2e0000-0000-4000-8000-000000000025", "number": 25, "ready": true, "isPriority": false },
+    { "ticketId": "9c2e0000-0000-4000-8000-000000000026", "number": 26, "ready": true, "isPriority": false }
+  ]
+}

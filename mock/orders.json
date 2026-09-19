@@ -1,0 +1,298 @@
+{
+  "_note": "Phiếu chỉ định mẫu của HIS giả lập (F01). Tên bệnh nhân là hư cấu.",
+  "orders": [
+    {
+      "code": "CD-0001",
+      "patient": {
+        "code": "BN-1001",
+        "fullName": "Huỳnh Ngọc Mai",
+        "birthYear": 1993
+      },
+      "doctor": "BS. Nguyễn Ngọc Lan – Tuyến vú",
+      "services": [
+        "XN_MAU",
+        "SA_BUNG",
+        "XQ"
+      ],
+      "createdAt": "2026-09-21T07:31:00+07:00"
+    },
+    {
+      "code": "CD-0002",
+      "patient": {
+        "code": "BN-1002",
+        "fullName": "Võ Quốc Phúc",
+        "birthYear": 1979
+      },
+      "doctor": "BS. Phạm Quốc Huy – Tiêu hoá",
+      "services": [
+        "XN_MAU",
+        "SA_BUNG",
+        "XN_NUOC_TIEU"
+      ],
+      "createdAt": "2026-09-21T07:32:00+07:00"
+    },
+    {
+      "code": "CD-0003",
+      "patient": {
+        "code": "BN-1003",
+        "fullName": "Hoàng Ngọc Tâm",
+        "birthYear": 1961
+      },
+      "doctor": "BS. Lê Thu Hà – Ung bướu",
+      "services": [
+        "XN_MAU",
+        "SA_BUNG",
+        "NOI_SOI_DD"
+      ],
+      "createdAt": "2026-09-21T07:33:00+07:00"
+    },
+    {
+      "code": "CD-0004",
+      "patient": {
+        "code": "BN-1004",
+        "fullName": "Trần Thanh Nam",
+        "birthYear": 1981
+      },
+      "doctor": "BS. Phạm Quốc Huy – Tiêu hoá",
+      "services": [
+        "XN_MAU",
+        "CT",
+        "XQ"
+      ],
+      "createdAt": "2026-09-21T07:34:00+07:00"
+    },
+    {
+      "code": "CD-0005",
+      "patient": {
+        "code": "BN-1005",
+        "fullName": "Bùi Thanh Phúc",
+        "birthYear": 1954
+      },
+      "doctor": "BS. Trần Minh Đức – Nội tổng quát",
+      "services": [
+        "SA_GIAP_VU",
+        "NHU_ANH",
+        "XN_MAU"
+      ],
+      "createdAt": "2026-09-21T07:35:00+07:00"
+    },
+    {
+      "code": "CD-0006",
+      "patient": {
+        "code": "BN-1006",
+        "fullName": "Đỗ Thu Cúc",
+        "birthYear": 1971
+      },
+      "doctor": "BS. Lê Thu Hà – Ung bướu",
+      "services": [
+        "XN_MAU",
+        "PET_CT"
+      ],
+      "createdAt": "2026-09-21T07:36:00+07:00"
+    },
+    {
+      "code": "CD-0007",
+      "patient": {
+        "code": "BN-1007",
+        "fullName": "Bùi Thu An",
+        "birthYear": 1992
+      },
+      "doctor": "BS. Trần Minh Đức – Nội tổng quát",
+      "services": [
+        "XN_MAU",
+        "DIEN_TIM",
+        "SA_BUNG"
+      ],
+      "createdAt": "2026-09-21T07:37:00+07:00"
+    },
+    {
+      "code": "CD-0008",
+      "patient": {
+        "code": "BN-1008",
+        "fullName": "Đỗ Hữu Hùng",
+        "birthYear": 1994
+      },
+      "doctor": "BS. Phạm Quốc Huy – Tiêu hoá",
+      "services": [
+        "XN_MAU",
+        "XN_NUOC_TIEU",
+        "NHU_ANH"
+      ],
+      "createdAt": "2026-09-21T07:38:00+07:00"
+    },
+    {
+      "code": "CD-0009",
+      "patient": {
+        "code": "BN-1009",
+        "fullName": "Huỳnh Quốc Phúc",
+        "birthYear": 1979
+      },
+      "doctor": "BS. Trần Minh Đức – Nội tổng quát",
+      "services": [
+        "XN_MAU",
+        "MRI"
+      ],
+      "createdAt": "2026-09-21T07:39:00+07:00"
+    },
+    {
+      "code": "CD-0010",
+      "patient": {
+        "code": "BN-1010",
+        "fullName": "Trần Thanh Mai",
+        "birthYear": 1994
+      },
+      "doctor": "BS. Trần Minh Đức – Nội tổng quát",
+      "services": [
+        "XN_MAU",
+        "XQ",
+        "NHU_ANH"
+      ],
+      "createdAt": "2026-09-21T07:40:00+07:00"
+    },
+    {
+      "code": "CD-0011",
+      "patient": {
+        "code": "BN-1011",
+        "fullName": "Nguyễn Thanh Quyên",
+        "birthYear": 1986
+      },
+      "doctor": "BS. Nguyễn Ngọc Lan – Tuyến vú",
+      "services": [
+        "XN_MAU",
+        "XN_NUOC_TIEU"
+      ],
+      "createdAt": "2026-09-21T07:41:00+07:00"
+    },
+    {
+      "code": "CD-0012",
+      "patient": {
+        "code": "BN-1012",
+        "fullName": "Hoàng Thu Vinh",
+        "birthYear": 1992
+      },
+      "doctor": "BS. Phạm Quốc Huy – Tiêu hoá",
+      "services": [
+        "XN_MAU",
+        "XN_NUOC_TIEU",
+        "SA_BUNG"
+      ],
+      "createdAt": "2026-09-21T07:42:00+07:00"
+    },
+    {
+      "code": "CD-0013",
+      "patient": {
+        "code": "BN-1013",
+        "fullName": "Nguyễn Quốc Hùng",
+        "birthYear": 1960
+      },
+      "doctor": "BS. Trần Minh Đức – Nội tổng quát",
+      "services": [
+        "XN_MAU",
+        "XA_HINH_XUONG"
+      ],
+      "createdAt": "2026-09-21T07:43:00+07:00"
+    },
+    {
+      "code": "CD-0014",
+      "patient": {
+        "code": "BN-1014",
+        "fullName": "Bùi Văn Dũng",
+        "birthYear": 1968
+      },
+      "doctor": "BS. Lê Thu Hà – Ung bướu",
+      "services": [
+        "XN_MAU",
+        "XQ"
+      ],
+      "createdAt": "2026-09-21T07:44:00+07:00"
+    },
+    {
+      "code": "CD-0015",
+      "patient": {
+        "code": "BN-1015",
+        "fullName": "Phạm Thu Lan",
+        "birthYear": 1981
+      },
+      "doctor": "BS. Trần Minh Đức – Nội tổng quát",
+      "services": [
+        "XN_MAU",
+        "NHU_ANH"
+      ],
+      "createdAt": "2026-09-21T07:45:00+07:00"
+    },
+    {
+      "code": "CD-0016",
+      "patient": {
+        "code": "BN-1016",
+        "fullName": "Lê Quốc Lan",
+        "birthYear": 1985
+      },
+      "doctor": "BS. Phạm Quốc Huy – Tiêu hoá",
+      "services": [
+        "XN_MAU",
+        "CT"
+      ],
+      "createdAt": "2026-09-21T07:46:00+07:00"
+    },
+    {
+      "code": "CD-0017",
+      "patient": {
+        "code": "BN-1017",
+        "fullName": "Lê Thu Uyên",
+        "birthYear": 1985
+      },
+      "doctor": "BS. Phạm Quốc Huy – Tiêu hoá",
+      "services": [
+        "XN_MAU",
+        "DIEN_TIM",
+        "NHU_ANH"
+      ],
+      "createdAt": "2026-09-21T07:47:00+07:00"
+    },
+    {
+      "code": "CD-0018",
+      "patient": {
+        "code": "BN-1018",
+        "fullName": "Đặng Hữu Quyên",
+        "birthYear": 1974
+      },
+      "doctor": "BS. Lê Thu Hà – Ung bướu",
+      "services": [
+        "XN_MAU",
+        "NOI_SOI_DD"
+      ],
+      "createdAt": "2026-09-21T07:48:00+07:00"
+    },
+    {
+      "code": "CD-0019",
+      "patient": {
+        "code": "BN-1019",
+        "fullName": "Lê Thị Cúc",
+        "birthYear": 1959
+      },
+      "doctor": "BS. Lê Thu Hà – Ung bướu",
+      "services": [
+        "XN_MAU",
+        "XQ",
+        "MRI",
+        "XA_HINH_XUONG"
+      ],
+      "createdAt": "2026-09-21T07:49:00+07:00"
+    },
+    {
+      "code": "CD-0020",
+      "patient": {
+        "code": "BN-1020",
+        "fullName": "Phạm Văn Mai",
+        "birthYear": 1987
+      },
+      "doctor": "BS. Lê Thu Hà – Ung bướu",
+      "services": [
+        "XN_MAU",
+        "XN_NUOC_TIEU",
+        "NOI_SOI_DD"
+      ],
+      "createdAt": "2026-09-21T07:50:00+07:00"
+    }
+  ]
+}

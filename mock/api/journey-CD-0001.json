@@ -1,0 +1,35 @@
+{
+  "_note": "Mẫu response GET /api/journeys/CD-0001 lúc 8:00, khớp ví dụ ở mục 5 tài liệu luồng nghiệp vụ.",
+  "orderCode": "CD-0001",
+  "patient": { "code": "BN-1001", "fullName": "Huỳnh Ngọc Mai" },
+  "status": "IN_PROGRESS",
+  "computedAt": "2026-09-21T08:00:00+07:00",
+  "estimatedFinishAt": "2026-09-21T09:00:00+07:00",
+  "recommendedTicketId": "5b1f0c1e-0000-4000-8000-000000000001",
+  "tickets": [
+    {
+      "id": "5b1f0c1e-0000-4000-8000-000000000001",
+      "serviceCode": "XQ", "serviceName": "X-quang",
+      "roomCode": "T1-XQ01", "roomName": "X-quang 1", "floor": 1,
+      "number": 12, "status": "WAITING", "holdReason": null,
+      "peopleAhead": 3, "waitMinutes": 12, "ready": true, "blockedBy": [],
+      "estimatedStartAt": "2026-09-21T08:12:00+07:00", "estimatedEndAt": "2026-09-21T08:16:00+07:00"
+    },
+    {
+      "id": "5b1f0c1e-0000-4000-8000-000000000002",
+      "serviceCode": "XN_MAU", "serviceName": "Xét nghiệm máu",
+      "roomCode": "T2-LM01", "roomName": "Lấy máu 1", "floor": 2,
+      "number": 45, "status": "WAITING", "holdReason": null,
+      "peopleAhead": 8, "waitMinutes": 40, "ready": true, "blockedBy": [],
+      "estimatedStartAt": "2026-09-21T08:40:00+07:00", "estimatedEndAt": "2026-09-21T08:45:00+07:00"
+    },
+    {
+      "id": "5b1f0c1e-0000-4000-8000-000000000003",
+      "serviceCode": "SA_BUNG", "serviceName": "Siêu âm bụng",
+      "roomCode": "T3-SA01", "roomName": "Siêu âm 1", "floor": 3,
+      "number": 23, "status": "WAITING", "holdReason": null,
+      "peopleAhead": 5, "waitMinutes": 50, "ready": true, "blockedBy": [],
+      "estimatedStartAt": "2026-09-21T08:50:00+07:00", "estimatedEndAt": "2026-09-21T09:00:00+07:00"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+# Tài liệu SmartWait
+
+> _"Biết giờ khám, hết lo chờ đợi"_ – ứng dụng điều phối bệnh nhân qua các phòng cận lâm sàng.
+
+## Đọc theo thứ tự
+
+| # | Tài liệu | Nội dung | Dành cho |
+|---|---|---|---|
+| 1 | [Tóm tắt ý tưởng](SmartWait%20-%20Tóm%20tắt%20ý%20tưởng.md) | Vấn đề, người dùng, giải pháp, điểm khác biệt, tài liệu tham khảo. Dùng làm thuyết minh nộp thi | Cả nhóm, giám khảo |
+| 2 | [Phạm vi MVP](SmartWait%20-%20Phạm%20vi%20MVP.md) | Kịch bản demo, danh sách tính năng F01–F19 theo mức ưu tiên, user stories, những gì không làm | Cả nhóm |
+| 3 | [Cây tính năng](SmartWait%20-%20Cây%20tính%20năng.jpg) ([bản sửa được](SmartWait%20-%20Cây%20tính%20năng.drawio)) | Tính năng F01–F19 nhóm theo người dùng | Cả nhóm |
+| 4 | [Luồng nghiệp vụ và quy tắc phân luồng](SmartWait%20-%20Luồng%20nghiệp%20vụ%20và%20quy%20tắc%20phân%20luồng.md) | Vòng đời một lượt, quy tắc R1–R10, ví dụ tính tay | Lõi điều phối, backend |
+| 5 | [Danh sách màn hình](SmartWait%20-%20Danh%20sách%20màn%20hình.md) | Màn hình S01–S10, route, nội dung chính, điều hướng | Frontend |
+| 6 | [Mô hình dữ liệu và API](SmartWait%20-%20Mô%20hình%20dữ%20liệu%20và%20API.md) | Bảng dữ liệu, endpoint REST, luồng SSE, dữ liệu mẫu | Backend, frontend |
+| 7 | [Tech stack và cách làm việc nhóm](SmartWait%20-%20Tech%20stack%20và%20cách%20làm%20việc%20nhóm.md) | Công nghệ, cấu trúc thư mục, quy ước nhánh và commit, phân công, mốc thời gian | Cả nhóm |
+
+Người mới vào dự án: đọc 1, 2, 7 trước, sau đó đọc tài liệu theo mảng mình phụ trách.
+
+## Mã tham chiếu
+
+Các tài liệu dẫn chiếu lẫn nhau bằng mã. Ghi mã này trong tên nhánh, pull request và issue.
+
+| Mã | Ý nghĩa | Định nghĩa tại |
+|---|---|---|
+| `F01`–`F19` | Tính năng | Phạm vi MVP, mục 3 |
+| `R1`–`R10` | Quy tắc nghiệp vụ | Luồng nghiệp vụ, mục 4 |
+| `S01`–`S10` | Màn hình | Danh sách màn hình |
+
+Mức ưu tiên: Phải có, Nên có, Có thì tốt.
+
+## Dữ liệu mẫu
+
+Thư mục [`../mock`](../mock) chứa dữ liệu giả lập để frontend code được khi chưa có backend. Chi tiết ở mục 5 tài liệu Mô hình dữ liệu và API.
+
+| File | Nội dung |
+|---|---|
+| `hospital-map.json` | Sơ đồ bệnh viện giả lập: 12 tầng, 40 phòng, 13 dịch vụ |
+| `service-rules.json` | Ràng buộc thứ tự giữa các dịch vụ (R5) |
+| `orders.json` | 20 phiếu chỉ định mẫu của HIS giả lập |
+| `api/*.json` | Response mẫu của API |
+
+Sơ đồ bệnh viện, thời gian thực hiện và quy tắc thứ tự đều là **giả định**. Quy tắc thứ tự cần bác sĩ hoặc điều dưỡng xác nhận.
+
+## Cập nhật tài liệu
+
+- Tài liệu viết bằng tiếng Việt; tên bảng, trường, route và mã dịch vụ dùng tiếng Anh hoặc mã viết hoa.
+- Sơ đồ dùng Mermaid, xem được trên GitHub và Obsidian.
+- Đổi một quyết định thì sửa mọi tài liệu có nhắc tới nó trong cùng một pull request.

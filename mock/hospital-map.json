@@ -1,0 +1,619 @@
+{
+  "_note": "DỮ LIỆU GIẢ LẬP, không phải sơ đồ của bệnh viện thật. avgMinutes là số giả định.",
+  "hospital": "Bệnh viện mô phỏng SmartWait",
+  "floorPlan": {
+    "width": 100,
+    "height": 40,
+    "zones": {
+      "A": {
+        "x": 0,
+        "width": 45
+      },
+      "core": {
+        "x": 45,
+        "width": 10
+      },
+      "B": {
+        "x": 55,
+        "width": 45
+      }
+    },
+    "corridor": {
+      "y": 18,
+      "height": 4
+    }
+  },
+  "travelMinutes": {
+    "base": 2,
+    "perFloor": 1
+  },
+  "services": [
+    {
+      "code": "XN_MAU",
+      "name": "Xét nghiệm máu",
+      "avgMinutes": 5,
+      "doEarly": true
+    },
+    {
+      "code": "XN_NUOC_TIEU",
+      "name": "Xét nghiệm nước tiểu",
+      "avgMinutes": 3,
+      "doEarly": false
+    },
+    {
+      "code": "DIEN_TIM",
+      "name": "Điện tim",
+      "avgMinutes": 8,
+      "doEarly": false
+    },
+    {
+      "code": "XQ",
+      "name": "X-quang",
+      "avgMinutes": 4,
+      "doEarly": false
+    },
+    {
+      "code": "CT",
+      "name": "Chụp CT",
+      "avgMinutes": 15,
+      "doEarly": false
+    },
+    {
+      "code": "MRI",
+      "name": "Chụp MRI",
+      "avgMinutes": 30,
+      "doEarly": false
+    },
+    {
+      "code": "SA_BUNG",
+      "name": "Siêu âm bụng",
+      "avgMinutes": 10,
+      "doEarly": false
+    },
+    {
+      "code": "SA_GIAP_VU",
+      "name": "Siêu âm tuyến giáp, vú",
+      "avgMinutes": 10,
+      "doEarly": false
+    },
+    {
+      "code": "NHU_ANH",
+      "name": "Chụp nhũ ảnh",
+      "avgMinutes": 10,
+      "doEarly": false
+    },
+    {
+      "code": "NOI_SOI_DD",
+      "name": "Nội soi dạ dày",
+      "avgMinutes": 20,
+      "doEarly": false
+    },
+    {
+      "code": "NOI_SOI_DT",
+      "name": "Nội soi đại tràng",
+      "avgMinutes": 30,
+      "doEarly": false
+    },
+    {
+      "code": "PET_CT",
+      "name": "Chụp PET-CT",
+      "avgMinutes": 45,
+      "doEarly": false
+    },
+    {
+      "code": "XA_HINH_XUONG",
+      "name": "Xạ hình xương",
+      "avgMinutes": 30,
+      "doEarly": false
+    }
+  ],
+  "floors": [
+    {
+      "number": 1,
+      "name": "Sảnh, tiếp nhận, chẩn đoán hình ảnh",
+      "rooms": [
+        {
+          "code": "T1-XQ01",
+          "name": "X-quang 1",
+          "serviceCode": "XQ",
+          "zone": "A",
+          "x": 34,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Từ sảnh chính, rẽ trái sang khu A, phòng thứ 1 bên phải hành lang"
+        },
+        {
+          "code": "T1-XQ02",
+          "name": "X-quang 2",
+          "serviceCode": "XQ",
+          "zone": "A",
+          "x": 23,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Từ sảnh chính, rẽ trái sang khu A, phòng thứ 2 bên phải hành lang"
+        },
+        {
+          "code": "T1-CT01",
+          "name": "CT 1",
+          "serviceCode": "CT",
+          "zone": "A",
+          "x": 34,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Từ sảnh chính, rẽ trái sang khu A, phòng thứ 1 bên trái hành lang"
+        },
+        {
+          "code": "T1-CT02",
+          "name": "CT 2",
+          "serviceCode": "CT",
+          "zone": "A",
+          "x": 23,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Từ sảnh chính, rẽ trái sang khu A, phòng thứ 2 bên trái hành lang"
+        },
+        {
+          "code": "T1-MRI01",
+          "name": "MRI 1",
+          "serviceCode": "MRI",
+          "zone": "B",
+          "x": 56,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Từ sảnh chính, rẽ phải sang khu B, phòng thứ 1 bên trái hành lang"
+        },
+        {
+          "code": "T1-TN",
+          "name": "Quầy tiếp nhận",
+          "serviceCode": null,
+          "zone": "B",
+          "x": 56,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Từ sảnh chính, rẽ phải sang khu B, phòng thứ 1 bên phải hành lang"
+        },
+        {
+          "code": "T1-TT",
+          "name": "Thu ngân",
+          "serviceCode": null,
+          "zone": "B",
+          "x": 67,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Từ sảnh chính, rẽ phải sang khu B, phòng thứ 2 bên phải hành lang"
+        },
+        {
+          "code": "T1-NT",
+          "name": "Nhà thuốc",
+          "serviceCode": null,
+          "zone": "B",
+          "x": 78,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Từ sảnh chính, rẽ phải sang khu B, phòng thứ 3 bên phải hành lang"
+        },
+        {
+          "code": "T1-CC",
+          "name": "Cấp cứu",
+          "serviceCode": null,
+          "zone": "B",
+          "x": 78,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Từ sảnh chính, rẽ phải sang khu B, phòng thứ 3 bên trái hành lang"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Xét nghiệm, thăm dò chức năng",
+      "rooms": [
+        {
+          "code": "T2-LM01",
+          "name": "Lấy máu 1",
+          "serviceCode": "XN_MAU",
+          "zone": "A",
+          "x": 34,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 2, rẽ trái sang khu A, phòng thứ 1 bên phải hành lang"
+        },
+        {
+          "code": "T2-LM02",
+          "name": "Lấy máu 2",
+          "serviceCode": "XN_MAU",
+          "zone": "A",
+          "x": 23,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 2, rẽ trái sang khu A, phòng thứ 2 bên phải hành lang"
+        },
+        {
+          "code": "T2-LM03",
+          "name": "Lấy máu 3",
+          "serviceCode": "XN_MAU",
+          "zone": "A",
+          "x": 12,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 2, rẽ trái sang khu A, phòng thứ 3 bên phải hành lang"
+        },
+        {
+          "code": "T2-NT01",
+          "name": "Nhận mẫu nước tiểu",
+          "serviceCode": "XN_NUOC_TIEU",
+          "zone": "A",
+          "x": 34,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 2, rẽ trái sang khu A, phòng thứ 1 bên trái hành lang"
+        },
+        {
+          "code": "T2-DT01",
+          "name": "Điện tim",
+          "serviceCode": "DIEN_TIM",
+          "zone": "B",
+          "x": 56,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 2, rẽ phải sang khu B, phòng thứ 1 bên trái hành lang"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Siêu âm, nhũ ảnh",
+      "rooms": [
+        {
+          "code": "T3-SA01",
+          "name": "Siêu âm 1",
+          "serviceCode": "SA_BUNG",
+          "zone": "A",
+          "x": 34,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 3, rẽ trái sang khu A, phòng thứ 1 bên phải hành lang"
+        },
+        {
+          "code": "T3-SA02",
+          "name": "Siêu âm 2",
+          "serviceCode": "SA_BUNG",
+          "zone": "A",
+          "x": 23,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 3, rẽ trái sang khu A, phòng thứ 2 bên phải hành lang"
+        },
+        {
+          "code": "T3-SA03",
+          "name": "Siêu âm 3",
+          "serviceCode": "SA_BUNG",
+          "zone": "A",
+          "x": 34,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 3, rẽ trái sang khu A, phòng thứ 1 bên trái hành lang"
+        },
+        {
+          "code": "T3-SA04",
+          "name": "Siêu âm tuyến giáp, vú",
+          "serviceCode": "SA_GIAP_VU",
+          "zone": "A",
+          "x": 23,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 3, rẽ trái sang khu A, phòng thứ 2 bên trái hành lang"
+        },
+        {
+          "code": "T3-NA01",
+          "name": "Nhũ ảnh",
+          "serviceCode": "NHU_ANH",
+          "zone": "B",
+          "x": 56,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 3, rẽ phải sang khu B, phòng thứ 1 bên trái hành lang"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Khoa khám bệnh (phòng 1-8)",
+      "rooms": [
+        {
+          "code": "T4-PK01",
+          "name": "Phòng khám 1",
+          "serviceCode": null,
+          "zone": "A",
+          "x": 34,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 4, rẽ trái sang khu A, phòng thứ 1 bên phải hành lang"
+        },
+        {
+          "code": "T4-PK02",
+          "name": "Phòng khám 2",
+          "serviceCode": null,
+          "zone": "A",
+          "x": 23,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 4, rẽ trái sang khu A, phòng thứ 2 bên phải hành lang"
+        },
+        {
+          "code": "T4-PK03",
+          "name": "Phòng khám 3",
+          "serviceCode": null,
+          "zone": "A",
+          "x": 34,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 4, rẽ trái sang khu A, phòng thứ 1 bên trái hành lang"
+        },
+        {
+          "code": "T4-PK04",
+          "name": "Phòng khám 4",
+          "serviceCode": null,
+          "zone": "A",
+          "x": 23,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 4, rẽ trái sang khu A, phòng thứ 2 bên trái hành lang"
+        },
+        {
+          "code": "T4-PK05",
+          "name": "Phòng khám 5",
+          "serviceCode": null,
+          "zone": "B",
+          "x": 56,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 4, rẽ phải sang khu B, phòng thứ 1 bên trái hành lang"
+        },
+        {
+          "code": "T4-PK06",
+          "name": "Phòng khám 6",
+          "serviceCode": null,
+          "zone": "B",
+          "x": 67,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 4, rẽ phải sang khu B, phòng thứ 2 bên trái hành lang"
+        },
+        {
+          "code": "T4-PK07",
+          "name": "Phòng khám 7",
+          "serviceCode": null,
+          "zone": "B",
+          "x": 56,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 4, rẽ phải sang khu B, phòng thứ 1 bên phải hành lang"
+        },
+        {
+          "code": "T4-PK08",
+          "name": "Phòng khám 8",
+          "serviceCode": null,
+          "zone": "B",
+          "x": 67,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 4, rẽ phải sang khu B, phòng thứ 2 bên phải hành lang"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Khoa khám bệnh (phòng 9-16)",
+      "rooms": [
+        {
+          "code": "T5-PK09",
+          "name": "Phòng khám 9",
+          "serviceCode": null,
+          "zone": "A",
+          "x": 34,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 5, rẽ trái sang khu A, phòng thứ 1 bên phải hành lang"
+        },
+        {
+          "code": "T5-PK10",
+          "name": "Phòng khám 10",
+          "serviceCode": null,
+          "zone": "A",
+          "x": 23,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 5, rẽ trái sang khu A, phòng thứ 2 bên phải hành lang"
+        },
+        {
+          "code": "T5-PK11",
+          "name": "Phòng khám 11",
+          "serviceCode": null,
+          "zone": "A",
+          "x": 34,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 5, rẽ trái sang khu A, phòng thứ 1 bên trái hành lang"
+        },
+        {
+          "code": "T5-PK12",
+          "name": "Phòng khám 12",
+          "serviceCode": null,
+          "zone": "A",
+          "x": 23,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 5, rẽ trái sang khu A, phòng thứ 2 bên trái hành lang"
+        },
+        {
+          "code": "T5-PK13",
+          "name": "Phòng khám 13",
+          "serviceCode": null,
+          "zone": "B",
+          "x": 56,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 5, rẽ phải sang khu B, phòng thứ 1 bên trái hành lang"
+        },
+        {
+          "code": "T5-PK14",
+          "name": "Phòng khám 14",
+          "serviceCode": null,
+          "zone": "B",
+          "x": 67,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 5, rẽ phải sang khu B, phòng thứ 2 bên trái hành lang"
+        },
+        {
+          "code": "T5-PK15",
+          "name": "Phòng khám 15",
+          "serviceCode": null,
+          "zone": "B",
+          "x": 56,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 5, rẽ phải sang khu B, phòng thứ 1 bên phải hành lang"
+        },
+        {
+          "code": "T5-PK16",
+          "name": "Phòng khám 16",
+          "serviceCode": null,
+          "zone": "B",
+          "x": 67,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 5, rẽ phải sang khu B, phòng thứ 2 bên phải hành lang"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Nội soi",
+      "rooms": [
+        {
+          "code": "T6-NS01",
+          "name": "Nội soi dạ dày",
+          "serviceCode": "NOI_SOI_DD",
+          "zone": "A",
+          "x": 34,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 6, rẽ trái sang khu A, phòng thứ 1 bên phải hành lang"
+        },
+        {
+          "code": "T6-NS02",
+          "name": "Nội soi đại tràng",
+          "serviceCode": "NOI_SOI_DT",
+          "zone": "A",
+          "x": 23,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 6, rẽ trái sang khu A, phòng thứ 2 bên phải hành lang"
+        },
+        {
+          "code": "T6-HT",
+          "name": "Phòng hồi tỉnh",
+          "serviceCode": null,
+          "zone": "A",
+          "x": 34,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 6, rẽ trái sang khu A, phòng thứ 1 bên trái hành lang"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Y học hạt nhân",
+      "rooms": [
+        {
+          "code": "T7-PET01",
+          "name": "PET-CT",
+          "serviceCode": "PET_CT",
+          "zone": "A",
+          "x": 34,
+          "y": 1,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 7, rẽ trái sang khu A, phòng thứ 1 bên phải hành lang"
+        },
+        {
+          "code": "T7-XH01",
+          "name": "Xạ hình xương",
+          "serviceCode": "XA_HINH_XUONG",
+          "zone": "A",
+          "x": 34,
+          "y": 23,
+          "width": 10,
+          "height": 16,
+          "directions": "Thang máy trung tâm lên tầng 7, rẽ trái sang khu A, phòng thứ 1 bên trái hành lang"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Hoá trị trong ngày",
+      "rooms": []
+    },
+    {
+      "number": 9,
+      "name": "Nội trú - Ngoại",
+      "rooms": []
+    },
+    {
+      "number": 10,
+      "name": "Nội trú - Nội",
+      "rooms": []
+    },
+    {
+      "number": 11,
+      "name": "Nội trú - Phụ khoa, Vú",
+      "rooms": []
+    },
+    {
+      "number": 12,
+      "name": "Nội trú - Đầu cổ",
+      "rooms": []
+    }
+  ]
+}

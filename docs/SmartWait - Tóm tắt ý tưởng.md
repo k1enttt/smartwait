@@ -119,10 +119,10 @@ Thời gian dự kiến của SmartWait được tính lại theo thời gian th
 | Thành phần              | Công nghệ                                                 |
 | ----------------------- | --------------------------------------------------------- |
 | Frontend                | React + Vite, dạng web app cài được trên điện thoại (PWA) |
-| Backend / Cơ sở dữ liệu | [chưa chốt, đề xuất Supabase]                             |
-| Cập nhật thời gian thực | [chưa chốt, theo lựa chọn backend]                        |
+| Backend / Cơ sở dữ liệu | Node + Fastify (TypeScript), SQLite                       |
+| Cập nhật thời gian thực | Server-Sent Events, thông báo đẩy qua Web Push            |
 | Dữ liệu chỉ định        | HIS mô phỏng (dữ liệu mẫu), có thể thay bằng API HIS thật |
-| Triển khai              | [...]                                                     |
+| Triển khai              | Render, dự phòng Cloudflare Tunnel                        |
 
 
 ## 7. Phạm vi và hướng phát triển
