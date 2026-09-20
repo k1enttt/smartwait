@@ -73,3 +73,48 @@ it('vắng mặt lần thứ 3 thì lượt bị huỷ', () => {
     expect.objectContaining({ ticketId: ticket.id }),
   )
 })
+
+// R5 nối vào server (T06): lý do giữ chỗ phải nói đúng vì sao
+it('lượt chưa đủ thứ tự y khoa bị giữ chỗ với lý do chờ dịch vụ trước', () => {
+  store.reset()
+  const blocked = store
+    .startJourney('CD-0002')
+    .tickets.find((t) => t.serviceCode === 'XN_NUOC_TIEU')!
+  expect(blocked.blockedBy).toEqual(['SA_BUNG'])
+  expect(blocked.ready).toBe(false)
+
+  // Cần một lượt sẵn sàng đứng sau, nếu không thì không ai vượt qua và không ai bị giữ chỗ
+  const behind = store.startJourney('CD-0011').tickets.find((t) => t.roomCode === blocked.roomCode)!
+  expect(behind.ready).toBe(true)
+
+  let room = store.roomSnapshot(blocked.roomCode)
+  while (room.waiting[0]?.ticketId !== blocked.id) {
+    store.complete(store.callNext(blocked.roomCode).current!.ticketId)
+    room = store.roomSnapshot(blocked.roomCode)
+  }
+
+  room = store.callNext(blocked.roomCode)
+  expect(room.current?.ticketId).toBe(behind.id)
+  expect(room.held).toEqual([
+    {
+      ticketId: blocked.id,
+      number: blocked.number,
+      holdReason: 'WAITING_FOR_PREREQUISITE',
+      ready: false,
+    },
+  ])
+})
+
+it('giờ dự kiến hoàn tất và thứ tự đề xuất tôn trọng ràng buộc thứ tự (R6, R9)', () => {
+  store.reset()
+  const j = store.startJourney('CD-0002')
+  expect(j.estimatedFinishAt).not.toBeNull()
+
+  const byService = Object.fromEntries(j.tickets.map((t) => [t.serviceCode, t]))
+  // Siêu âm bụng phải bắt đầu trước xét nghiệm nước tiểu
+  expect(
+    byService.SA_BUNG!.estimatedStartAt!.localeCompare(byService.XN_NUOC_TIEU!.estimatedStartAt!),
+  ).toBeLessThan(0)
+  // Lượt bị chặn không bao giờ được đề xuất đi tiếp
+  expect(j.recommendedTicketId).not.toBe(byService.XN_NUOC_TIEU!.id)
+})

@@ -132,21 +132,17 @@ Việc này thuộc mức "phát triển sau". Điều kiện để làm đượ
 
 ## 5. Code đang làm tới đâu
 
-`server/store.ts` mới làm phần rút gọn:
+`core/rules.ts` giữ công thức, `server/store.ts` gom số liệu rồi gọi vào (`waitMinutes`, `recommendOrder`, `schedule`).
 
-```ts
-waitMinutes = peopleAhead * avgMinutes
-```
-
-| Phần | Trạng thái | Hệ quả nếu thiếu |
+| Phần | Trạng thái | Ghi chú |
 |---|---|---|
 | `nguoi_truoc × t_tb` | ✅ có | |
-| `con_lai` | ❌ chưa | Ước tính **ngắn hơn thực tế**, nhiều nhất là một lượt |
-| Bận ở phòng khác, thời gian đi bộ | ❌ chưa | Ước tính ngắn hơn khi bệnh nhân đang bận |
-| Giờ dự kiến hoàn tất | ❌ chưa | `estimatedFinishAt` trả `null` |
-| `t_tb` theo dữ liệu thật | ❌ chưa | Sai khi thực tế lệch số giả định |
+| `con_lai` | ✅ có | Đo từ `calledAt` của lượt đang trong phòng |
+| Bận ở phòng khác, thời gian đi bộ | ✅ có | `travelMinutes` lấy từ `mock/hospital-map.json` |
+| Giờ dự kiến hoàn tất | ✅ có | `estimatedFinishAt`, `estimatedStartAt`, `estimatedEndAt` |
+| `t_tb` theo dữ liệu thật | ❌ chưa | Sai khi thực tế lệch số giả định. Cần ghi `finished_at` trước |
 
-Ba dòng đầu là việc T01 và T04 trong tài liệu phân công.
+Chỗ còn ước lượng: bệnh nhân không bận phòng nào thì coi như đang đứng ở sảnh tầng 1, vì hệ thống không biết họ ở đâu.
 
 ## 6. Vì sao sai vài phút vẫn chấp nhận được
 
