@@ -10,6 +10,7 @@
     "dev:web": "vite web",
     "build": "vite build web",
     "start": "tsx --env-file-if-exists=.env server/main.ts",
+    "simulate": "tsx --env-file-if-exists=.env server/simulate.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
