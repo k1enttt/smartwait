@@ -180,8 +180,11 @@ export type RoomAlert = 'OVERLOADED' | 'IDLE' | null
  * Quá tải đo bằng phút chứ không đếm đầu người: 5 người chờ MRI lâu gấp bảy lần 5 người chờ X-quang.
  */
 export function roomAlert(room: RoomState, thresholds: AlertThresholds): RoomAlert {
-  // Phòng trống thì không gọi ai là đúng, không phải đứng yên
-  const idle = room.waiting > 0 && (room.minutesSinceLastCall ?? Infinity) >= thresholds.idleMinutes
+  // Phòng trống thì không gọi ai là đúng, không phải đứng yên.
+  // ponytail: phòng chưa gọi lần nào coi như vừa gọi, nếu không thì sau mỗi lần nạp lại
+  // dữ liệu mọi phòng đều báo đứng yên. Đo từ lúc server khởi động nếu cần bắt phòng
+  // mở cửa mà không ai trực.
+  const idle = room.waiting > 0 && (room.minutesSinceLastCall ?? 0) >= thresholds.idleMinutes
   if (idle) return 'IDLE'
   return room.waitMinutes >= thresholds.overloadedMinutes ? 'OVERLOADED' : null
 }

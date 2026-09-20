@@ -228,7 +228,11 @@ describe('F14 cảnh báo phòng', () => {
 
   it('có người chờ mà lâu không gọi thì báo đứng yên', () => {
     expect(alert({ waitMinutes: 30, waiting: 8, minutesSinceLastCall: 20 })).toBe('IDLE')
-    expect(alert({ waitMinutes: 30, waiting: 8, minutesSinceLastCall: null })).toBe('IDLE')
+  })
+
+  it('phòng chưa gọi lần nào thì chưa báo, dù đã có hàng chờ', () => {
+    // Nạp lại dữ liệu là mọi phòng rơi vào trạng thái này
+    expect(alert({ waitMinutes: 30, waiting: 8, minutesSinceLastCall: null })).toBe(null)
   })
 
   it('phòng trống thì không gọi ai vẫn là bình thường', () => {
