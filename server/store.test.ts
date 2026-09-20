@@ -2,6 +2,15 @@
 import { expect, it } from 'vitest'
 import * as store from './store.ts'
 
+const ticketOf = (orderCode: string, ticketId: string) =>
+  store.journeySnapshot(orderCode).tickets.find((t) => t.id === ticketId)!
+
+/** Phục vụ hết người phía trước mà không gọi tới lượt cần tìm */
+function drainBefore(roomCode: string, ticketId: string) {
+  while (store.roomSnapshot(roomCode).waiting[0]?.ticketId !== ticketId)
+    store.complete(store.callNext(roomCode).current!.ticketId)
+}
+
 /** Gọi và hoàn tất liên tục ở một phòng cho tới khi gọi trúng lượt cần tìm */
 function serveUntil(roomCode: string, ticketId: string) {
   for (;;) {
@@ -117,4 +126,35 @@ it('giờ dự kiến hoàn tất và thứ tự đề xuất tôn trọng ràng
   ).toBeLessThan(0)
   // Lượt bị chặn không bao giờ được đề xuất đi tiếp
   expect(j.recommendedTicketId).not.toBe(byService.XN_NUOC_TIEU!.id)
+})
+
+// R4 nối vào server (T06): hai con số chỉ server mới biết, core không tự kiểm được
+it('người đang trong phòng vẫn tính vào thời gian chờ (con_lai)', () => {
+  store.reset()
+  const xq = store.startJourney('CD-0001').tickets.find((t) => t.serviceCode === 'XQ')!
+  while (store.roomSnapshot(xq.roomCode).waiting.length > 2)
+    store.complete(store.callNext(xq.roomCode).current!.ticketId)
+
+  const before = ticketOf('CD-0001', xq.id)
+  expect(before.peopleAhead).toBe(1)
+
+  store.callNext(xq.roomCode) // người trước vào phòng: rời hàng chờ nhưng vẫn chiếm phòng
+  const after = ticketOf('CD-0001', xq.id)
+  expect(after.peopleAhead).toBe(0)
+  expect(after.waitMinutes).toBe(before.waitMinutes) // con_lai bù đúng phần vừa rời hàng
+})
+
+it('đang ở phòng khác thì chờ ít nhất bằng thời gian còn lại cộng đường đi', () => {
+  store.reset()
+  const own = store.startJourney('CD-0001').tickets
+  const xq = own.find((t) => t.serviceCode === 'XQ')!
+  const xn = own.find((t) => t.serviceCode === 'XN_MAU')!
+
+  // Dọn sạch hàng chờ X-quang, để hàng chờ không che mất ràng buộc đi lại
+  drainBefore(xq.roomCode, xq.id)
+  expect(ticketOf('CD-0001', xq.id).waitMinutes).toBe(0)
+
+  serveUntil(xn.roomCode, xn.id) // bệnh nhân đang trong phòng lấy máu
+  // 5 phút lấy máu còn lại + đi bộ tầng 2 sang tầng 1 (2 + 1 mỗi tầng)
+  expect(ticketOf('CD-0001', xq.id).waitMinutes).toBe(8)
 })
