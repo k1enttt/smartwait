@@ -1,0 +1,89 @@
+# SmartWait
+
+> _"Biết giờ khám, hết lo chờ đợi"_
+
+Ứng dụng điều phối bệnh nhân qua các phòng cận lâm sàng. Sau khi khám lâm sàng, bệnh nhân thường được chỉ định nhiều dịch vụ cùng lúc (xét nghiệm máu, siêu âm, X-quang) ở các phòng khác nhau. SmartWait cho bệnh nhân **chờ song song ở mọi phòng**, điều phối để không lỡ lượt, không sai thứ tự y khoa, và luôn biết còn phải chờ bao lâu.
+
+Dự án dự thi **RE:ACT – Youth Innovation for Resilient Communities** (NIC và UNDP tổ chức, Samsung hỗ trợ).
+
+## Trạng thái
+
+Đang ở mức **bộ khung chạy được**, chưa phải MVP đầy đủ.
+
+| Đã có | Chưa có |
+|---|---|
+| Bốc số cho mọi dịch vụ từ một mã phiếu | Ràng buộc thứ tự y khoa (R5), giờ dự kiến hoàn tất (R9) |
+| Hàng chờ, gọi số, hoàn tất | Thông báo đẩy (Web Push), chỉ đường (S03) |
+| Giữ chỗ khi bệnh nhân đang ở phòng khác | Mô phỏng bệnh nhân ảo (S05), đăng nhập nhân viên |
+| Cập nhật thời gian thực bằng SSE | Lưu trữ lâu dài (đang giữ dữ liệu trong bộ nhớ) |
+
+## Chạy thử
+
+Yêu cầu **Node 26** (xem `.nvmrc`).
+
+```bash
+npm install
+
+# Terminal 1: API
+npm run dev:server
+
+# Terminal 2: web
+npm run dev:web
+```
+
+Mở http://localhost:5173 rồi nhập mã phiếu mẫu, ví dụ `CD-0001`. Màn hình kỹ thuật viên ở `/room`.
+
+Chạy như khi triển khai, một tiến trình phục vụ cả web lẫn API:
+
+```bash
+npm run build
+npm start          # http://localhost:3000
+```
+
+Các lệnh khác: `npm run typecheck`, `npm test`.
+
+## Màn hình
+
+| Đường dẫn | Màn hình | Dùng cho |
+|---|---|---|
+| `/` | Nhập mã phiếu (S01) | Bệnh nhân |
+| `/journey/:orderCode` | Hành trình: các lượt, thời gian chờ, lượt nên đi tiếp (S02) | Bệnh nhân |
+| `/room` | Chọn phòng | Kỹ thuật viên |
+| `/room/:roomCode` | Gọi số của phòng (S04) | Kỹ thuật viên |
+
+## Cấu trúc thư mục
+
+```
+core/     Hợp đồng dữ liệu và lõi điều phối (hàm thuần, không đọc DB, không gọi mạng)
+server/   Node + Fastify: API, SSE, dữ liệu trong bộ nhớ, HIS và hệ thống bốc số giả lập
+web/      React + Vite: giao diện bệnh nhân và kỹ thuật viên
+mock/     Dữ liệu giả lập: sơ đồ bệnh viện, phiếu chỉ định, quy tắc thứ tự
+docs/     Tài liệu dự án
+```
+
+## Công nghệ
+
+TypeScript, React + Vite, Node + Fastify, Server-Sent Events. Chi tiết và lý do chọn: [docs/SmartWait - Tech stack và cách làm việc nhóm.md](<docs/SmartWait - Tech stack và cách làm việc nhóm.md>).
+
+## Dữ liệu mẫu
+
+Toàn bộ dữ liệu là **giả lập**, không phải dữ liệu bệnh viện thật: sơ đồ 12 tầng với 40 phòng, 20 phiếu chỉ định, thời gian thực hiện trung bình của 13 dịch vụ. `CD-0001` đến `CD-0006` là các phiếu cố định dùng để demo.
+
+Khởi động lại server là dữ liệu trở về trạng thái ban đầu. Muốn nạp lại giữa chừng: `POST /api/simulation/reset`.
+
+## Tài liệu
+
+Bắt đầu từ [docs/README.md](docs/README.md). Đáng đọc trước:
+
+- [Tóm tắt ý tưởng](<docs/SmartWait - Tóm tắt ý tưởng.md>) – vấn đề, người dùng, giải pháp
+- [Phạm vi MVP](<docs/SmartWait - Phạm vi MVP.md>) – tính năng F01–F19 theo mức ưu tiên
+- [Luồng nghiệp vụ và quy tắc phân luồng](<docs/SmartWait - Luồng nghiệp vụ và quy tắc phân luồng.md>) – quy tắc R1–R10
+- [Mô hình dữ liệu và API](<docs/SmartWait - Mô hình dữ liệu và API.md>) và [Quy ước response API](<docs/SmartWait - Quy ước response API.md>)
+- [Design system](<docs/SmartWait - Design system.md>) – màu, chữ, thành phần giao diện
+
+## Đóng góp
+
+- Không push thẳng lên `main`. Nhánh đặt tên `<loại>/<mã>-<mô-tả>`, ví dụ `feat/S02-journey-screen`.
+- Commit dạng `feat(core): mô tả bằng tiếng Việt`.
+- Pull request cần 1 người duyệt. Pull request sửa `core/` phải kèm test.
+- Code và tên trường dùng tiếng Anh; nội dung hiển thị, comment và tài liệu dùng tiếng Việt.
