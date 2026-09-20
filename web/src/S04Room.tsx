@@ -61,9 +61,10 @@ export function RoomScreen() {
       <p className="muted">
         Tầng {data.floor} · khoảng {data.avgMinutes} phút mỗi lượt ·{' '}
         <Link to="/room">Đổi phòng</Link> ·{' '}
-        <a href="/login" onClick={() => void logout()}>
+        {/* Đăng xuất xong RequireStaff tự đá về S11, không cần tự điều hướng */}
+        <button className="link" onClick={() => void logout()}>
           Đăng xuất
-        </a>
+        </button>
       </p>
       <div className="card">
         <h2 style={{ marginTop: 0 }}>Đang phục vụ</h2>

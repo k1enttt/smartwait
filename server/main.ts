@@ -10,7 +10,19 @@ import { publishAll, subscribe } from './sse.ts'
 import * as simulate from './simulate.ts'
 import * as store from './store.ts'
 
-const app = Fastify({ logger: true })
+const app = Fastify({
+  logger: {
+    serializers: {
+      // Token của nhân viên đi qua query vì EventSource không đặt được header (F20).
+      // Không để nó rơi vào log: log trên Render giữ lại, mà token còn hiệu lực khoảng một giờ.
+      req: (req) => ({
+        method: req.method,
+        url: req.url.replace(/([?&]token=)[^&]*/, '$1***'),
+        remoteAddress: req.ip,
+      }),
+    },
+  },
+})
 
 const fail = (code: ApiError['error']['code'], message: string): ApiError => ({
   error: { code, message },
