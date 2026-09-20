@@ -1,11 +1,13 @@
-// S02 – Hành trình (F04, F05, F07)
+// S02 – Hành trình (F04, F05, F07, F08)
 import { Link, useParams } from 'react-router'
 import type { JourneySnapshot } from '../../core/types.ts'
 import { STATUS_CLASS, STATUS_LABEL, useSse } from './api.ts'
+import { usePush } from './push.ts'
 
 export function JourneyScreen() {
   const { orderCode } = useParams()
   const { data, failed } = useSse<JourneySnapshot>(`/api/journeys/${orderCode}/events`)
+  const push = usePush(orderCode!)
 
   if (failed)
     return (
@@ -22,6 +24,19 @@ export function JourneyScreen() {
       <p className="muted">Phiếu {data.orderCode}</p>
       {data.status === 'DONE' && (
         <p className="banner banner--info">Bạn đã hoàn tất cận lâm sàng.</p>
+      )}
+      {push.supported && push.permission === 'default' && data.status !== 'DONE' && (
+        <p className="banner banner--info">
+          Bật thông báo để rời khu chờ mà không sợ lỡ lượt.{' '}
+          <button className="link" onClick={push.ask}>
+            Bật thông báo
+          </button>
+        </p>
+      )}
+      {push.failed && (
+        <p className="banner banner--error">
+          Chưa bật được thông báo trên máy này. Bạn vẫn theo dõi được hàng chờ ở màn hình này.
+        </p>
       )}
       <ul>
         {data.tickets.map((t) => (

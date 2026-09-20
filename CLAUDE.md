@@ -54,7 +54,7 @@ Xem `docs/SmartWait - Quy ước response API.md`. Điểm dễ sai:
 Bộ khung chạy được, chưa phải MVP. Những chỗ code lệch so với tài liệu — đừng tưởng là thiếu sót cần "sửa" khi không được yêu cầu:
 
 - `core/rules.ts` giữ R1, R4, R5, R6, R9; `store.ts` gọi vào đó, không tự tính. R7 làm trong `store.ts` (`absent`). R8/R10 chưa làm. Số liệu chỉ server biết (`peopleAhead`, `inServiceMinutes`, lượt đang bận ở phòng khác) gom trong `roomLoad`/`busyOf` rồi truyền vào `core/`.
-- Tài liệu tech stack nêu Tailwind, SQLite, Firebase Auth, Web Push, PWA. Code hiện dùng CSS thuần (`web/src/styles.css`) và bộ nhớ trong tiến trình. Web Push đã có **phía server** (`server/push.ts`, R8); service worker và phần xin quyền trên trình duyệt thì chưa. Firebase Auth đã có cho màn hình nhân viên (`server/auth.ts`, `web/src/auth.ts`, F20); thiếu cấu hình thì API nhân viên trả 503, `STAFF_AUTH=off` để tắt khi chạy thử. Tailwind và SQLite chưa có.
+- Tài liệu tech stack nêu Tailwind, SQLite, Firebase Auth, Web Push, PWA. Code hiện dùng CSS thuần (`web/src/styles.css`) và bộ nhớ trong tiến trình. Web Push chạy đủ hai đầu: server quyết định gửi gì (`server/push.ts`, R8), trình duyệt đăng ký ở `web/src/push.ts` và hiện thông báo bằng `web/public/sw.js`. Có manifest và icon nên thêm được vào màn hình chính, đó là điều kiện để iPhone nhận thông báo. Firebase Auth đã có cho màn hình nhân viên (`server/auth.ts`, `web/src/auth.ts`, F20); thiếu cấu hình thì API nhân viên trả 503, `STAFF_AUTH=off` để tắt khi chạy thử. Tailwind và SQLite chưa có.
 - Hàng chờ có "lượt giả" (`orderCode: null`) để hàng chờ không trống khi demo.
 - Comment bắt đầu bằng `ponytail:` đánh dấu chỗ đơn giản hoá có chủ ý, kèm hướng nâng cấp.
 

@@ -42,7 +42,7 @@ Trạng thái tính theo nhánh `main` cộng các pull request đang mở. Cậ
 | F05 | Giờ dự kiến hoàn tất tất cả dịch vụ | Bệnh nhân | Phải có | Hoàn thành |
 | F06 | Ràng buộc thứ tự giữa các dịch vụ | Hệ thống | Phải có | Hoàn thành |
 | F07 | Giữ chỗ khi trùng lượt hoặc chưa đủ điều kiện thứ tự | Hệ thống, Kỹ thuật viên | Phải có | Hoàn thành |
-| F08 | Thông báo sắp đến lượt: trên trang và Web Push | Bệnh nhân | Phải có | Đang làm |
+| F08 | Thông báo sắp đến lượt: trên trang và Web Push | Bệnh nhân | Phải có | Hoàn thành |
 | F09 | Chỉ đường bằng sơ đồ tĩnh | Bệnh nhân | Phải có | Hoàn thành |
 | F10 | Màn hình kỹ thuật viên: gọi số tiếp theo, hoàn tất, báo vắng mặt | Kỹ thuật viên | Phải có | Hoàn thành |
 | F11 | Script bệnh nhân ảo và kỹ thuật viên ảo | Script mô phỏng | Phải có | Hoàn thành |
