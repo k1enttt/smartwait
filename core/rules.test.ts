@@ -169,6 +169,15 @@ describe('R6 đề xuất phòng tiếp theo', () => {
     expect(codes(recommendOrder([xa, gan], 1, TRAVEL, rules))).toEqual(['XQ', 'DIEN_TIM'])
   })
 
+  it('kết quả không đổi khi đảo thứ tự đầu vào', () => {
+    // Ba lượt chênh nhau 1 phút: hoà phải tính theo lượt chờ ít nhất, không so từng cặp
+    const xa = plan('DIEN_TIM', { floor: 5, waitMinutes: 9 })
+    const gan = plan('XQ', { floor: 1, waitMinutes: 10 })
+    const xaHon = plan('SA_BUNG', { floor: 1, waitMinutes: 11 })
+    expect(codes(recommendOrder([xa, gan, xaHon], 1, TRAVEL, rules))[0]).toBe('XQ')
+    expect(codes(recommendOrder([xaHon, gan, xa], 1, TRAVEL, rules))[0]).toBe('XQ')
+  })
+
   it('bỏ qua lượt đã hoàn tất và đã huỷ', () => {
     const xong = plan('XN_MAU', { status: 'DONE' })
     const huy = plan('SA_BUNG', { status: 'CANCELLED' })

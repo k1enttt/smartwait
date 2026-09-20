@@ -73,8 +73,7 @@ export function waitMinutes(room: RoomLoad, busy: BusyAt | null, travel: Travel)
   const conLai =
     room.inServiceMinutes === null ? 0 : Math.max(0, room.avgMinutes - room.inServiceMinutes)
   const queue = conLai + room.peopleAhead * room.avgMinutes
-  if (!busy) return Math.round(queue)
-  const arriveAt = busy.remainingMinutes + travelMinutes(busy.floor, room.floor, travel)
+  const arriveAt = busy ? busy.remainingMinutes + travelMinutes(busy.floor, room.floor, travel) : 0
   return Math.round(Math.max(queue, arriveAt))
 }
 
@@ -92,20 +91,24 @@ export interface PlanTicket extends OwnTicket {
   doEarly: boolean
 }
 
-/** Nên đi `b` trước `a` không, khi đang đứng ở tầng `floor`. */
-function preferred(b: PlanTicket, a: PlanTicket, floor: number, travel: Travel): boolean {
+/** Lượt nên đi trước trong `pool`, khi đang đứng ở tầng `floor`. */
+function pickNext(pool: PlanTicket[], floor: number, travel: Travel): PlanTicket {
   // Lượt đang giữ chỗ được gọi ngay khi bệnh nhân rảnh nên luôn đi trước
-  if ((b.status === 'HELD') !== (a.status === 'HELD')) return b.status === 'HELD'
-  const gap = b.waitMinutes - a.waitMinutes
-  if (Math.abs(gap) >= TIE_MINUTES) return gap < 0
-  if (b.doEarly !== a.doEarly) return b.doEarly
-  return travelMinutes(floor, b.floor, travel) < travelMinutes(floor, a.floor, travel)
+  const held = pool.filter((t) => t.status === 'HELD')
+  const candidates = held.length > 0 ? held : pool
+  // Hoà là chênh dưới 2 phút so với lượt chờ ít nhất, không phải so từng cặp
+  const soonest = Math.min(...candidates.map((t) => t.waitMinutes))
+  const tied = candidates.filter((t) => t.waitMinutes - soonest < TIE_MINUTES)
+  return tied.reduce((a, b) => {
+    if (a.doEarly !== b.doEarly) return a.doEarly ? a : b
+    return travelMinutes(floor, a.floor, travel) <= travelMinutes(floor, b.floor, travel) ? a : b
+  })
 }
 
 /**
  * R6: thứ tự nên đi các phòng, lượt đầu tiên là lượt đề xuất.
- * Mỗi bước chọn lượt tốt nhất trong số đã đủ điều kiện (R5), rồi coi như đã làm xong
- * để tính bước kế. Lượt đã hoàn tất hoặc huỷ không nằm trong kết quả.
+ * Mỗi bước chọn lượt tốt nhất trong số đã đủ điều kiện (R5); lượt đã chọn rời khỏi `left`
+ * nên bước sau tính như thể nó đã xong. Lượt đã hoàn tất hoặc huỷ không nằm trong kết quả.
  */
 export function recommendOrder(
   tickets: PlanTicket[],
@@ -113,19 +116,15 @@ export function recommendOrder(
   travel: Travel,
   rules: ServiceRule[],
 ): PlanTicket[] {
-  const own = tickets.map((t) => ({ ...t }))
-  const left = own.filter((t) => t.status === 'WAITING' || t.status === 'HELD')
+  const left = tickets.filter((t) => t.status === 'WAITING' || t.status === 'HELD')
   const order: PlanTicket[] = []
   let floor = fromFloor
 
   while (left.length > 0) {
-    const free = left.filter((t) => blockedBy(t.serviceCode, own, rules).length === 0)
+    const free = left.filter((t) => blockedBy(t.serviceCode, left, rules).length === 0)
     // ponytail: ràng buộc vòng tròn thì không lượt nào đủ điều kiện; xếp đại còn hơn treo.
-    const pool = free.length > 0 ? free : left
-    const next = pool.reduce((best, t) => (preferred(t, best, floor, travel) ? t : best))
-
-    order.push(tickets.find((t) => t.id === next.id)!)
-    next.status = 'DONE' // bước sau tính như thể lượt này đã xong
+    const next = pickNext(free.length > 0 ? free : left, floor, travel)
+    order.push(next)
     floor = next.floor
     left.splice(left.indexOf(next), 1)
   }
