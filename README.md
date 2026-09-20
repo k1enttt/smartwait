@@ -15,7 +15,7 @@ Dự án dự thi **RE:ACT – Youth Innovation for Resilient Communities** (NIC
 | Đã có | Chưa có |
 |---|---|
 | Bốc số cho mọi dịch vụ từ một mã phiếu | Ràng buộc thứ tự y khoa (R5), giờ dự kiến hoàn tất (R9) |
-| Hàng chờ, gọi số, hoàn tất | Thông báo đẩy (Web Push), chỉ đường (S03) |
+| Hàng chờ, gọi số, hoàn tất | Thông báo đẩy (Web Push) |
 | Giữ chỗ khi bệnh nhân đang ở phòng khác | Màn hình điều khiển mô phỏng (S05), đăng nhập nhân viên |
 | Cập nhật thời gian thực bằng SSE | Lưu trữ lâu dài (đang giữ dữ liệu trong bộ nhớ) |
 
@@ -60,6 +60,7 @@ Bản trên Render dùng gói miễn phí nên **ngủ sau khoảng 15 phút kh�
 |---|---|---|
 | `/` | Nhập mã phiếu (S01) | Bệnh nhân |
 | `/journey/:orderCode` | Hành trình: các lượt, thời gian chờ, lượt nên đi tiếp (S02) | Bệnh nhân |
+| `/journey/:orderCode/:ticketId` | Chi tiết lượt, sơ đồ tầng và chỉ đường (S03) | Bệnh nhân |
 | `/room` | Chọn phòng | Kỹ thuật viên |
 | `/room/:roomCode` | Gọi số của phòng (S04) | Kỹ thuật viên |
 
