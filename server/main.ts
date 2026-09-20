@@ -6,6 +6,7 @@ import type { PushSubscription } from 'web-push'
 import type { ApiError, OkResponse } from '../core/types.ts'
 import * as push from './push.ts'
 import { publishAll, subscribe } from './sse.ts'
+import * as simulate from './simulate.ts'
 import * as store from './store.ts'
 
 const app = Fastify({ logger: true })
@@ -113,6 +114,8 @@ app.post<{ Params: { ticketId: string } }>('/api/tickets/:ticketId/complete', as
 app.post<{ Params: { ticketId: string } }>('/api/tickets/:ticketId/absent', async (req) =>
   mutate(() => store.absent(req.params.ticketId)),
 )
+app.post('/api/simulation/start', async () => (await simulate.start(), ok))
+app.post('/api/simulation/stop', async () => (simulate.stop(), ok))
 app.post('/api/simulation/reset', async () =>
   mutate(() => (store.reset(), push.resetNotices(), ok)),
 )
