@@ -14,10 +14,11 @@ Dự án dự thi **RE:ACT – Youth Innovation for Resilient Communities** (NIC
 
 | Đã có | Chưa có |
 |---|---|
-| Bốc số cho mọi dịch vụ từ một mã phiếu | Ràng buộc thứ tự y khoa (R5), giờ dự kiến hoàn tất (R9) |
-| Hàng chờ, gọi số, hoàn tất | Thông báo đẩy (Web Push) |
-| Giữ chỗ khi bệnh nhân đang ở phòng khác | Mô phỏng bệnh nhân ảo (S05), đăng nhập nhân viên |
-| Cập nhật thời gian thực bằng SSE | Lưu trữ lâu dài (đang giữ dữ liệu trong bộ nhớ) |
+| Bốc số cho mọi dịch vụ từ một mã phiếu | Service worker nhận thông báo trên trình duyệt |
+| Ràng buộc thứ tự y khoa (R5), giờ dự kiến hoàn tất (R9) | Chỉ đường trên sơ đồ tầng (S03) |
+| Hàng chờ, gọi số, hoàn tất, vắng mặt | Mô phỏng bệnh nhân ảo (S05), đăng nhập nhân viên |
+| Giữ chỗ khi bệnh nhân đang ở phòng khác | Lưu trữ lâu dài (đang giữ dữ liệu trong bộ nhớ) |
+| Cập nhật thời gian thực bằng SSE, gửi Web Push phía server | |
 
 ## Chạy thử
 
@@ -43,6 +44,10 @@ npm start          # http://localhost:3000
 ```
 
 Các lệnh khác: `npm run typecheck`, `npm test`.
+
+Thông báo đẩy cần một cặp khoá VAPID. Không có thì server tự sinh khi khởi động và in ra
+màn hình; chép hai dòng đó vào `.env` để đăng ký trên điện thoại còn dùng được sau khi
+khởi động lại. `.env` không được commit.
 
 Bản trên Render dùng gói miễn phí nên **ngủ sau khoảng 15 phút không có truy cập**, lần mở đầu tiên sau đó sẽ chờ khoảng nửa phút. Mở trước vài phút khi cần demo.
 

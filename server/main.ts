@@ -2,7 +2,9 @@ import fastifyStatic from '@fastify/static'
 import Fastify, { type FastifyError } from 'fastify'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
+import type { PushSubscription } from 'web-push'
 import type { ApiError, OkResponse } from '../core/types.ts'
+import * as push from './push.ts'
 import { publishAll, subscribe } from './sse.ts'
 import * as store from './store.ts'
 
@@ -36,10 +38,11 @@ app.setNotFoundHandler((req, reply) => {
 type OrderParams = { Params: { orderCode: string } }
 type RoomParams = { Params: { roomCode: string } }
 
-/** Chạy thao tác thay đổi dữ liệu rồi đẩy dữ liệu mới xuống mọi luồng SSE */
+/** Chạy thao tác thay đổi dữ liệu, đẩy dữ liệu mới xuống mọi luồng SSE rồi gửi thông báo (R8) */
 const mutate = <T>(fn: () => T) => {
   const result = fn()
   publishAll()
+  push.notifyAll(store.journeySnapshot)
   return result
 }
 
@@ -63,6 +66,31 @@ app.post<{ Body: { orderCode: string } }>(
 app.get<OrderParams>('/api/journeys/:orderCode', async (req) =>
   store.journeySnapshot(req.params.orderCode),
 )
+app.get('/api/push/public-key', async () => ({ publicKey: push.publicKey }))
+app.post<OrderParams & { Body: PushSubscription }>(
+  '/api/journeys/:orderCode/push-subscriptions',
+  {
+    schema: {
+      body: {
+        type: 'object',
+        required: ['endpoint', 'keys'],
+        properties: {
+          endpoint: { type: 'string', minLength: 1 },
+          keys: {
+            type: 'object',
+            required: ['p256dh', 'auth'],
+            properties: { p256dh: { type: 'string' }, auth: { type: 'string' } },
+          },
+        },
+      },
+    },
+  },
+  async (req) => {
+    store.journeySnapshot(req.params.orderCode) // mã phiếu sai thì 404, không nhận đăng ký
+    push.subscribe(req.params.orderCode, req.body)
+    return ok
+  },
+)
 app.get<OrderParams>('/api/journeys/:orderCode/events', (req, reply) => {
   const { orderCode } = req.params
   subscribe(req, reply, `journey:${orderCode}`, () => store.journeySnapshot(orderCode))
@@ -85,6 +113,8 @@ app.post<{ Params: { ticketId: string } }>('/api/tickets/:ticketId/complete', as
 app.post<{ Params: { ticketId: string } }>('/api/tickets/:ticketId/absent', async (req) =>
   mutate(() => store.absent(req.params.ticketId)),
 )
-app.post('/api/simulation/reset', async () => mutate(() => (store.reset(), ok)))
+app.post('/api/simulation/reset', async () =>
+  mutate(() => (store.reset(), push.resetNotices(), ok)),
+)
 
 await app.listen({ port: Number(process.env.PORT ?? 3000), host: '0.0.0.0' })
