@@ -152,3 +152,39 @@ export function schedule(order: PlanTicket[], fromFloor: number, travel: Travel)
     return { ticketId: t.id, startMinutes, endMinutes: cursor }
   })
 }
+
+/** Ngưỡng cảnh báo phòng, mục 6 tài liệu luồng nghiệp vụ. */
+export interface AlertThresholds {
+  /** Chờ từ bấy nhiêu phút trở lên thì coi là quá tải */
+  overloadedMinutes: number
+  /** Có người chờ mà bấy nhiêu phút không gọi ai thì coi là đứng yên */
+  idleMinutes: number
+}
+
+/** Tình hình một phòng, rút gọn còn những con số cảnh báo cần. */
+export interface RoomState {
+  /** T_cho của người vừa bốc số, tính bằng waitMinutes() với cả hàng chờ */
+  waitMinutes: number
+  /** Số lượt đang chờ hoặc giữ chỗ */
+  waiting: number
+  /** Số phút kể từ lần gọi gần nhất; null khi phòng chưa gọi lần nào */
+  minutesSinceLastCall: number | null
+}
+
+export type RoomAlert = 'OVERLOADED' | 'IDLE' | null
+
+/**
+ * F14: phòng này có gì bất thường không, `null` là bình thường.
+ * Đứng yên thắng quá tải khi trúng cả hai: phòng đông mà không ai gọi nghĩa là
+ * kỹ thuật viên bỏ máy, và đó cũng là nguyên nhân gây ra cái đông kia.
+ * Quá tải đo bằng phút chứ không đếm đầu người: 5 người chờ MRI lâu gấp bảy lần 5 người chờ X-quang.
+ */
+export function roomAlert(room: RoomState, thresholds: AlertThresholds): RoomAlert {
+  // Phòng trống thì không gọi ai là đúng, không phải đứng yên.
+  // ponytail: phòng chưa gọi lần nào coi như vừa gọi, nếu không thì sau mỗi lần nạp lại
+  // dữ liệu mọi phòng đều báo đứng yên. Đo từ lúc server khởi động nếu cần bắt phòng
+  // mở cửa mà không ai trực.
+  const idle = room.waiting > 0 && (room.minutesSinceLastCall ?? 0) >= thresholds.idleMinutes
+  if (idle) return 'IDLE'
+  return room.waitMinutes >= thresholds.overloadedMinutes ? 'OVERLOADED' : null
+}

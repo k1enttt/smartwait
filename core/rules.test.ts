@@ -5,11 +5,13 @@ import {
   blockedBy,
   isReady,
   recommendOrder,
+  roomAlert,
   schedule,
   travelMinutes,
   waitMinutes,
   type OwnTicket,
   type PlanTicket,
+  type RoomState,
 } from './rules.ts'
 
 const TRAVEL = { base: 2, perFloor: 1 } // mock/hospital-map.json
@@ -206,5 +208,38 @@ describe('R9 giờ dự kiến hoàn tất', () => {
       { ticketId: 't-XQ', startMinutes: 2, endMinutes: 6 },
       { ticketId: 't-MRI', startMinutes: 12, endMinutes: 42 },
     ])
+  })
+})
+
+describe('F14 cảnh báo phòng', () => {
+  const THRESHOLDS = { overloadedMinutes: 45, idleMinutes: 15 } // mục 6 tài liệu luồng nghiệp vụ
+  const alert = (room: Partial<RoomState>) =>
+    roomAlert({ waitMinutes: 0, waiting: 0, minutesSinceLastCall: 0, ...room }, THRESHOLDS)
+
+  it('phòng chạy bình thường thì không cảnh báo', () => {
+    expect(alert({ waitMinutes: 20, waiting: 4, minutesSinceLastCall: 3 })).toBe(null)
+  })
+
+  it('chờ quá ngưỡng thì báo quá tải', () => {
+    expect(alert({ waitMinutes: 60, waiting: 6, minutesSinceLastCall: 2 })).toBe('OVERLOADED')
+    expect(alert({ waitMinutes: 45, waiting: 6, minutesSinceLastCall: 2 })).toBe('OVERLOADED')
+    expect(alert({ waitMinutes: 44, waiting: 6, minutesSinceLastCall: 2 })).toBe(null)
+  })
+
+  it('có người chờ mà lâu không gọi thì báo đứng yên', () => {
+    expect(alert({ waitMinutes: 30, waiting: 8, minutesSinceLastCall: 20 })).toBe('IDLE')
+  })
+
+  it('phòng chưa gọi lần nào thì chưa báo, dù đã có hàng chờ', () => {
+    // Nạp lại dữ liệu là mọi phòng rơi vào trạng thái này
+    expect(alert({ waitMinutes: 30, waiting: 8, minutesSinceLastCall: null })).toBe(null)
+  })
+
+  it('phòng trống thì không gọi ai vẫn là bình thường', () => {
+    expect(alert({ waitMinutes: 0, waiting: 0, minutesSinceLastCall: 180 })).toBe(null)
+  })
+
+  it('vừa đông vừa không gọi thì báo đứng yên, vì đó là nguyên nhân', () => {
+    expect(alert({ waitMinutes: 90, waiting: 12, minutesSinceLastCall: 30 })).toBe('IDLE')
   })
 })
