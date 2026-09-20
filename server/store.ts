@@ -29,10 +29,16 @@ interface Ticket {
   serviceCode: string
   roomCode: string
   number: number
+  /** Vị trí trong hàng, mặc định bằng number; vắng mặt thì lùi lại (R7). Số thực để chèn không phải đánh số lại cả hàng */
+  queueOrder: number
   status: TicketStatus
   holdReason: HoldReason | null
+  absentCount: number
   calledAt: string | null
 }
+
+const ABSENT_SKIP = 3 // R7: lùi lại sau 3 lượt sẵn sàng kế tiếp
+const ABSENT_LIMIT = 3 // R7: vắng lần thứ 3 thì huỷ lượt
 
 const services = new Map(hospitalMap.services.map((s) => [s.code, s]))
 const rooms: RoomSummary[] = hospitalMap.floors.flatMap((f) =>
@@ -54,8 +60,10 @@ function addTicket(roomCode: string, serviceCode: string, orderCode: string | nu
     serviceCode,
     roomCode,
     number,
+    queueOrder: number,
     status: 'WAITING',
     holdReason: null,
+    absentCount: 0,
     calledAt: null,
   }
   tickets.push(t)
@@ -76,7 +84,9 @@ export const listRooms = () => rooms
 
 const isActive = (t: Ticket) => t.status === 'WAITING' || t.status === 'HELD'
 const activeIn = (roomCode: string) =>
-  tickets.filter((t) => t.roomCode === roomCode && isActive(t)).sort((a, b) => a.number - b.number)
+  tickets
+    .filter((t) => t.roomCode === roomCode && isActive(t))
+    .sort((a, b) => a.queueOrder - b.queueOrder)
 
 /** R1 rút gọn: bệnh nhân không đang được gọi ở phòng khác. Chưa có ràng buộc thứ tự R5. */
 const isReady = (t: Ticket) =>
@@ -112,7 +122,7 @@ export function journeySnapshot(orderCode: string): JourneySnapshot {
     const r = roomByCode.get(t.roomCode)!
     const s = services.get(t.serviceCode)!
     const peopleAhead = isActive(t)
-      ? activeIn(t.roomCode).filter((o) => o.number < t.number).length
+      ? activeIn(t.roomCode).filter((o) => o.queueOrder < t.queueOrder).length
       : 0
     return {
       id: t.id,
@@ -190,7 +200,7 @@ export function callNext(roomCode: string) {
     active.find((t) => t.status === 'WAITING' && isReady(t))
   if (next) {
     for (const t of active) {
-      if (t.status === 'WAITING' && t.number < next.number && !isReady(t)) {
+      if (t.status === 'WAITING' && t.queueOrder < next.queueOrder && !isReady(t)) {
         t.status = 'HELD'
         t.holdReason = 'BUSY_IN_OTHER_ROOM'
       }
@@ -202,15 +212,42 @@ export function callNext(roomCode: string) {
   return roomSnapshot(roomCode)
 }
 
-export function complete(ticketId: string) {
+/** Lượt đang được gọi, dùng cho hai thao tác kết thúc lượt: hoàn tất và vắng mặt */
+function calledTicket(ticketId: string, action: string) {
   const t = tickets.find((x) => x.id === ticketId)
   if (!t) throw new ApiFail(404, 'TICKET_NOT_FOUND', `Không có lượt ${ticketId}`)
   if (t.status !== 'CALLED')
     throw new ApiFail(
       409,
       'INVALID_TRANSITION',
-      `Không thể hoàn tất lượt đang ở trạng thái ${t.status}`,
+      `Không thể ${action} lượt đang ở trạng thái ${t.status}`,
     )
+  return t
+}
+
+export function complete(ticketId: string) {
+  const t = calledTicket(ticketId, 'hoàn tất')
   t.status = 'DONE'
+  return roomSnapshot(t.roomCode)
+}
+
+/** R7: vắng mặt thì lùi lại sau 3 lượt sẵn sàng kế tiếp; vắng lần thứ 3 thì huỷ lượt. */
+export function absent(ticketId: string) {
+  const t = calledTicket(ticketId, 'báo vắng')
+  t.calledAt = null
+  t.absentCount++
+  if (t.absentCount >= ABSENT_LIMIT) {
+    t.status = 'CANCELLED'
+    return roomSnapshot(t.roomCode)
+  }
+  t.status = 'WAITING'
+  const queue = activeIn(t.roomCode).filter((o) => o.id !== t.id)
+  // Chèn ngay sau lượt sẵn sàng thứ 3; ít hơn 3 lượt sẵn sàng thì xuống cuối hàng
+  const third = queue.filter(isReady)[ABSENT_SKIP - 1]
+  const after = third ?? queue.at(-1)
+  if (after) {
+    const before = queue[queue.indexOf(after) + 1]
+    t.queueOrder = before ? (after.queueOrder + before.queueOrder) / 2 : after.queueOrder + 1
+  }
   return roomSnapshot(t.roomCode)
 }

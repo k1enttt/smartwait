@@ -82,6 +82,9 @@ app.post<RoomParams>('/api/rooms/:roomCode/call-next', async (req) =>
 app.post<{ Params: { ticketId: string } }>('/api/tickets/:ticketId/complete', async (req) =>
   mutate(() => store.complete(req.params.ticketId)),
 )
+app.post<{ Params: { ticketId: string } }>('/api/tickets/:ticketId/absent', async (req) =>
+  mutate(() => store.absent(req.params.ticketId)),
+)
 app.post('/api/simulation/reset', async () => mutate(() => (store.reset(), ok)))
 
 await app.listen({ port: Number(process.env.PORT ?? 3000), host: '0.0.0.0' })
