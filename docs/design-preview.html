@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartWait – Preview design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Token: docs/SmartWait - Design system.md */
+      :root {
+        --brand-blue: #567cbd;
+        --primary: #4a6fad;
+        --primary-strong: #33518a;
+        --primary-bg: #eef3fb;
+        --brand-green: #6cbd45;
+        --success: #3f7a1f;
+        --success-bg: #f0f8ea;
+        --warning: #8a5a00;
+        --warning-bg: #fff4e5;
+        --danger: #c62828;
+        --danger-bg: #fdecec;
+        --text: #1a1d21;
+        --text-muted: #55606e;
+        --surface: #ffffff;
+        --bg: #f5f7fa;
+        --border: #d7dce3;
+
+        --font: 'Be Vietnam Pro', system-ui, sans-serif;
+        --text-number: 600 36px/1.2 var(--font);
+        --text-h1: 600 26px/1.3 var(--font);
+        --text-h2: 600 21px/1.35 var(--font);
+        --text-body: 400 18px/1.6 var(--font);
+        --text-small: 400 16px/1.5 var(--font);
+
+        --space-1: 4px;
+        --space-2: 8px;
+        --space-3: 12px;
+        --space-4: 16px;
+        --space-6: 24px;
+        --radius: 8px;
+        --max-width: 560px;
+      }
+
+      body {
+        font: var(--text-body);
+        color: var(--text);
+        background: var(--bg);
+        margin: 0 auto;
+        max-width: var(--max-width);
+        padding: var(--space-4);
+      }
+      h1 {
+        font: var(--text-h1);
+        margin: 0 0 var(--space-2);
+      }
+      h2 {
+        font: var(--text-h2);
+        margin: var(--space-6) 0 var(--space-3);
+      }
+      .muted {
+        color: var(--text-muted);
+        font: var(--text-small);
+      }
+      .number,
+      .minutes {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Thẻ */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: var(--space-3);
+        margin-bottom: var(--space-3);
+      }
+      .card--next {
+        border: 2px solid var(--brand-green);
+        background: var(--success-bg);
+      }
+      .card__title {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: var(--space-2);
+      }
+      .card__number {
+        font: var(--text-number);
+      }
+
+      /* Nhãn trạng thái */
+      .tag {
+        display: inline-block;
+        border-radius: var(--radius);
+        padding: var(--space-1) var(--space-2);
+        font: var(--text-small);
+        font-weight: 600;
+      }
+      .tag--waiting {
+        color: var(--text-muted);
+        background: var(--bg);
+      }
+      .tag--held {
+        color: var(--warning);
+        background: var(--warning-bg);
+      }
+      .tag--called {
+        color: var(--surface);
+        background: var(--primary);
+      }
+      .tag--done {
+        color: var(--success);
+        background: var(--success-bg);
+      }
+      .tag--cancelled {
+        color: var(--danger);
+        background: var(--danger-bg);
+      }
+      .tag--next {
+        color: var(--success);
+        background: transparent;
+        padding-left: 0;
+      }
+
+      /* Nút */
+      button {
+        font: var(--text-body);
+        font-weight: 600;
+        min-height: 48px;
+        padding: 0 var(--space-4);
+        border-radius: var(--radius);
+        border: 1px solid transparent;
+        cursor: pointer;
+      }
+      .btn--primary {
+        background: var(--primary);
+        color: var(--surface);
+      }
+      .btn--primary:active {
+        background: var(--primary-strong);
+      }
+      .btn--secondary {
+        background: var(--surface);
+        color: var(--primary-strong);
+        border-color: var(--border);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--primary-strong);
+        outline-offset: 2px;
+      }
+      .row {
+        display: flex;
+        gap: var(--space-3);
+        flex-wrap: wrap;
+      }
+
+      /* Ô nhập */
+      label {
+        display: block;
+        margin-bottom: var(--space-2);
+      }
+      input {
+        font: var(--text-body);
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 48px;
+        padding: 0 var(--space-3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+      }
+      input[aria-invalid='true'] {
+        border-color: var(--danger);
+      }
+
+      /* Thông báo */
+      .banner {
+        border-radius: var(--radius);
+        padding: var(--space-3);
+        margin-bottom: var(--space-3);
+        font: var(--text-small);
+      }
+      .banner--info {
+        background: var(--primary-bg);
+        color: var(--primary-strong);
+      }
+      .banner--error {
+        background: var(--danger-bg);
+        color: var(--danger);
+      }
+
+      /* Ô màu */
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: var(--space-2);
+      }
+      .swatch {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        font: var(--text-small);
+      }
+      .swatch__box {
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+      }
+      .swatch__name {
+        padding: var(--space-2);
+        background: var(--surface);
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: var(--space-6) 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>SmartWait – Preview design system</h1>
+    <p class="muted">Xem trên điện thoại để đánh giá đúng cỡ chữ.</p>
+
+    <h2>Màu</h2>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="swatch__box" style="background: var(--brand-blue); color: #fff">Aa chữ lớn</div>
+        <div class="swatch__name">--brand-blue<br />#567CBD</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__box" style="background: var(--primary); color: #fff">Aa 5.0:1</div>
+        <div class="swatch__name">--primary<br />#4A6FAD</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__box" style="background: var(--primary-strong); color: #fff">Aa 7.8:1</div>
+        <div class="swatch__name">--primary-strong<br />#33518A</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__box" style="background: var(--brand-green); color: #1a1d21">Aa chữ đen</div>
+        <div class="swatch__name">--brand-green<br />#6CBD45</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__box" style="background: var(--success); color: #fff">Aa 5.2:1</div>
+        <div class="swatch__name">--success<br />#3F7A1F</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__box" style="background: var(--warning); color: #fff">Aa 5.9:1</div>
+        <div class="swatch__name">--warning<br />#8A5A00</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__box" style="background: var(--danger); color: #fff">Aa 5.6:1</div>
+        <div class="swatch__name">--danger<br />#C62828</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch__box" style="background: var(--bg); color: var(--text-muted)">Aa nền trang</div>
+        <div class="swatch__name">--bg<br />#F5F7FA</div>
+      </div>
+    </div>
+
+    <h2>Chữ</h2>
+    <div class="card">
+      <div style="font: var(--text-number)" class="number">12</div>
+      <div style="font: var(--text-h1)">Huỳnh Ngọc Mai</div>
+      <div style="font: var(--text-h2)">Đang phục vụ</div>
+      <div style="font: var(--text-body)">Còn 3 người, khoảng 12 phút. Dòng này dùng cỡ chữ nền 18px.</div>
+      <div class="muted">Phiếu CD-0001 · chữ phụ 16px</div>
+    </div>
+
+    <h2>Nút</h2>
+    <div class="row">
+      <button class="btn--primary">Gọi tiếp</button>
+      <button class="btn--secondary">Hoàn tất</button>
+      <button class="btn--primary" disabled>Đang khoá</button>
+    </div>
+
+    <h2>Ô nhập</h2>
+    <div class="card">
+      <label for="code">Nhập mã phiếu chỉ định</label>
+      <input id="code" value="CD-0001" />
+      <p></p>
+      <label for="bad">Mã sai</label>
+      <input id="bad" value="CD-9999" aria-invalid="true" />
+      <p class="banner banner--error" style="margin-top: var(--space-3)">
+        Không tìm thấy mã phiếu, vui lòng kiểm tra lại
+      </p>
+    </div>
+
+    <h2>Thông báo</h2>
+    <p class="banner banner--info">Bật thông báo để được báo khi sắp tới lượt, kể cả khi tắt màn hình.</p>
+    <p class="banner banner--error">Bạn đã lỡ lượt ở phòng Siêu âm 1, đã được xếp lại hàng.</p>
+
+    <hr />
+
+    <h2>S02 – Hành trình</h2>
+    <div class="card card--next">
+      <span class="tag tag--next">Nên đi tiếp theo</span>
+      <div class="card__title">
+        <div>
+          <strong>X-quang</strong><br />
+          <span class="muted">X-quang 1, tầng 1</span>
+        </div>
+        <div class="card__number number">12</div>
+      </div>
+      <div>
+        Còn <span class="number">3</span> người, khoảng <span class="minutes">12</span> phút
+      </div>
+      <span class="tag tag--waiting">Đang chờ</span>
+    </div>
+
+    <div class="card">
+      <div class="card__title">
+        <div>
+          <strong>Xét nghiệm máu</strong><br />
+          <span class="muted">Lấy máu 2, tầng 2</span>
+        </div>
+        <div class="card__number number">45</div>
+      </div>
+      <span class="tag tag--held">Đang giữ chỗ</span>
+      <div class="muted">Bạn đang ở phòng khác, sẽ được gọi ngay khi xong</div>
+    </div>
+
+    <div class="card">
+      <div class="card__title">
+        <div>
+          <strong>Siêu âm bụng</strong><br />
+          <span class="muted">Siêu âm 3, tầng 3</span>
+        </div>
+        <div class="card__number number">23</div>
+      </div>
+      <span class="tag tag--called">Mời vào phòng</span>
+    </div>
+
+    <div class="card">
+      <div class="card__title">
+        <div>
+          <strong>Điện tim</strong><br />
+          <span class="muted">Điện tim, tầng 2</span>
+        </div>
+        <div class="card__number number">8</div>
+      </div>
+      <span class="tag tag--done">Hoàn tất</span>
+    </div>
+
+    <div class="card">
+      <div class="card__title">
+        <div>
+          <strong>Xét nghiệm nước tiểu</strong><br />
+          <span class="muted">Nhận mẫu nước tiểu, tầng 2</span>
+        </div>
+        <div class="card__number number">17</div>
+      </div>
+      <span class="tag tag--cancelled">Đã huỷ</span>
+    </div>
+
+    <h2>S04 – Gọi số của phòng</h2>
+    <div class="card">
+      <div style="font: var(--text-h1)">Siêu âm 1</div>
+      <div class="muted">Tầng 3 · khoảng 10 phút mỗi lượt</div>
+      <div style="font: var(--text-h2); margin-top: var(--space-3)">Đang phục vụ</div>
+      <div class="card__number number">24</div>
+      <div class="row" style="margin-top: var(--space-3)">
+        <button class="btn--primary">Hoàn tất</button>
+        <button class="btn--secondary" disabled>Gọi tiếp</button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font: var(--text-h2)">Đang giữ chỗ</div>
+      <div>
+        Số <span class="number">23</span> <span class="tag tag--held">Đang ở phòng khác</span>
+      </div>
+      <div style="font: var(--text-h2); margin-top: var(--space-3)">Đang chờ (3)</div>
+      <div>Số <span class="number">25</span></div>
+      <div>Số <span class="number">26</span></div>
+      <div>Số <span class="number">27</span></div>
+    </div>
+  </body>
+</html>
