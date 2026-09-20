@@ -31,28 +31,30 @@ Phần giả lập được gọi qua một hàm duy nhất cho mỗi hệ thố
 
 ## 3. Danh sách tính năng
 
-| ID | Tính năng | Vai trò | Mức |
-|---|---|---|---|
-| F01 | HIS giả lập: dữ liệu mẫu phiếu chỉ định | HIS (giả lập) | Phải có |
-| F02 | Hệ thống bốc số giả lập: cấp số và gán phòng cho từng dịch vụ | Hệ thống bốc số (giả lập) | Phải có |
-| F03 | Nhập mã phiếu, nhận số thứ tự cho mọi dịch vụ | Bệnh nhân | Phải có |
-| F04 | Trang lộ trình: số, phòng, người phía trước, thời gian chờ dự kiến từng phòng, phòng nên đi tiếp | Bệnh nhân | Phải có |
-| F05 | Giờ dự kiến hoàn tất tất cả dịch vụ | Bệnh nhân | Phải có |
-| F06 | Ràng buộc thứ tự giữa các dịch vụ | Hệ thống | Phải có |
-| F07 | Giữ chỗ khi trùng lượt hoặc chưa đủ điều kiện thứ tự | Hệ thống, Kỹ thuật viên | Phải có |
-| F08 | Thông báo sắp đến lượt: trên trang và Web Push | Bệnh nhân | Phải có |
-| F09 | Chỉ đường bằng sơ đồ tĩnh | Bệnh nhân | Phải có |
-| F10 | Màn hình kỹ thuật viên: gọi số tiếp theo, hoàn tất, báo vắng mặt | Kỹ thuật viên | Phải có |
-| F11 | Script bệnh nhân ảo và kỹ thuật viên ảo | Script mô phỏng | Phải có |
-| F12 | Quét QR mã phiếu bằng camera | Bệnh nhân | Nên có |
-| F13 | Form bác sĩ chỉ định (thay dữ liệu mẫu cố định) | HIS (giả lập) | Nên có |
-| F14 | Dashboard quản lý: tải, thời gian chờ từng phòng, cảnh báo quá tải hoặc phòng đứng yên | Quản lý | Nên có |
-| F15 | Nhắc chuẩn bị trước khi tới lượt (nhịn tiểu, nhịn ăn...) | Bệnh nhân | Nên có |
-| F16 | Thí nghiệm so sánh: bệnh nhân tự chọn thứ tự và theo lộ trình SmartWait | Script mô phỏng | Nên có |
-| F17 | Màn hình TV ở sảnh hiển thị số đang gọi | Bệnh nhân | Có thì tốt |
-| F18 | Ca ưu tiên chen hàng (người cao tuổi, cấp cứu) | Kỹ thuật viên | Có thì tốt |
-| F19 | Báo cáo thời gian chờ theo giờ, theo ngày | Quản lý | Có thì tốt |
-| F20 | Đăng nhập nhân viên cho màn hình kỹ thuật viên, mô phỏng và quản lý | Kỹ thuật viên, Quản lý | Phải có |
+Trạng thái tính theo nhánh `main` cộng các pull request đang mở. Cập nhật trong cùng pull request làm xong tính năng.
+
+| ID | Tính năng | Vai trò | Mức | Trạng thái |
+|---|---|---|---|---|
+| F01 | HIS giả lập: dữ liệu mẫu phiếu chỉ định | HIS (giả lập) | Phải có | Hoàn thành |
+| F02 | Hệ thống bốc số giả lập: cấp số và gán phòng cho từng dịch vụ | Hệ thống bốc số (giả lập) | Phải có | Hoàn thành |
+| F03 | Nhập mã phiếu, nhận số thứ tự cho mọi dịch vụ | Bệnh nhân | Phải có | Hoàn thành |
+| F04 | Trang lộ trình: số, phòng, người phía trước, thời gian chờ dự kiến từng phòng, phòng nên đi tiếp | Bệnh nhân | Phải có | Hoàn thành |
+| F05 | Giờ dự kiến hoàn tất tất cả dịch vụ | Bệnh nhân | Phải có | Hoàn thành |
+| F06 | Ràng buộc thứ tự giữa các dịch vụ | Hệ thống | Phải có | Hoàn thành |
+| F07 | Giữ chỗ khi trùng lượt hoặc chưa đủ điều kiện thứ tự | Hệ thống, Kỹ thuật viên | Phải có | Hoàn thành |
+| F08 | Thông báo sắp đến lượt: trên trang và Web Push | Bệnh nhân | Phải có | Đang làm |
+| F09 | Chỉ đường bằng sơ đồ tĩnh | Bệnh nhân | Phải có | Hoàn thành |
+| F10 | Màn hình kỹ thuật viên: gọi số tiếp theo, hoàn tất, báo vắng mặt | Kỹ thuật viên | Phải có | Đang làm |
+| F11 | Script bệnh nhân ảo và kỹ thuật viên ảo | Script mô phỏng | Phải có | Hoàn thành |
+| F12 | Quét QR mã phiếu bằng camera | Bệnh nhân | Nên có | Chưa làm |
+| F13 | Form bác sĩ chỉ định (thay dữ liệu mẫu cố định) | HIS (giả lập) | Nên có | Chưa làm |
+| F14 | Dashboard quản lý: tải, thời gian chờ từng phòng, cảnh báo quá tải hoặc phòng đứng yên | Quản lý | Nên có | Đang làm |
+| F15 | Nhắc chuẩn bị trước khi tới lượt (nhịn tiểu, nhịn ăn...) | Bệnh nhân | Nên có | Chưa làm |
+| F16 | Thí nghiệm so sánh: bệnh nhân tự chọn thứ tự và theo lộ trình SmartWait | Script mô phỏng | Nên có | Chưa làm |
+| F17 | Màn hình TV ở sảnh hiển thị số đang gọi | Bệnh nhân | Có thì tốt | Chưa làm |
+| F18 | Ca ưu tiên chen hàng (người cao tuổi, cấp cứu) | Kỹ thuật viên | Có thì tốt | Chưa làm |
+| F19 | Báo cáo thời gian chờ theo giờ, theo ngày | Quản lý | Có thì tốt | Chưa làm |
+| F20 | Đăng nhập nhân viên cho màn hình kỹ thuật viên, mô phỏng và quản lý | Kỹ thuật viên, Quản lý | Phải có | Đang làm |
 
 ## 4. User stories
 
