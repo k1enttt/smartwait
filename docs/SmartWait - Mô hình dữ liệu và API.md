@@ -160,7 +160,8 @@ Tất cả route có tiền tố `/api`. Body và response là JSON, trường t
 | `POST` | `/journeys` | Body `{ orderCode }`. Lấy phiếu từ HIS, bốc số mọi dịch vụ, trả về hành trình. Gọi lại với cùng mã thì trả về các lượt đã có, không bốc số mới | `JourneySnapshot` | S01 | F03 |
 | `GET` | `/journeys/:orderCode` | Hành trình: các lượt kèm dữ liệu tính toán, lượt nên đi, giờ dự kiến hoàn tất | `JourneySnapshot` | S02 | R4, R6, R9 |
 | `GET` | `/journeys/:orderCode/tickets/:ticketId` | Chi tiết một lượt kèm thông tin phòng và chỉ đường | Định nghĩa khi làm S03 | S03 | F09 |
-| `POST` | `/journeys/:orderCode/push-subscriptions` | Body là `PushSubscription` của trình duyệt | `OkResponse` | S02 | F08 |
+| `POST` | `/journeys/:orderCode/push-subscriptions` | Body là `PushSubscription` của trình duyệt. Mã phiếu chưa bốc số thì 404, không nhận đăng ký | `OkResponse` | S02 | F08 |
+| `GET` | `/push/public-key` | Khoá công khai VAPID, trình duyệt cần để đăng ký nhận thông báo | `{ "publicKey": "..." }` | S02 | F08 |
 
 ### Kỹ thuật viên (S04)
 
