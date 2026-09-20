@@ -79,8 +79,12 @@ app.get<RoomParams>('/api/rooms/:roomCode/events', (req, reply) => {
 app.post<RoomParams>('/api/rooms/:roomCode/call-next', async (req) =>
   mutate(() => store.callNext(req.params.roomCode)),
 )
-app.post<{ Params: { ticketId: string } }>('/api/tickets/:ticketId/complete', async (req) =>
+type TicketParams = { Params: { ticketId: string } }
+app.post<TicketParams>('/api/tickets/:ticketId/complete', async (req) =>
   mutate(() => store.complete(req.params.ticketId)),
+)
+app.post<TicketParams>('/api/tickets/:ticketId/absent', async (req) =>
+  mutate(() => store.absent(req.params.ticketId)),
 )
 app.post('/api/simulation/reset', async () => mutate(() => (store.reset(), ok)))
 
