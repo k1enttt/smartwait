@@ -53,3 +53,14 @@ export const STATUS_LABEL: Record<TicketStatus, string> = {
   DONE: 'Hoàn tất',
   CANCELLED: 'Đã huỷ',
 }
+
+/** Màu nhãn trạng thái, xem web/src/styles.css */
+export const STATUS_CLASS: Record<TicketStatus, string> = {
+  WAITING: 'tag tag--waiting',
+  HELD: 'tag tag--held',
+  CALLED: 'tag tag--called',
+  IN_SERVICE: 'tag tag--in-service',
+  ABSENT: 'tag tag--absent',
+  DONE: 'tag tag--done',
+  CANCELLED: 'tag tag--cancelled',
+}

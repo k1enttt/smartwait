@@ -33,17 +33,16 @@ export function OrderCodeScreen() {
       <h1>SmartWait</h1>
       <form onSubmit={submit}>
         <label htmlFor="code">Nhập mã phiếu chỉ định</label>
-        <p>
-          <input
-            id="code"
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-            placeholder="VD: CD-0001"
-            required
-          />{' '}
-          <button disabled={busy}>Bắt đầu</button>
-        </p>
-        {error && <p className="error">{error}</p>}
+        <input
+          id="code"
+          value={code}
+          onChange={(e) => setCode(e.target.value)}
+          placeholder="VD: CD-0001"
+          aria-invalid={error ? true : undefined}
+          required
+        />
+        {error && <p className="banner banner--error">{error}</p>}
+        <button disabled={busy}>Bắt đầu</button>
       </form>
     </main>
   )

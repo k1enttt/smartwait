@@ -14,7 +14,7 @@ export function RoomPicker() {
       <h1>Chọn phòng</h1>
       <ul>
         {rooms.map((r) => (
-          <li key={r.code}>
+          <li key={r.code} className="card">
             <Link to={`/room/${r.code}`}>
               Tầng {r.floor} – {r.name}
             </Link>
@@ -45,7 +45,7 @@ export function RoomScreen() {
   if (failed)
     return (
       <main>
-        <p className="error">Không có phòng {roomCode}.</p>
+        <p className="banner banner--error">Không có phòng {roomCode}.</p>
         <Link to="/room">Chọn phòng</Link>
       </main>
     )
@@ -59,26 +59,43 @@ export function RoomScreen() {
         Tầng {data.floor} · khoảng {data.avgMinutes} phút mỗi lượt ·{' '}
         <Link to="/room">Đổi phòng</Link>
       </p>
-      <h2>Đang phục vụ: {current ? `số ${current.number}` : 'không có'}</h2>
-      <p>
-        <button
-          disabled={!current}
-          onClick={() => run(`/api/tickets/${current!.ticketId}/complete`)}
-        >
-          Hoàn tất
-        </button>{' '}
-        <button disabled={!!current} onClick={() => run(`/api/rooms/${roomCode}/call-next`)}>
-          Gọi tiếp
-        </button>
-      </p>
-      {error && <p className="error">{error}</p>}
+      <div className="card">
+        <h2 style={{ marginTop: 0 }}>Đang phục vụ</h2>
+        <div className="card__number">{current ? current.number : '—'}</div>
+        <div className="row" style={{ marginTop: 'var(--space-3)' }}>
+          <button
+            disabled={!current}
+            onClick={() => run(`/api/tickets/${current!.ticketId}/complete`)}
+          >
+            Hoàn tất
+          </button>
+          <button
+            className="secondary"
+            disabled={!!current}
+            onClick={() => run(`/api/rooms/${roomCode}/call-next`)}
+          >
+            Gọi tiếp
+          </button>
+        </div>
+        {error && (
+          <p
+            className="banner banner--error"
+            style={{ marginTop: 'var(--space-3)', marginBottom: 0 }}
+          >
+            {error}
+          </p>
+        )}
+      </div>
       {data.held.length > 0 && (
         <>
           <h2>Đang giữ chỗ</h2>
           <ul>
             {data.held.map((h) => (
-              <li key={h.ticketId}>
-                Số {h.number} · {h.ready ? 'đã sẵn sàng, sẽ được gọi trước' : 'đang ở phòng khác'}
+              <li key={h.ticketId} className="card">
+                Số <span className="number">{h.number}</span>{' '}
+                <span className="tag tag--held">
+                  {h.ready ? 'Sẵn sàng, sẽ được gọi trước' : 'Đang ở phòng khác'}
+                </span>
               </li>
             ))}
           </ul>
@@ -87,8 +104,8 @@ export function RoomScreen() {
       <h2>Đang chờ ({data.waiting.length})</h2>
       <ul>
         {data.waiting.map((w) => (
-          <li key={w.ticketId}>
-            Số {w.number}
+          <li key={w.ticketId} className="card">
+            Số <span className="number">{w.number}</span>
             {!w.ready && <span className="muted"> · đang ở phòng khác</span>}
           </li>
         ))}

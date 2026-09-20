@@ -1,7 +1,7 @@
 // S02 – Hành trình (F04, F05, F07)
 import { Link, useParams } from 'react-router'
 import type { JourneySnapshot } from '../../core/types.ts'
-import { STATUS_LABEL, useSse } from './api.ts'
+import { STATUS_CLASS, STATUS_LABEL, useSse } from './api.ts'
 
 export function JourneyScreen() {
   const { orderCode } = useParams()
@@ -20,22 +20,34 @@ export function JourneyScreen() {
     <main>
       <h1>{data.patient.fullName}</h1>
       <p className="muted">Phiếu {data.orderCode}</p>
-      {data.status === 'DONE' && <p>Bạn đã hoàn tất cận lâm sàng.</p>}
+      {data.status === 'DONE' && (
+        <p className="banner banner--info">Bạn đã hoàn tất cận lâm sàng.</p>
+      )}
       <ul>
         {data.tickets.map((t) => (
-          <li key={t.id} className={t.id === data.recommendedTicketId ? 'highlight' : undefined}>
-            {t.id === data.recommendedTicketId && <strong>Nên đi tiếp theo</strong>}
-            <div>
-              <strong>{t.serviceName}</strong> – {t.roomName}, tầng {t.floor}
-            </div>
-            <div>
-              Số {t.number} · {STATUS_LABEL[t.status]}
+          <li
+            key={t.id}
+            className={`card${t.id === data.recommendedTicketId ? ' card--next' : ''}`}
+          >
+            {t.id === data.recommendedTicketId && (
+              <span className="tag tag--next">Nên đi tiếp theo</span>
+            )}
+            <div className="card__title">
+              <div>
+                <strong>{t.serviceName}</strong>
+                <div className="muted">
+                  {t.roomName}, tầng {t.floor}
+                </div>
+              </div>
+              <div className="card__number">{t.number}</div>
             </div>
             {(t.status === 'WAITING' || t.status === 'HELD') && (
               <div>
-                Còn {t.peopleAhead} người, khoảng {t.waitMinutes} phút
+                Còn <span className="number">{t.peopleAhead}</span> người, khoảng{' '}
+                <span className="number">{t.waitMinutes}</span> phút
               </div>
             )}
+            <span className={STATUS_CLASS[t.status]}>{STATUS_LABEL[t.status]}</span>
           </li>
         ))}
       </ul>
