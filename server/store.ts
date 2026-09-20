@@ -11,7 +11,7 @@ import type {
   RoomSummary,
   TicketStatus,
 } from '../core/types.ts'
-import { assignRooms, fetchOrder } from './adapters.ts'
+import { assignRooms, getOrder } from './adapters.ts'
 
 export class ApiFail extends Error {
   constructor(
@@ -91,7 +91,7 @@ function room(roomCode: string) {
 
 /** Bốc số cho mọi dịch vụ trong phiếu. Gọi lại cùng mã thì không cấp số mới. */
 export function startJourney(orderCode: string) {
-  const order = fetchOrder(orderCode)
+  const order = getOrder(orderCode)
   if (!order) throw new ApiFail(404, 'ORDER_NOT_FOUND', `Không có phiếu chỉ định ${orderCode}`)
   if (!tickets.some((t) => t.orderCode === orderCode)) {
     const seats = assignRooms(order.services, rooms, (code) => activeIn(code).length)
@@ -101,7 +101,7 @@ export function startJourney(orderCode: string) {
 }
 
 export function journeySnapshot(orderCode: string): JourneySnapshot {
-  const order = fetchOrder(orderCode)
+  const order = getOrder(orderCode)
   const own = tickets.filter((t) => t.orderCode === orderCode)
   if (!order || own.length === 0)
     throw new ApiFail(404, 'ORDER_NOT_FOUND', `Phiếu ${orderCode} chưa bốc số`)

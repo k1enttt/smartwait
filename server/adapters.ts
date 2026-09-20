@@ -6,7 +6,7 @@ import type { RoomSummary } from '../core/types.ts'
 const orders = new Map(ordersFile.orders.map((o) => [o.code, o]))
 
 /** F01 – HIS: phiếu chỉ định của một mã. `undefined` khi HIS không có mã này. */
-export const fetchOrder = (orderCode: string) => orders.get(orderCode)
+export const getOrder = (orderCode: string) => orders.get(orderCode)
 
 /**
  * F02 – hệ thống bốc số: mỗi dịch vụ vào phòng đang ít người chờ nhất.
