@@ -1,7 +1,16 @@
 // Số trong test lấy từ ví dụ trong tài liệu, đổi công thức thì phải đổi tài liệu cùng lúc.
 import { describe, expect, it } from 'vitest'
 import rulesFile from '../mock/service-rules.json' with { type: 'json' }
-import { blockedBy, isReady, travelMinutes, waitMinutes, type OwnTicket } from './rules.ts'
+import {
+  blockedBy,
+  isReady,
+  recommendOrder,
+  schedule,
+  travelMinutes,
+  waitMinutes,
+  type OwnTicket,
+  type PlanTicket,
+} from './rules.ts'
 
 const TRAVEL = { base: 2, perFloor: 1 } // mock/hospital-map.json
 const rules = rulesFile.rules
@@ -102,5 +111,91 @@ describe('R1 lượt sẵn sàng', () => {
   it('không sẵn sàng khi còn dịch vụ phải làm trước', () => {
     const own = journey('XN_MAU', 'SA_BUNG', 'XN_NUOC_TIEU')
     expect(isReady(ticket(own, 'XN_NUOC_TIEU'), own, rules)).toBe(false)
+  })
+})
+
+/** Một lượt đủ số liệu để xếp thứ tự; mặc định đang chờ, không phải làm sớm */
+const plan = (serviceCode: string, over: Partial<PlanTicket> = {}): PlanTicket => ({
+  id: `t-${serviceCode}`,
+  serviceCode,
+  status: 'WAITING',
+  floor: 1,
+  avgMinutes: 5,
+  waitMinutes: 0,
+  doEarly: false,
+  ...over,
+})
+
+const codes = (tickets: PlanTicket[]) => tickets.map((t) => t.serviceCode)
+
+describe('R6 đề xuất phòng tiếp theo', () => {
+  it('chọn lượt chờ ít nhất trước', () => {
+    const xq = plan('XQ', { floor: 1, avgMinutes: 4, waitMinutes: 12 })
+    const mau = plan('XN_MAU', { floor: 2, avgMinutes: 5, waitMinutes: 40, doEarly: true })
+    const sa = plan('SA_BUNG', { floor: 3, avgMinutes: 10, waitMinutes: 50 })
+    expect(codes(recommendOrder([mau, sa, xq], 1, TRAVEL, rules))).toEqual([
+      'XQ',
+      'XN_MAU',
+      'SA_BUNG',
+    ])
+  })
+
+  it('CD-0002: siêu âm bụng xếp trước nước tiểu dù nước tiểu chờ ít nhất', () => {
+    const nuocTieu = plan('XN_NUOC_TIEU', { floor: 2, avgMinutes: 3, waitMinutes: 2 })
+    const sa = plan('SA_BUNG', { floor: 3, avgMinutes: 10, waitMinutes: 30 })
+    const mau = plan('XN_MAU', { floor: 2, avgMinutes: 5, waitMinutes: 20, doEarly: true })
+    expect(codes(recommendOrder([nuocTieu, sa, mau], 1, TRAVEL, rules))).toEqual([
+      'XN_MAU',
+      'SA_BUNG',
+      'XN_NUOC_TIEU',
+    ])
+  })
+
+  it('lượt đang giữ chỗ đi trước dù chờ lâu hơn', () => {
+    const giuCho = plan('SA_BUNG', { status: 'HELD', floor: 3, waitMinutes: 30 })
+    const xq = plan('XQ', { floor: 1, waitMinutes: 5 })
+    expect(codes(recommendOrder([xq, giuCho], 1, TRAVEL, rules))).toEqual(['SA_BUNG', 'XQ'])
+  })
+
+  it('chênh dưới 2 phút thì ưu tiên dịch vụ nên làm sớm', () => {
+    const mau = plan('XN_MAU', { floor: 2, waitMinutes: 11, doEarly: true })
+    const xq = plan('XQ', { floor: 2, waitMinutes: 10 })
+    expect(codes(recommendOrder([xq, mau], 2, TRAVEL, rules))).toEqual(['XN_MAU', 'XQ'])
+  })
+
+  it('hoà và cùng mức ưu tiên thì chọn phòng gần hơn', () => {
+    const gan = plan('XQ', { floor: 1, waitMinutes: 10 })
+    const xa = plan('DIEN_TIM', { floor: 5, waitMinutes: 9 })
+    expect(codes(recommendOrder([xa, gan], 1, TRAVEL, rules))).toEqual(['XQ', 'DIEN_TIM'])
+  })
+
+  it('bỏ qua lượt đã hoàn tất và đã huỷ', () => {
+    const xong = plan('XN_MAU', { status: 'DONE' })
+    const huy = plan('SA_BUNG', { status: 'CANCELLED' })
+    const xq = plan('XQ', { waitMinutes: 12 })
+    expect(codes(recommendOrder([xong, huy, xq], 1, TRAVEL, rules))).toEqual(['XQ'])
+  })
+})
+
+describe('R9 giờ dự kiến hoàn tất', () => {
+  it('CD-0001 bắt đầu 8:00 ở tầng 1 thì xong sau 60 phút, đúng 9:00', () => {
+    const xq = plan('XQ', { floor: 1, avgMinutes: 4, waitMinutes: 12 })
+    const mau = plan('XN_MAU', { floor: 2, avgMinutes: 5, waitMinutes: 40, doEarly: true })
+    const sa = plan('SA_BUNG', { floor: 3, avgMinutes: 10, waitMinutes: 50 })
+    const order = recommendOrder([mau, sa, xq], 1, TRAVEL, rules)
+    expect(schedule(order, 1, TRAVEL)).toEqual([
+      { ticketId: 't-XQ', startMinutes: 12, endMinutes: 16 },
+      { ticketId: 't-XN_MAU', startMinutes: 40, endMinutes: 45 },
+      { ticketId: 't-SA_BUNG', startMinutes: 50, endMinutes: 60 },
+    ])
+  })
+
+  it('hàng chờ trống thì thời gian đi bộ quyết định', () => {
+    const xq = plan('XQ', { floor: 1, avgMinutes: 4 })
+    const mri = plan('MRI', { floor: 5, avgMinutes: 30 })
+    expect(schedule([xq, mri], 1, TRAVEL)).toEqual([
+      { ticketId: 't-XQ', startMinutes: 2, endMinutes: 6 },
+      { ticketId: 't-MRI', startMinutes: 12, endMinutes: 42 },
+    ])
   })
 })
