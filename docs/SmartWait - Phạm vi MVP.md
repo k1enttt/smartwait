@@ -54,7 +54,7 @@ Trạng thái tính theo nhánh `main` cộng các pull request đang mở. Cậ
 | F17 | Màn hình TV ở sảnh hiển thị số đang gọi | Bệnh nhân | Có thì tốt | Chưa làm |
 | F18 | Ca ưu tiên chen hàng (người cao tuổi, cấp cứu) | Kỹ thuật viên | Có thì tốt | Chưa làm |
 | F19 | Báo cáo thời gian chờ theo giờ, theo ngày | Quản lý | Có thì tốt | Chưa làm |
-| F20 | Đăng nhập nhân viên cho màn hình kỹ thuật viên, mô phỏng và quản lý | Kỹ thuật viên, Quản lý | Phải có | Đang làm |
+| F20 | Đăng nhập nhân viên cho màn hình kỹ thuật viên, bác sĩ, mô phỏng và quản lý | Kỹ thuật viên, Bác sĩ, Quản lý | Phải có | Đang làm |
 
 ## 4. User stories
 

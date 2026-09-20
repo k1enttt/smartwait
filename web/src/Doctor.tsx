@@ -4,10 +4,12 @@ import { useState, type FormEvent } from 'react'
 import hospitalMap from '../../mock/hospital-map.json'
 import type { Order } from '../../core/types.ts'
 import { api } from './api.ts'
+import { useStaffToken } from './auth.ts'
 
 const { services } = hospitalMap
 
 export function DoctorScreen() {
+  const token = useStaffToken()
   const [fullName, setFullName] = useState('')
   const [picked, setPicked] = useState<string[]>([])
   const [created, setCreated] = useState<Order | null>(null)
@@ -23,7 +25,7 @@ export function DoctorScreen() {
     setError('')
     try {
       setCreated(
-        await api<Order>('POST', '/api/orders', { patientName: fullName, services: picked }),
+        await api<Order>('POST', '/api/orders', { patientName: fullName, services: picked }, token),
       )
       setFullName('')
       setPicked([])

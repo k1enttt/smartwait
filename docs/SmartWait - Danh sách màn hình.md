@@ -53,11 +53,11 @@ S11. Đăng nhập nhân viên
 | Mã | Màn hình | Route | Người dùng / thiết bị | Tính năng |
 |---|---|---|---|---|
 | S06 | Dashboard quản lý | `/dashboard` | Quản lý / laptop | F14 |
-| S07 | Form bác sĩ chỉ định | `/doctor` | HIS giả lập / laptop | F13 |
+| S07 | Form bác sĩ chỉ định | `/doctor` | Bác sĩ (HIS giả lập) / laptop | F13, F20 |
 | S08 | Kết quả thí nghiệm so sánh | `/simulation/compare` | Nhóm demo / laptop | F16 |
 
 - S06: tải và thời gian chờ từng phòng, cảnh báo phòng quá tải hoặc đứng yên.
-- S07: nhập tên bệnh nhân, tích các dịch vụ, sinh mã phiếu. Mã QR để sau, khi làm F12 (quét QR).
+- S07: nhập tên bệnh nhân, tích các dịch vụ, sinh mã phiếu. Cần đăng nhập nhân viên (F20) vì đây là cửa nhập chỉ định, không phải màn hình bệnh nhân. Mã QR để sau, khi làm F12 (quét QR).
 - S08: so sánh tổng thời gian chờ giữa bệnh nhân tự chọn thứ tự và theo lộ trình SmartWait. Có thể gộp thành một tab của S05.
 
 ## 3. Có thì tốt

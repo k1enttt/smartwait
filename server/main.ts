@@ -84,6 +84,7 @@ app.post<{ Body: { orderCode: string } }>(
 app.post<{ Body: { patientName: string; services: string[] } }>(
   '/api/orders',
   {
+    ...staffOnly,
     schema: {
       body: {
         type: 'object',

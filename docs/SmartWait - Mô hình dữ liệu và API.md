@@ -185,6 +185,8 @@ Mọi route dưới đây cần đăng nhập nhân viên (F20): ID token của 
 
 ### Mô phỏng và HIS giả lập (S05, S07, S08)
 
+Đây là màn hình của nhóm demo và nhân viên, không phải của bệnh nhân, nên mọi route dưới đây cũng cần đăng nhập nhân viên (F20) như mục trên.
+
 | Method | Route | Mô tả | Response | Mức |
 |---|---|---|---|---|
 | `GET` | `/simulation` | Cấu hình và trạng thái mô phỏng | Định nghĩa khi làm S05 | Phải có |
