@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import type { PushSubscription } from 'web-push'
 import type { ApiError, OkResponse } from '../core/types.ts'
+import { bookableServiceCodes, createOrder } from './adapters.ts'
 import * as push from './push.ts'
 import { publishAll, subscribe } from './sse.ts'
 import * as simulate from './simulate.ts'
@@ -63,6 +64,30 @@ app.post<{ Body: { orderCode: string } }>(
     },
   },
   async (req) => mutate(() => store.startJourney(req.body.orderCode.trim().toUpperCase())),
+)
+app.post<{ Body: { patientName: string; services: string[] } }>(
+  '/api/orders',
+  {
+    schema: {
+      body: {
+        type: 'object',
+        required: ['patientName', 'services'],
+        properties: {
+          // pattern: tên toàn khoảng trắng lọt qua minLength rồi trim thành rỗng
+          patientName: { type: 'string', minLength: 1, maxLength: 100, pattern: '\\S' },
+          // Phiếu phải có ít nhất một dịch vụ, không trùng nhau, và phải là dịch vụ có phòng làm
+          services: {
+            type: 'array',
+            minItems: 1,
+            uniqueItems: true,
+            items: { type: 'string', enum: bookableServiceCodes },
+          },
+        },
+      },
+    },
+  },
+  // Tạo phiếu chưa sinh lượt nào nên không có gì để đẩy xuống SSE; bốc số là bước sau
+  async (req) => createOrder(req.body.patientName.trim(), req.body.services),
 )
 app.get<OrderParams>('/api/journeys/:orderCode', async (req) =>
   store.journeySnapshot(req.params.orderCode),

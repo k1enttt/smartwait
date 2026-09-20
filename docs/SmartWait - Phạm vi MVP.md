@@ -47,7 +47,7 @@ Trạng thái tính theo nhánh `main` cộng các pull request đang mở. Cậ
 | F10 | Màn hình kỹ thuật viên: gọi số tiếp theo, hoàn tất, báo vắng mặt | Kỹ thuật viên | Phải có | Hoàn thành |
 | F11 | Script bệnh nhân ảo và kỹ thuật viên ảo | Script mô phỏng | Phải có | Hoàn thành |
 | F12 | Quét QR mã phiếu bằng camera | Bệnh nhân | Nên có | Chưa làm |
-| F13 | Form bác sĩ chỉ định (thay dữ liệu mẫu cố định) | HIS (giả lập) | Nên có | Chưa làm |
+| F13 | Form bác sĩ chỉ định (thay dữ liệu mẫu cố định) | HIS (giả lập) | Nên có | Hoàn thành |
 | F14 | Dashboard quản lý: tải, thời gian chờ từng phòng, cảnh báo quá tải hoặc phòng đứng yên | Quản lý | Nên có | Đang làm |
 | F15 | Nhắc chuẩn bị trước khi tới lượt (nhịn tiểu, nhịn ăn...) | Bệnh nhân | Nên có | Chưa làm |
 | F16 | Thí nghiệm so sánh: bệnh nhân tự chọn thứ tự và theo lộ trình SmartWait | Script mô phỏng | Nên có | Chưa làm |

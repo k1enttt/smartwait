@@ -264,3 +264,23 @@ a {
   display: inline-block;
   padding: var(--space-3) 0;
 }
+
+/* Danh sách chọn dịch vụ (form bác sĩ chỉ định) */
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--space-3);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+}
+
+.check input {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+}

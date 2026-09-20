@@ -57,7 +57,7 @@ S11. Đăng nhập nhân viên
 | S08 | Kết quả thí nghiệm so sánh | `/simulation/compare` | Nhóm demo / laptop | F16 |
 
 - S06: tải và thời gian chờ từng phòng, cảnh báo phòng quá tải hoặc đứng yên.
-- S07: chọn bệnh nhân, tích các dịch vụ, sinh mã phiếu và QR.
+- S07: nhập tên bệnh nhân, tích các dịch vụ, sinh mã phiếu. Mã QR để sau, khi làm F12 (quét QR).
 - S08: so sánh tổng thời gian chờ giữa bệnh nhân tự chọn thứ tự và theo lộ trình SmartWait. Có thể gộp thành một tab của S05.
 
 ## 3. Có thì tốt
