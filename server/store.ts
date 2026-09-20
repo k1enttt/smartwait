@@ -2,7 +2,6 @@
 // Server chạy một tiến trình nên mỗi thao tác chạy trọn vẹn rồi mới tới thao tác sau (R2).
 import { randomUUID } from 'node:crypto'
 import hospitalMap from '../mock/hospital-map.json' with { type: 'json' }
-import ordersFile from '../mock/orders.json' with { type: 'json' }
 import type {
   ErrorCode,
   HoldReason,
@@ -12,6 +11,7 @@ import type {
   RoomSummary,
   TicketStatus,
 } from '../core/types.ts'
+import { assignRooms, getOrder } from './adapters.ts'
 
 export class ApiFail extends Error {
   constructor(
@@ -41,7 +41,6 @@ const rooms: RoomSummary[] = hospitalMap.floors.flatMap((f) =>
     .map((r) => ({ code: r.code, name: r.name, floor: f.number, serviceCode: r.serviceCode! })),
 )
 const roomByCode = new Map(rooms.map((r) => [r.code, r]))
-const orders = new Map(ordersFile.orders.map((o) => [o.code, o]))
 
 let tickets: Ticket[] = []
 let nextNumber = new Map<string, number>()
@@ -90,23 +89,19 @@ function room(roomCode: string) {
   return r
 }
 
-/** Hệ thống bốc số giả lập: mỗi dịch vụ vào phòng ít người chờ nhất. Gọi lại cùng mã thì không cấp số mới. */
+/** Bốc số cho mọi dịch vụ trong phiếu. Gọi lại cùng mã thì không cấp số mới. */
 export function startJourney(orderCode: string) {
-  const order = orders.get(orderCode)
+  const order = getOrder(orderCode)
   if (!order) throw new ApiFail(404, 'ORDER_NOT_FOUND', `Không có phiếu chỉ định ${orderCode}`)
   if (!tickets.some((t) => t.orderCode === orderCode)) {
-    for (const serviceCode of order.services) {
-      const target = rooms
-        .filter((r) => r.serviceCode === serviceCode)
-        .reduce((a, b) => (activeIn(b.code).length < activeIn(a.code).length ? b : a))
-      addTicket(target.code, serviceCode, orderCode)
-    }
+    const seats = assignRooms(order.services, rooms, (code) => activeIn(code).length)
+    for (const { serviceCode, room } of seats) addTicket(room.code, serviceCode, orderCode)
   }
   return journeySnapshot(orderCode)
 }
 
 export function journeySnapshot(orderCode: string): JourneySnapshot {
-  const order = orders.get(orderCode)
+  const order = getOrder(orderCode)
   const own = tickets.filter((t) => t.orderCode === orderCode)
   if (!order || own.length === 0)
     throw new ApiFail(404, 'ORDER_NOT_FOUND', `Phiếu ${orderCode} chưa bốc số`)
