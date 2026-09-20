@@ -10,6 +10,7 @@
     "dev:web": "vite web",
     "build": "vite build web",
     "start": "tsx server/main.ts",
+    "simulate": "tsx server/simulate.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

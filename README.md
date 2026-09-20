@@ -16,7 +16,7 @@ Dự án dự thi **RE:ACT – Youth Innovation for Resilient Communities** (NIC
 |---|---|
 | Bốc số cho mọi dịch vụ từ một mã phiếu | Ràng buộc thứ tự y khoa (R5), giờ dự kiến hoàn tất (R9) |
 | Hàng chờ, gọi số, hoàn tất | Thông báo đẩy (Web Push), chỉ đường (S03) |
-| Giữ chỗ khi bệnh nhân đang ở phòng khác | Mô phỏng bệnh nhân ảo (S05), đăng nhập nhân viên |
+| Giữ chỗ khi bệnh nhân đang ở phòng khác | Màn hình điều khiển mô phỏng (S05), đăng nhập nhân viên |
 | Cập nhật thời gian thực bằng SSE | Lưu trữ lâu dài (đang giữ dữ liệu trong bộ nhớ) |
 
 ## Chạy thử
@@ -41,6 +41,14 @@ Chạy như khi triển khai, một tiến trình phục vụ cả web lẫn API
 npm run build
 npm start          # http://localhost:3000
 ```
+
+Hàng chờ tự chạy khi demo (bệnh nhân ảo bốc số, kỹ thuật viên ảo gọi số và hoàn tất), cần server đang chạy:
+
+```bash
+npm run simulate
+```
+
+Chạy nhanh hơn hoặc chừa vài phòng cho người demo tự bấm: `SMARTWAIT_SPEED=60 SMARTWAIT_ROOMS=T1-XQ01 npm run simulate`.
 
 Các lệnh khác: `npm run typecheck`, `npm test`.
 

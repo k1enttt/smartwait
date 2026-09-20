@@ -8,6 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev:server     # API trên :3000 (tsx watch)
 npm run dev:web        # Vite trên :5173, proxy /api sang :3000
 npm run build && npm start   # một tiến trình phục vụ cả web lẫn API trên :3000
+npm run simulate       # bệnh nhân ảo và kỹ thuật viên ảo, cần server đang chạy
 npm run typecheck      # tsc --noEmit, bao cả core/ server/ web/src
 npm test               # vitest run
 npx vitest run server/store.test.ts          # một file
@@ -55,7 +56,7 @@ Bộ khung chạy được, chưa phải MVP. Những chỗ code lệch so với
 
 - `core/rules.ts` mới có R1, R4, R5 (T01, T02) và **server chưa dùng tới** — nối vào `store.ts` là việc T06. `store.ts` vẫn chạy bản rút gọn: R1 giản lược (`isReady`), R4/R6 tính thô trong `journeySnapshot`, R7 đã có (`absent`), R8/R9/R10 chưa làm — `blockedBy`, `estimatedStartAt`, `estimatedEndAt`, `estimatedFinishAt` luôn `null`.
 - Tài liệu tech stack nêu Tailwind, SQLite, Firebase Auth, Web Push, PWA. Code hiện dùng CSS thuần (`web/src/styles.css`) và bộ nhớ trong tiến trình; chưa có phần nào còn lại.
-- Hàng chờ có "lượt giả" (`orderCode: null`) để hàng chờ không trống khi demo.
+- Hàng chờ có "lượt giả" (`orderCode: null`) để hàng chờ không trống khi demo. `server/simulate.ts` chỉ gọi API công khai, không import `store.ts`.
 - Comment bắt đầu bằng `ponytail:` đánh dấu chỗ đơn giản hoá có chủ ý, kèm hướng nâng cấp.
 
 ## Git
