@@ -165,6 +165,8 @@ Tất cả route có tiền tố `/api`. Body và response là JSON, trường t
 
 ### Kỹ thuật viên (S04)
 
+Mọi route dưới đây cần đăng nhập nhân viên (F20): ID token của Firebase đặt ở header `Authorization: Bearer <token>`, riêng luồng SSE truyền qua `?token=` vì `EventSource` không đặt được header. Thiếu hoặc sai thì 401 `UNAUTHORIZED`.
+
 | Method | Route | Mô tả | Response | Quy tắc |
 |---|---|---|---|---|
 | `GET` | `/rooms` | Danh sách phòng cận lâm sàng, cho ô chọn phòng | `RoomSummary[]` | |

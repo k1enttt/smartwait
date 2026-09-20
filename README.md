@@ -15,8 +15,9 @@ Dự án dự thi **RE:ACT – Youth Innovation for Resilient Communities** (NIC
 | Đã có | Chưa có |
 |---|---|
 | Bốc số cho mọi dịch vụ từ một mã phiếu | Service worker nhận thông báo trên trình duyệt |
+| Đăng nhập nhân viên cho màn hình gọi số (F20) | Quét QR mã phiếu, dashboard quản lý |
 | Ràng buộc thứ tự y khoa (R5), giờ dự kiến hoàn tất (R9) | Chỉ đường trên sơ đồ tầng (S03) |
-| Hàng chờ, gọi số, hoàn tất, vắng mặt | Mô phỏng bệnh nhân ảo (S05), đăng nhập nhân viên |
+| Hàng chờ, gọi số, hoàn tất, vắng mặt | Mô phỏng bệnh nhân ảo (S05) |
 | Giữ chỗ khi bệnh nhân đang ở phòng khác | Lưu trữ lâu dài (đang giữ dữ liệu trong bộ nhớ) |
 | Cập nhật thời gian thực bằng SSE, gửi Web Push phía server | |
 
@@ -27,12 +28,18 @@ Yêu cầu **Node 26** (xem `.nvmrc`).
 ```bash
 npm install
 
+# Màn hình kỹ thuật viên cần đăng nhập. Chưa có khoá Firebase thì tắt đi để chạy thử:
+echo "STAFF_AUTH=off" > .env
+
 # Terminal 1: API
 npm run dev:server
 
 # Terminal 2: web
 npm run dev:web
 ```
+
+`.env` không có trên git, mỗi người tự tạo trên máy mình. Ai cần đăng nhập thật thì xem bảng
+biến môi trường ở cuối mục này.
 
 Mở http://localhost:5173 rồi nhập mã phiếu mẫu, ví dụ `CD-0001`. Màn hình kỹ thuật viên ở `/room`.
 
@@ -44,6 +51,23 @@ npm start          # http://localhost:3000
 ```
 
 Các lệnh khác: `npm run typecheck`, `npm test`.
+
+Màn hình kỹ thuật viên (`/room`) cần đăng nhập. Chưa cấu hình Firebase thì API nhân viên trả
+503 chứ **không tự mở ra**. Chạy thử trên máy mình mà chưa có Firebase thì đặt `STAFF_AUTH=off`
+trong `.env`; đừng đặt dòng này trên bản triển khai.
+
+```
+# .env — cho máy chủ
+FIREBASE_PROJECT_ID=...
+FIREBASE_CLIENT_EMAIL=...        # từ service account JSON
+FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+# .env — cho web, Vite đọc lúc build
+VITE_FIREBASE_API_KEY=...
+VITE_FIREBASE_AUTH_DOMAIN=...
+VITE_FIREBASE_PROJECT_ID=...
+```
+
+Tài khoản nhân viên tạo sẵn trong Firebase Console, bật Authentication > Email/Password.
 
 Thông báo đẩy cần một cặp khoá VAPID. Không có thì server tự sinh khi khởi động và in ra
 màn hình; chép hai dòng đó vào `.env` để đăng ký trên điện thoại còn dùng được sau khi

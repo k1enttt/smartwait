@@ -3,12 +3,14 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import type { RoomQueueSnapshot, RoomSummary } from '../../core/types.ts'
 import { api, ApiRequestError, useSse } from './api.ts'
+import { logout, useStaffToken } from './auth.ts'
 
 export function RoomPicker() {
   const [rooms, setRooms] = useState<RoomSummary[]>([])
+  const token = useStaffToken()
   useEffect(() => {
-    api<RoomSummary[]>('GET', '/api/rooms').then(setRooms)
-  }, [])
+    if (token) api<RoomSummary[]>('GET', '/api/rooms', undefined, token).then(setRooms)
+  }, [token])
   return (
     <main>
       <h1>Chọn phòng</h1>
@@ -27,14 +29,15 @@ export function RoomPicker() {
 
 export function RoomScreen() {
   const { roomCode } = useParams()
-  const { data, failed } = useSse<RoomQueueSnapshot>(`/api/rooms/${roomCode}/events`)
+  const token = useStaffToken()
+  const { data, failed } = useSse<RoomQueueSnapshot>(`/api/rooms/${roomCode}/events`, token)
   const [error, setError] = useState('')
 
   // Không cần dùng response: luồng SSE sẽ đẩy dữ liệu mới về
   async function run(url: string) {
     setError('')
     try {
-      await api('POST', url)
+      await api('POST', url, undefined, token)
     } catch (err) {
       setError(
         err instanceof ApiRequestError ? err.message : 'Không kết nối được, vui lòng thử lại',
@@ -57,7 +60,11 @@ export function RoomScreen() {
       <h1>{data.roomName}</h1>
       <p className="muted">
         Tầng {data.floor} · khoảng {data.avgMinutes} phút mỗi lượt ·{' '}
-        <Link to="/room">Đổi phòng</Link>
+        <Link to="/room">Đổi phòng</Link> ·{' '}
+        {/* Đăng xuất xong RequireStaff tự đá về S11, không cần tự điều hướng */}
+        <button className="link" onClick={() => void logout()}>
+          Đăng xuất
+        </button>
       </p>
       <div className="card">
         <h2 style={{ marginTop: 0 }}>Đang phục vụ</h2>

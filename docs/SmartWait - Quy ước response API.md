@@ -36,6 +36,8 @@
 | `TICKET_NOT_FOUND` | 404 | Lượt không tồn tại |
 | `INVALID_TRANSITION` | 409 | Chuyển trạng thái không hợp lệ, ví dụ hoàn tất lượt đang `WAITING` |
 | `ROOM_BUSY` | 409 | Gọi tiếp khi phòng còn lượt đang `CALLED` |
+| `UNAUTHORIZED` | 401 | Route của nhân viên (F20) mà thiếu token, token hỏng hoặc hết hạn |
+| `AUTH_NOT_CONFIGURED` | 503 | Máy chủ chưa có khoá Firebase. Không mặc định mở, xem README |
 | `INTERNAL` | 500 | Lỗi ngoài dự kiến. Chi tiết chỉ ghi vào log server, không gửi cho client |
 
 Thêm mã lỗi mới: thêm vào `ErrorCode` trong `core/types.ts` và vào bảng này trong cùng một pull request.
