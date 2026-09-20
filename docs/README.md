@@ -11,6 +11,7 @@
 | 3 | [Cây tính năng](SmartWait%20-%20Cây%20tính%20năng.jpg) ([bản sửa được](SmartWait%20-%20Cây%20tính%20năng.drawio)) | Tính năng F01–F20 nhóm theo người dùng | Cả nhóm |
 | 4 | [Luồng nghiệp vụ và quy tắc phân luồng](SmartWait%20-%20Luồng%20nghiệp%20vụ%20và%20quy%20tắc%20phân%20luồng.md) | Vòng đời một lượt, quy tắc R1–R10, ví dụ tính tay | Lõi điều phối, backend |
 | 4b | [Công thức thời gian chờ](SmartWait%20-%20Công%20thức%20thời%20gian%20chờ.md) | Cách tính thời gian chờ và giờ hoàn tất, `t_tb` lấy từ đâu, code đang làm tới đâu | Lõi điều phối, backend |
+| 4c | [Cơ chế vắng mặt](SmartWait%20-%20Cơ%20chế%20vắng%20mặt.md) | Xử lý khi gọi số mà bệnh nhân không có mặt: lùi hàng, huỷ sau 3 lần, rủi ro của tham số | Cả nhóm |
 | 5 | [Danh sách màn hình](SmartWait%20-%20Danh%20sách%20màn%20hình.md) | Màn hình S01–S11, route, nội dung chính, điều hướng | Frontend |
 | 6 | [Mô hình dữ liệu và API](SmartWait%20-%20Mô%20hình%20dữ%20liệu%20và%20API.md) | Bảng dữ liệu, endpoint REST, luồng SSE, dữ liệu mẫu | Backend, frontend |
 | 6b | [Quy ước response API](SmartWait%20-%20Quy%20ước%20response%20API.md) | Dạng response thành công và lỗi, mã lỗi, định dạng SSE | Backend, frontend |

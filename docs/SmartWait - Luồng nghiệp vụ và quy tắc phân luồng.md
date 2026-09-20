@@ -130,6 +130,8 @@ Kỹ thuật viên bấm "Vắng mặt" cho lượt `DUOC_GOI` khi bệnh nhân 
 - Bệnh nhân nhận thông báo đẩy "Bạn đã lỡ lượt ở phòng X".
 - Vắng lần thứ 3 ở cùng một lượt: chuyển sang `HUY`.
 
+Mô tả đầy đủ cho người không đọc code, kèm rủi ro của con số 3: [Cơ chế vắng mặt](SmartWait%20-%20C%C6%A1%20ch%E1%BA%BF%20v%E1%BA%AFng%20m%E1%BA%B7t.md).
+
 ### R8. Thông báo (F08)
 
 | Sự kiện | Điều kiện | Nội dung |
