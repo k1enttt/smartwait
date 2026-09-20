@@ -45,3 +45,31 @@ it('bệnh nhân bận ở phòng khác thì được giữ chỗ, rảnh thì �
 
   expect(() => store.callNext(sa.roomCode)).toThrow(store.ApiFail) // ROOM_BUSY
 })
+
+// R7: vắng mặt, mục 4 tài liệu luồng nghiệp vụ
+it('vắng mặt thì lùi lại sau 3 lượt sẵn sàng kế tiếp, số thứ tự giữ nguyên', () => {
+  store.reset()
+  const roomCode = store
+    .listRooms()
+    .find((r) => store.roomSnapshot(r.code).waiting.length > 4)!.code
+  const called = store.callNext(roomCode).current!
+
+  const room = store.absent(called.ticketId)
+  expect(room.current).toBeNull()
+  expect(room.waiting.findIndex((w) => w.ticketId === called.ticketId)).toBe(3)
+  expect(room.waiting[3]!.number).toBe(called.number) // bệnh nhân vẫn thấy đúng số cũ
+})
+
+it('vắng mặt lần thứ 3 thì lượt bị huỷ', () => {
+  store.reset()
+  const ticket = store.startJourney('CD-0001').tickets[0]!
+  for (let lan = 1; lan <= 3; lan++) {
+    serveUntil(ticket.roomCode, ticket.id)
+    store.absent(ticket.id)
+  }
+  const after = store.journeySnapshot('CD-0001').tickets.find((t) => t.id === ticket.id)!
+  expect(after.status).toBe('CANCELLED')
+  expect(store.roomSnapshot(ticket.roomCode).waiting).not.toContainEqual(
+    expect.objectContaining({ ticketId: ticket.id }),
+  )
+})
