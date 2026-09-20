@@ -1,0 +1,50 @@
+// S01 – Nhập mã phiếu (F03)
+import { useState, type FormEvent } from 'react'
+import { useNavigate } from 'react-router'
+import type { JourneySnapshot } from '../../core/types.ts'
+import { api, ApiRequestError } from './api.ts'
+
+export function OrderCodeScreen() {
+  const navigate = useNavigate()
+  const [code, setCode] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  async function submit(e: FormEvent) {
+    e.preventDefault()
+    setBusy(true)
+    setError('')
+    try {
+      const journey = await api<JourneySnapshot>('POST', '/api/journeys', { orderCode: code })
+      navigate(`/journey/${journey.orderCode}`)
+    } catch (err) {
+      setError(
+        err instanceof ApiRequestError && err.code === 'ORDER_NOT_FOUND'
+          ? 'Không tìm thấy mã phiếu, vui lòng kiểm tra lại'
+          : 'Không kết nối được, vui lòng thử lại',
+      )
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <main>
+      <h1>SmartWait</h1>
+      <form onSubmit={submit}>
+        <label htmlFor="code">Nhập mã phiếu chỉ định</label>
+        <p>
+          <input
+            id="code"
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            placeholder="VD: CD-0001"
+            required
+          />{' '}
+          <button disabled={busy}>Bắt đầu</button>
+        </p>
+        {error && <p className="error">{error}</p>}
+      </form>
+    </main>
+  )
+}
