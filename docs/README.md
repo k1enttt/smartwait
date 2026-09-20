@@ -10,10 +10,12 @@
 | 2 | [Phạm vi MVP](SmartWait%20-%20Phạm%20vi%20MVP.md) | Kịch bản demo, danh sách tính năng F01–F19 theo mức ưu tiên, user stories, những gì không làm | Cả nhóm |
 | 3 | [Cây tính năng](SmartWait%20-%20Cây%20tính%20năng.jpg) ([bản sửa được](SmartWait%20-%20Cây%20tính%20năng.drawio)) | Tính năng F01–F19 nhóm theo người dùng | Cả nhóm |
 | 4 | [Luồng nghiệp vụ và quy tắc phân luồng](SmartWait%20-%20Luồng%20nghiệp%20vụ%20và%20quy%20tắc%20phân%20luồng.md) | Vòng đời một lượt, quy tắc R1–R10, ví dụ tính tay | Lõi điều phối, backend |
+| 4b | [Công thức thời gian chờ](SmartWait%20-%20Công%20thức%20thời%20gian%20chờ.md) | Cách tính thời gian chờ và giờ hoàn tất, `t_tb` lấy từ đâu, code đang làm tới đâu | Lõi điều phối, backend |
 | 5 | [Danh sách màn hình](SmartWait%20-%20Danh%20sách%20màn%20hình.md) | Màn hình S01–S10, route, nội dung chính, điều hướng | Frontend |
 | 6 | [Mô hình dữ liệu và API](SmartWait%20-%20Mô%20hình%20dữ%20liệu%20và%20API.md) | Bảng dữ liệu, endpoint REST, luồng SSE, dữ liệu mẫu | Backend, frontend |
 | 6b | [Quy ước response API](SmartWait%20-%20Quy%20ước%20response%20API.md) | Dạng response thành công và lỗi, mã lỗi, định dạng SSE | Backend, frontend |
 | 7 | [Tech stack và cách làm việc nhóm](SmartWait%20-%20Tech%20stack%20và%20cách%20làm%20việc%20nhóm.md) | Công nghệ, cấu trúc thư mục, quy ước nhánh và commit, phân công, mốc thời gian | Cả nhóm |
+| 7b | [Phân công](SmartWait%20-%20Phân%20công.md) | Ai làm gì, bảng việc T01–T15 theo người, thứ tự làm, quy tắc tránh giẫm chân. Đối chiếu với Phạm vi MVP và Cây tính năng | Cả nhóm |
 | 8 | [Đối chiếu thể lệ](SmartWait%20-%20Đối%20chiếu%20thể%20lệ.md) | Thể lệ RE:ACT (hạn nộp 23:59 ngày 22/09/2026), đối chiếu 6 tiêu chí lựa chọn, những gì còn thiếu, kế hoạch thử nghiệm Living Lab | Cả nhóm |
 
 Người mới vào dự án: đọc 1, 2, 7, 8 trước, sau đó đọc tài liệu theo mảng mình phụ trách.
