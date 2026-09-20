@@ -1,4 +1,7 @@
+import fastifyStatic from '@fastify/static'
 import Fastify, { type FastifyError } from 'fastify'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import type { ApiError, OkResponse } from '../core/types.ts'
 import { publishAll, subscribe } from './sse.ts'
 import * as store from './store.ts'
@@ -19,7 +22,14 @@ app.setErrorHandler((err: FastifyError, req, reply) => {
   reply.code(500).send(fail('INTERNAL', 'Lỗi máy chủ, vui lòng thử lại'))
 })
 
+// Bản build của web (có sau `npm run build`); khi phát triển thì Vite phục vụ phần này
+const webDist = join(import.meta.dirname, '../web/dist')
+const hasWeb = existsSync(join(webDist, 'index.html'))
+if (hasWeb) await app.register(fastifyStatic, { root: webDist, wildcard: false })
+
 app.setNotFoundHandler((req, reply) => {
+  // Đường dẫn của web (ví dụ /journey/CD-0001) do React Router xử lý, trả index.html
+  if (hasWeb && !req.url.startsWith('/api')) return reply.sendFile('index.html')
   reply.code(404).send(fail('NOT_FOUND', `Không có đường dẫn ${req.method} ${req.url}`))
 })
 
