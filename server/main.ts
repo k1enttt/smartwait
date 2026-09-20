@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import type { PushSubscription } from 'web-push'
 import type { ApiError, OkResponse } from '../core/types.ts'
+import { requireStaff } from './auth.ts'
 import * as push from './push.ts'
 import { publishAll, subscribe } from './sse.ts'
 import * as simulate from './simulate.ts'
@@ -48,6 +49,9 @@ const mutate = <T>(fn: () => T) => {
 }
 
 const ok: OkResponse = { ok: true }
+
+/** F20: route của S04, S05, S06. Bệnh nhân (S01–S03) không đăng nhập, không qua đây. */
+const staffOnly = { preHandler: requireStaff }
 
 app.get('/api/health', async () => ok)
 
@@ -97,26 +101,30 @@ app.get<OrderParams>('/api/journeys/:orderCode/events', (req, reply) => {
   subscribe(req, reply, `journey:${orderCode}`, () => store.journeySnapshot(orderCode))
 })
 
-app.get('/api/rooms', async () => store.listRooms())
-app.get<RoomParams>('/api/rooms/:roomCode/queue', async (req) =>
+app.get('/api/rooms', staffOnly, async () => store.listRooms())
+app.get<RoomParams>('/api/rooms/:roomCode/queue', staffOnly, async (req) =>
   store.roomSnapshot(req.params.roomCode),
 )
-app.get<RoomParams>('/api/rooms/:roomCode/events', (req, reply) => {
+app.get<RoomParams>('/api/rooms/:roomCode/events', staffOnly, (req, reply) => {
   const { roomCode } = req.params
   subscribe(req, reply, `room:${roomCode}`, () => store.roomSnapshot(roomCode))
 })
-app.post<RoomParams>('/api/rooms/:roomCode/call-next', async (req) =>
+app.post<RoomParams>('/api/rooms/:roomCode/call-next', staffOnly, async (req) =>
   mutate(() => store.callNext(req.params.roomCode)),
 )
-app.post<{ Params: { ticketId: string } }>('/api/tickets/:ticketId/complete', async (req) =>
-  mutate(() => store.complete(req.params.ticketId)),
+app.post<{ Params: { ticketId: string } }>(
+  '/api/tickets/:ticketId/complete',
+  staffOnly,
+  async (req) => mutate(() => store.complete(req.params.ticketId)),
 )
-app.post<{ Params: { ticketId: string } }>('/api/tickets/:ticketId/absent', async (req) =>
-  mutate(() => store.absent(req.params.ticketId)),
+app.post<{ Params: { ticketId: string } }>(
+  '/api/tickets/:ticketId/absent',
+  staffOnly,
+  async (req) => mutate(() => store.absent(req.params.ticketId)),
 )
-app.post('/api/simulation/start', async () => (await simulate.start(), ok))
-app.post('/api/simulation/stop', async () => (simulate.stop(), ok))
-app.post('/api/simulation/reset', async () =>
+app.post('/api/simulation/start', staffOnly, async () => (await simulate.start(), ok))
+app.post('/api/simulation/stop', staffOnly, async () => (simulate.stop(), ok))
+app.post('/api/simulation/reset', staffOnly, async () =>
   mutate(() => (store.reset(), push.resetNotices(), ok)),
 )
 

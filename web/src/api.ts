@@ -11,10 +11,19 @@ export class ApiRequestError extends Error {
   }
 }
 
-export async function api<T>(method: 'GET' | 'POST', url: string, body?: unknown): Promise<T> {
+/** `token`: chỉ màn hình nhân viên truyền vào (F20). Màn hình bệnh nhân bỏ trống. */
+export async function api<T>(
+  method: 'GET' | 'POST',
+  url: string,
+  body?: unknown,
+  token?: string | null,
+): Promise<T> {
   const res = await fetch(url, {
     method,
-    headers: body === undefined ? undefined : { 'content-type': 'application/json' },
+    headers: {
+      ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+      ...(token ? { authorization: `Bearer ${token}` } : {}),
+    },
     body: body === undefined ? undefined : JSON.stringify(body),
   })
   if (!res.ok) {
@@ -27,20 +36,25 @@ export async function api<T>(method: 'GET' | 'POST', url: string, body?: unknown
 /**
  * Mở luồng SSE, trả về dữ liệu mới nhất.
  * `failed`: server từ chối luồng (ví dụ mã không tồn tại). Rớt mạng thì EventSource tự kết nối lại.
+ *
+ * `token`: luồng của nhân viên (F20). `EventSource` không đặt được header nên token đi qua query.
+ * `null` nghĩa là chưa sẵn sàng, chưa mở luồng. Bỏ trống với màn hình bệnh nhân.
  */
-export function useSse<T>(url: string) {
+export function useSse<T>(url: string, token?: string | null) {
   const [data, setData] = useState<T | null>(null)
   const [failed, setFailed] = useState(false)
+  const full = token ? `${url}?token=${encodeURIComponent(token)}` : url
   useEffect(() => {
+    if (token === null) return
     setData(null)
     setFailed(false)
-    const es = new EventSource(url)
+    const es = new EventSource(full)
     es.onmessage = (e) => setData(JSON.parse(e.data) as T)
     es.onerror = () => {
       if (es.readyState === EventSource.CLOSED) setFailed(true)
     }
     return () => es.close()
-  }, [url])
+  }, [full, token])
   return { data, failed }
 }
 
