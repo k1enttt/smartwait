@@ -185,4 +185,4 @@ Bảng màu lấy cảm hứng từ logo Bệnh viện Ung bướu TP.HCM, nhưn
 
 ## 6. Chưa có trong tài liệu này
 
-Thêm khi làm tới, không dựng trước: biểu tượng (icon), hiệu ứng chuyển động, trạng thái đang tải dạng khung xương, theme tối, sơ đồ tầng (F09) và biểu đồ dashboard (F14).
+Thêm khi làm tới, không dựng trước: biểu tượng (icon), hiệu ứng chuyển động, trạng thái đang tải dạng khung xương, theme tối và biểu đồ dashboard (F14). Sơ đồ tầng (F09) dùng token sẵn có, xem `.map` trong `web/src/styles.css`.

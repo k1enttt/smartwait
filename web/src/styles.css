@@ -214,3 +214,53 @@ ul {
 a {
   color: var(--primary-strong);
 }
+
+/* Sơ đồ tầng (S03) */
+.map {
+  margin: 0 0 var(--space-3);
+}
+
+.map svg {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.map__floor {
+  fill: var(--surface);
+}
+
+.map__hall {
+  fill: var(--bg);
+}
+
+.map__room {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 0.4;
+}
+
+.map__room--here {
+  fill: var(--success-bg);
+  stroke: var(--success);
+  stroke-width: 1.2;
+}
+
+.map__label,
+.map__core {
+  font: 600 2.6px/1 var(--font);
+  fill: var(--text-muted);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.map__core {
+  font-size: 2.2px;
+}
+
+.card__link {
+  display: inline-block;
+  padding: var(--space-3) 0;
+}
