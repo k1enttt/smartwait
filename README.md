@@ -6,6 +6,8 @@
 
 Dự án dự thi **RE:ACT – Youth Innovation for Resilient Communities** (NIC và UNDP tổ chức, Samsung hỗ trợ).
 
+**Bản chạy thử: https://smartwait-a4km.onrender.com** — nhập mã phiếu `CD-0001` để xem thử. Màn hình kỹ thuật viên ở [/room](https://smartwait-a4km.onrender.com/room).
+
 ## Trạng thái
 
 Đang ở mức **bộ khung chạy được**, chưa phải MVP đầy đủ.
@@ -33,7 +35,7 @@ npm run dev:web
 
 Mở http://localhost:5173 rồi nhập mã phiếu mẫu, ví dụ `CD-0001`. Màn hình kỹ thuật viên ở `/room`.
 
-Chạy như khi triển khai, một tiến trình phục vụ cả web lẫn API:
+Chạy như khi triển khai, một tiến trình phục vụ cả web lẫn API (đây cũng là cách bản trên Render chạy):
 
 ```bash
 npm run build
@@ -41,6 +43,8 @@ npm start          # http://localhost:3000
 ```
 
 Các lệnh khác: `npm run typecheck`, `npm test`.
+
+Bản trên Render dùng gói miễn phí nên **ngủ sau khoảng 15 phút không có truy cập**, lần mở đầu tiên sau đó sẽ chờ khoảng nửa phút. Mở trước vài phút khi cần demo.
 
 ## Màn hình
 
