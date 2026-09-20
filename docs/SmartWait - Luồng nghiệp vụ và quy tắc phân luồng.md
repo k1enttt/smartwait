@@ -95,24 +95,9 @@ Chỉ lượt đã thực sự tới lượt mới được giữ chỗ. Lượt
 
 ### R4. Thời gian chờ dự kiến (F04)
 
-Với lượt `l` ở phòng X:
-
-```
-nguoi_truoc(l) = số lượt đứng trước l theo thứ tự R3, không tính lượt đang thực hiện
-T_cho(l)       = con_lai(X) + nguoi_truoc(l) × t_tb(dịch vụ của X)
-con_lai(X)     = max(0, t_tb − số phút lượt hiện tại của X đã thực hiện)   (0 nếu X đang trống)
-```
-
-Nếu bệnh nhân đang bận ở phòng khác, lượt này không thể bắt đầu trước khi bệnh nhân xong phòng đó và đi tới:
-
-```
-T_cho(l) = max(T_cho(l), thời gian còn lại ở phòng hiện tại + di_chuyen(phòng hiện tại, X))
-di_chuyen(P, Q) = 2 + |tầng P − tầng Q|   (phút)
-```
+`T_cho = con_lai(X) + nguoi_truoc × t_tb`, cộng thêm ràng buộc khi bệnh nhân đang bận ở phòng khác. Công thức đầy đủ và ví dụ: [Công thức thời gian chờ](SmartWait%20-%20C%C3%B4ng%20th%E1%BB%A9c%20th%E1%BB%9Di%20gian%20ch%E1%BB%9D.md), mục 2.
 
 `T_cho` được tính lại mỗi khi hàng chờ của phòng thay đổi (gọi, hoàn tất, vắng mặt, có lượt mới).
-
-Trong MVP, `t_tb` là số cố định trong dữ liệu mẫu. Tính `t_tb` từ dữ liệu thực tế là hướng phát triển sau.
 
 ### R5. Ràng buộc thứ tự y khoa (F06)
 
@@ -159,18 +144,7 @@ Không gửi "Sắp đến lượt" khi bệnh nhân đang `DANG_THUC_HIEN` ở 
 
 ### R9. Giờ dự kiến hoàn tất (F05)
 
-Mô phỏng bệnh nhân đi lần lượt theo đề xuất R6:
-
-```
-con_tro = bây giờ;  phong_truoc = vị trí hiện tại
-lặp khi còn lượt chưa hoàn tất:
-    l = lượt được R6 chọn
-    bat_dau = max(con_tro + di_chuyen(phong_truoc, phòng của l), bây giờ + T_cho(l))
-    con_tro = bat_dau + t_tb(l);  phong_truoc = phòng của l
-gio_hoan_tat = con_tro
-```
-
-Đây là ước tính: mô phỏng không tính việc hàng chờ thay đổi trong lúc bệnh nhân đi. Kết quả được tính lại mỗi khi `T_cho` của một lượt thay đổi.
+Mô phỏng bệnh nhân đi lần lượt theo đề xuất R6, mỗi bước lấy thời điểm muộn hơn giữa "đi bộ tới nơi" và "hàng chờ tới lượt". Công thức: [Công thức thời gian chờ](SmartWait%20-%20C%C3%B4ng%20th%E1%BB%A9c%20th%E1%BB%9Di%20gian%20ch%E1%BB%9D.md), mục 3.
 
 ### R10. Ca ưu tiên (F18, Có thì tốt)
 
