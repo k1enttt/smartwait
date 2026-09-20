@@ -1,0 +1,56 @@
+# SmartWait – Phân công
+
+> Giai đoạn: hoàn thành các tính năng `Phải có` trên nền bộ khung đã chạy. Mã tính năng (F), quy tắc (R), màn hình (S) theo các tài liệu tương ứng. Mỗi dòng là một việc, một người có nhiều dòng.
+
+## 1. Bảng việc
+
+| Mã | Việc | Người | Vùng code | Chờ việc | Xong khi |
+|---|---|---|---|---|---|
+| T01 | R4: thời gian chờ đầy đủ (thời gian còn lại của lượt đang làm, thời gian di chuyển) | Kiên | `core/` | | Test R4 qua, số phút khớp ví dụ trong tài liệu luồng nghiệp vụ |
+| T02 | R5: ràng buộc thứ tự y khoa (F06) | Kiên | `core/` | | Lượt chưa đủ điều kiện có `blockedBy` và không được đề xuất |
+| T03 | R6: đề xuất phòng tiếp theo, kèm phá hoà | Kiên | `core/` | T01, T02 | Phiếu CD-0002 (siêu âm bụng trước nước tiểu) được đề xuất đúng thứ tự |
+| T04 | R9: giờ dự kiến hoàn tất (F05) | Kiên | `core/` | T01, T03 | Ví dụ CD-0001 ra 9:00 như tài liệu |
+| T05 | CI trên GitHub Actions: `npm ci`, typecheck, test mỗi pull request | Kiên | `.github/` | | Pull request hiện dấu kiểm xanh |
+| T06 | Thay phần tính giản lược trong `server/store.ts` bằng `core/rules.ts` | Khánh | `server/` | T01–T04 | Không còn comment `ponytail:` về R4/R6 trong `store.ts` |
+| T07 | R7: vắng mặt, API `POST /tickets/:id/absent` (F10) | Khánh | `server/` | | Vắng 1 lần lùi 3 chỗ, vắng 3 lần chuyển `CANCELLED` |
+| T08 | Web Push phía server (F08): khoá VAPID, lưu đăng ký, gửi theo R8 | Khánh | `server/` | | Điện thoại thật nhận được thông báo khi lượt sắp tới |
+| T09 | Đăng nhập nhân viên cho S04, S05 (chờ nhóm chốt, xem mục 4) | Khánh | `server/`, `web/` | | Không đăng nhập thì không gọi được API của kỹ thuật viên |
+| T10 | S02 hoàn chỉnh: giờ dự kiến hoàn tất, lý do bị chặn, trạng thái giữ chỗ | Phong | `web/` | T04, T06 | Ba thông tin trên hiện đúng trên điện thoại |
+| T11 | Service worker, xin quyền, nhận và bấm thông báo (F08 phía trình duyệt) | Phong | `web/` | T08 | Khoá màn hình vẫn nhận thông báo; bấm vào mở đúng S03 |
+| T12 | S03: chi tiết lượt, sơ đồ tầng SVG, hướng dẫn bằng chữ (F09) | Phong | `web/` | | Mỗi phòng có sơ đồ đánh dấu vị trí, vẽ từ `mock/hospital-map.json` |
+| T13 | Script bệnh nhân ảo và kỹ thuật viên ảo (F11) | Nhân | `server/` | | Bật lên thì mọi phòng có hàng chờ tự chạy, chỉ gọi qua API công khai |
+| T14 | S05: bật/tắt mô phỏng, chỉnh tốc độ, danh sách mã phiếu mẫu | Nhân | `web/` | T13 | Bật và tắt được khi demo, tắt là dừng hẳn |
+| T15 | Nút "Vắng mặt" ở S04 | Nhân | `web/` | T07 | Bấm thì lượt lùi hàng, màn hình cập nhật ngay |
+
+## 2. Thứ tự
+
+**Đợt 1 – làm ngay, không phụ thuộc ai:** T01, T02 (Kiên) · T07, T08 (Khánh) · T12 (Phong) · T13 (Nhân)
+
+**Đợt 2 – sau khi đợt 1 xong:** T03, T04, T05 (Kiên) · T06, T09 (Khánh) · T10, T11 (Phong) · T14, T15 (Nhân)
+
+Hai việc nên bắt đầu sớm nhất:
+
+- **T08 và T11 (Web Push)** là rủi ro kỹ thuật lớn nhất: service worker, quyền thông báo, hạn chế trên iPhone. Khánh và Phong thống nhất cách làm trước khi code, và thử thông suốt một lần càng sớm càng tốt.
+- **T13 (mô phỏng)** xong sớm thì cả nhóm có hàng chờ thật để thử, không phải bấm tay.
+
+## 3. Quy tắc tránh giẫm chân
+
+1. **Chia theo thư mục, không theo màn hình:** Kiên sửa `core/`, Khánh sửa `server/`, Phong và Nhân chia nhau `web/src/`. Cần đụng vùng của người khác thì nhắn trước.
+2. **`core/types.ts` là chỗ duy nhất cả 4 người dùng chung.** Thêm trường thì tự nhiên, đổi tên hoặc xoá trường phải báo cả nhóm.
+3. **Pull request nhỏ, mỗi ngày một cái.** Gom nhiều ngày vào một PR lớn sẽ đụng nhau nặng hơn.
+
+## 4. Chưa phân, cần nhóm chốt
+
+| Việc | Đề xuất |
+|---|---|
+| Đăng nhập nhân viên (T09) | Chưa có mã tính năng. Đề xuất thêm **F20, mức Phải có**, vì link công khai thì ai cũng bấm được "Gọi tiếp" |
+| SQLite | **Hoãn.** Dữ liệu nạp lại được từ `mock/`, MVP không cần lưu lâu dài. Chỉ làm nếu Living Lab chạy nhiều ngày |
+| Wireframe S01–S05 | Đã có design system và trang xem trước. Wireframe riêng có thể bỏ, vì giao diện thật đã theo đúng bộ token |
+
+## 5. Xong việc sớm thì nhận gì
+
+Theo thứ tự:
+
+1. **Việc đang chặn người khác** (cột "Chờ việc" ở bảng trên).
+2. Việc còn trống ở mục 4.
+3. Tính năng mức `Nên có`: F12 quét QR, F13 form bác sĩ chỉ định, F14 dashboard quản lý, F16 thí nghiệm so sánh.
