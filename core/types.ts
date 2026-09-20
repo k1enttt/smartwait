@@ -85,6 +85,8 @@ export type ErrorCode =
   | 'TICKET_NOT_FOUND'
   | 'INVALID_TRANSITION'
   | 'ROOM_BUSY'
+  | 'UNAUTHORIZED'
+  | 'AUTH_NOT_CONFIGURED'
 
 export interface ApiError {
   error: { code: ErrorCode; message: string }
