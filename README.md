@@ -17,7 +17,7 @@ Dự án dự thi **RE:ACT – Youth Innovation for Resilient Communities** (NIC
 | Bốc số cho mọi dịch vụ từ một mã phiếu | Service worker nhận thông báo trên trình duyệt |
 | Đăng nhập nhân viên cho màn hình gọi số (F20) | Quét QR mã phiếu, dashboard quản lý |
 | Ràng buộc thứ tự y khoa (R5), giờ dự kiến hoàn tất (R9) | Chỉ đường trên sơ đồ tầng (S03) |
-| Hàng chờ, gọi số, hoàn tất, vắng mặt | Mô phỏng bệnh nhân ảo (S05), đăng nhập nhân viên |
+| Hàng chờ, gọi số, hoàn tất, vắng mặt | Mô phỏng bệnh nhân ảo (S05) |
 | Giữ chỗ khi bệnh nhân đang ở phòng khác | Lưu trữ lâu dài (đang giữ dữ liệu trong bộ nhớ) |
 | Cập nhật thời gian thực bằng SSE, gửi Web Push phía server | |
 
@@ -28,12 +28,18 @@ Yêu cầu **Node 26** (xem `.nvmrc`).
 ```bash
 npm install
 
+# Màn hình kỹ thuật viên cần đăng nhập. Chưa có khoá Firebase thì tắt đi để chạy thử:
+echo "STAFF_AUTH=off" > .env
+
 # Terminal 1: API
 npm run dev:server
 
 # Terminal 2: web
 npm run dev:web
 ```
+
+`.env` không có trên git, mỗi người tự tạo trên máy mình. Ai cần đăng nhập thật thì xem bảng
+biến môi trường ở cuối mục này.
 
 Mở http://localhost:5173 rồi nhập mã phiếu mẫu, ví dụ `CD-0001`. Màn hình kỹ thuật viên ở `/room`.
 
