@@ -71,6 +71,13 @@ export function RoomScreen() {
           </button>
           <button
             className="secondary"
+            disabled={!current}
+            onClick={() => run(`/api/tickets/${current!.ticketId}/absent`)}
+          >
+            Vắng mặt
+          </button>
+          <button
+            className="secondary"
             disabled={!!current}
             onClick={() => run(`/api/rooms/${roomCode}/call-next`)}
           >
