@@ -1,6 +1,8 @@
 # SmartWait – Phân công
 
-> Giai đoạn: hoàn thành các tính năng `Phải có` trên nền bộ khung đã chạy. Mã tính năng (F), quy tắc (R), màn hình (S) theo các tài liệu tương ứng. Mỗi dòng là một việc, một người có nhiều dòng.
+> Giai đoạn: hoàn thành các tính năng `Phải có` trên nền bộ khung đã chạy. Mỗi dòng là một việc, một người có nhiều dòng.
+>
+> Danh sách tính năng và mức ưu tiên: [Phạm vi MVP](SmartWait%20-%20Ph%E1%BA%A1m%20vi%20MVP.md) (F01–F19), xem nhanh ở [Cây tính năng](SmartWait%20-%20C%C3%A2y%20t%C3%ADnh%20n%C4%83ng.jpg). Quy tắc R1–R10: [Luồng nghiệp vụ](SmartWait%20-%20Lu%E1%BB%93ng%20nghi%E1%BB%87p%20v%E1%BB%A5%20v%C3%A0%20quy%20t%E1%BA%AFc%20ph%C3%A2n%20lu%E1%BB%93ng.md). Màn hình S01–S10: [Danh sách màn hình](SmartWait%20-%20Danh%20s%C3%A1ch%20m%C3%A0n%20h%C3%ACnh.md).
 
 ## 1. Mỗi người làm gì
 
