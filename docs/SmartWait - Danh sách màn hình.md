@@ -11,6 +11,7 @@
 | S03 | Chi tiết lượt và chỉ đường | `/journey/:orderCode/:ticketId` | Bệnh nhân / điện thoại | F09 |
 | S04 | Gọi số của phòng | `/room/:roomCode` | Kỹ thuật viên / máy tính bảng | F10 |
 | S05 | Điều khiển mô phỏng | `/simulation` | Nhóm demo / laptop | F01, F11 |
+| S11 | Đăng nhập nhân viên | `/login` | Kỹ thuật viên, Quản lý / máy tính bảng, laptop | F20 |
 
 S01. Nhập mã phiếu
 
@@ -40,6 +41,12 @@ S05. Điều khiển mô phỏng
 
 - Bật/tắt bệnh nhân ảo, chỉnh tốc độ đến và thời gian thực hiện trung bình (F11).
 - Danh sách mã phiếu mẫu để đưa cho giám khảo nhập thử (F01).
+
+S11. Đăng nhập nhân viên
+
+- Ô nhập, nút "Đăng nhập", quay lại màn hình vừa định mở.
+- Trạng thái: sai thông tin đăng nhập.
+- Số nhảy lên S11 vì S01–S10 đã dùng hết; không đánh số lại để tên nhánh và issue cũ còn đúng.
 
 ## 2. Nên có
 

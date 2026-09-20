@@ -52,6 +52,7 @@ Phần giả lập được gọi qua một hàm duy nhất cho mỗi hệ thố
 | F17 | Màn hình TV ở sảnh hiển thị số đang gọi | Bệnh nhân | Có thì tốt |
 | F18 | Ca ưu tiên chen hàng (người cao tuổi, cấp cứu) | Kỹ thuật viên | Có thì tốt |
 | F19 | Báo cáo thời gian chờ theo giờ, theo ngày | Quản lý | Có thì tốt |
+| F20 | Đăng nhập nhân viên cho màn hình kỹ thuật viên, mô phỏng và quản lý | Kỹ thuật viên, Quản lý | Phải có |
 
 ## 4. User stories
 
@@ -103,6 +104,14 @@ Phần giả lập được gọi qua một hàm duy nhất cho mỗi hệ thố
 - Nút "Hoàn tất": kết thúc lượt hiện tại, cập nhật lộ trình của bệnh nhân.
 - Nút "Vắng mặt": áp dụng quy tắc vắng mặt (xem mục 6).
 - Màn hình hiện danh sách hàng chờ của phòng, người đang giữ chỗ và lý do.
+
+**F20.** Là kỹ thuật viên, tôi muốn màn hình gọi số chỉ mở được sau khi đăng nhập, để người ngoài không bấm loạn hàng chờ.
+
+- Chưa đăng nhập mà mở S04, S05 hoặc S06: chuyển sang màn hình đăng nhập, không gọi được API của nhân viên.
+- Đăng nhập xong: quay lại đúng màn hình vừa định mở, phiên giữ qua lần tải lại trang.
+- Luồng SSE của nhân viên cũng phải kiểm đăng nhập, không chỉ các route REST.
+- Sai thông tin đăng nhập: báo lỗi chung, không nói rõ sai ở đâu.
+- Bệnh nhân không đăng nhập. S01–S03 vẫn mở bằng mã phiếu như cũ.
 
 ### Giả lập
 

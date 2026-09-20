@@ -1,6 +1,6 @@
 # SmartWait – Mô hình dữ liệu và danh sách API
 
-> Tài liệu gốc: "SmartWait - Luồng nghiệp vụ và quy tắc phân luồng" (quy tắc R1–R10), "SmartWait - Danh sách màn hình" (S01–S10). Tên bảng, trường và route dùng tiếng Anh. API dạng REST trên Node + Fastify, realtime qua Server-Sent Events (SSE), cơ sở dữ liệu SQLite (xem tài liệu "Tech stack và cách làm việc nhóm").
+> Tài liệu gốc: "SmartWait - Luồng nghiệp vụ và quy tắc phân luồng" (quy tắc R1–R10), "SmartWait - Danh sách màn hình" (S01–S11). Tên bảng, trường và route dùng tiếng Anh. API dạng REST trên Node + Fastify, realtime qua Server-Sent Events (SSE), cơ sở dữ liệu SQLite (xem tài liệu "Tech stack và cách làm việc nhóm").
 
 ## 1. Mô hình dữ liệu
 

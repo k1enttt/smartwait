@@ -44,6 +44,47 @@ flowchart TD
 
 `T_cho` được tính lại mỗi khi hàng chờ đổi: gọi số, hoàn tất, vắng mặt, có người mới bốc số.
 
+### Ví dụ
+
+**Đề bài.** Bây giờ là 8:46. Bạn được chỉ định ba dịch vụ: xét nghiệm máu, siêu âm bụng và X-quang.
+
+- Bạn chọn đi lấy máu trước. Lúc 8:44 kỹ thuật viên gọi bạn vào phòng lấy máu ở tầng 2, bạn vẫn đang trong phòng. Một lượt lấy máu trung bình 5 phút.
+- Phòng X-quang ở tầng 1: không ai đang chờ, trong phòng có một người đã vào được 1 phút. Một lượt X-quang trung bình 4 phút.
+- Phòng siêu âm ở tầng 3: có một người chờ trước bạn, trong phòng có một người đã vào được 6 phút. Một lượt siêu âm trung bình 10 phút.
+
+Hỏi app hiển thị bạn còn chờ bao lâu ở hai phòng chưa làm, và nên đi phòng nào trước.
+
+**Dữ kiện suy ra từ đề bài.**
+
+| Câu trong đề bài | Ký hiệu | Giá trị |
+|---|---|---|
+| Bạn vẫn đang trong phòng lấy máu | Nhánh "Bạn đang làm ở phòng khác?" | Có |
+| Lấy máu 5 phút, được gọi lúc 8:44, bây giờ 8:46 | Thời gian còn lại ở phòng hiện tại | 5 − 2 = 3 phút |
+| Phòng X-quang không ai đang chờ | `nguoi_truoc` (X-quang) | 0 |
+| Người trong phòng X-quang đã vào 1 phút, một lượt 4 phút | `con_lai` (X-quang) | 4 − 1 = 3 phút |
+| Phòng siêu âm có một người chờ trước bạn | `nguoi_truoc` (siêu âm) | 1 |
+| Người trong phòng siêu âm đã vào 6 phút, một lượt 10 phút | `con_lai` (siêu âm) | 10 − 6 = 4 phút |
+| Bạn ở tầng 2, phòng X-quang ở tầng 1 | `di_chuyen` (X-quang) | 2 + 1 = 3 phút |
+| Bạn ở tầng 2, phòng siêu âm ở tầng 3 | `di_chuyen` (siêu âm) | 2 + 1 = 3 phút |
+
+**Bước 1. Hàng chờ mỗi phòng.** `T_cho = con_lai + nguoi_truoc × t_tb`
+
+| Phòng | `con_lai` | `nguoi_truoc × t_tb` | `T_cho` |
+|---|---|---|---|
+| X-quang | 3 | 0 × 4 = 0 | 3 phút |
+| Siêu âm | 4 | 1 × 10 = 10 | 14 phút |
+
+**Bước 2. Bạn đang bận, thêm ràng buộc có mặt.** Sớm nhất có mặt = thời gian còn lại ở phòng hiện tại + `di_chuyen`.
+
+| Phòng | Sớm nhất có mặt | Lấy số lớn hơn | `T_cho` |
+|---|---|---|---|
+| X-quang | 3 + 3 = 6 | max(3, 6) | **6 phút** |
+| Siêu âm | 3 + 3 = 6 | max(14, 6) | **14 phút** |
+
+**Kết quả.** App hiển thị X-quang 6 phút, siêu âm 14 phút, và đề xuất đi X-quang ngay khi lấy máu xong.
+
+Bước 2 chỉ ăn thua với X-quang: hàng chờ bên đó rảnh trước khi bạn tới nơi được. Bỏ bước này, X-quang hiện 3 phút — bạn còn đang nằm lấy máu mà app báo sắp tới lượt. Bỏ thêm `con_lai`, đúng như code hiện tại (mục 5), thì hiện 0 phút.
+
 ## 3. Giờ dự kiến hoàn tất cả hành trình
 
 Mô phỏng bạn đi lần lượt từng phòng theo thứ tự được đề xuất (R6). Mỗi bước, bạn bắt đầu ở thời điểm **muộn hơn** giữa hai mốc: lúc bạn đi bộ tới nơi, và lúc hàng chờ tới lượt bạn.

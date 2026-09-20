@@ -80,7 +80,7 @@ Khởi động lại server là dữ liệu trở về trạng thái ban đầu.
 Bắt đầu từ [docs/README.md](docs/README.md). Đáng đọc trước:
 
 - [Tóm tắt ý tưởng](<docs/SmartWait - Tóm tắt ý tưởng.md>) – vấn đề, người dùng, giải pháp
-- [Phạm vi MVP](<docs/SmartWait - Phạm vi MVP.md>) – tính năng F01–F19 theo mức ưu tiên
+- [Phạm vi MVP](<docs/SmartWait - Phạm vi MVP.md>) – tính năng F01–F20 theo mức ưu tiên
 - [Luồng nghiệp vụ và quy tắc phân luồng](<docs/SmartWait - Luồng nghiệp vụ và quy tắc phân luồng.md>) – quy tắc R1–R10
 - [Mô hình dữ liệu và API](<docs/SmartWait - Mô hình dữ liệu và API.md>) và [Quy ước response API](<docs/SmartWait - Quy ước response API.md>)
 - [Design system](<docs/SmartWait - Design system.md>) – màu, chữ, thành phần giao diện

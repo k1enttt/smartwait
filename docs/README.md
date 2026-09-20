@@ -7,11 +7,11 @@
 | # | Tài liệu | Nội dung | Dành cho |
 |---|---|---|---|
 | 1 | [Tóm tắt ý tưởng](SmartWait%20-%20Tóm%20tắt%20ý%20tưởng.md) | Vấn đề, người dùng, giải pháp, điểm khác biệt, tài liệu tham khảo. Dùng làm thuyết minh nộp thi | Cả nhóm, giám khảo |
-| 2 | [Phạm vi MVP](SmartWait%20-%20Phạm%20vi%20MVP.md) | Kịch bản demo, danh sách tính năng F01–F19 theo mức ưu tiên, user stories, những gì không làm | Cả nhóm |
-| 3 | [Cây tính năng](SmartWait%20-%20Cây%20tính%20năng.jpg) ([bản sửa được](SmartWait%20-%20Cây%20tính%20năng.drawio)) | Tính năng F01–F19 nhóm theo người dùng | Cả nhóm |
+| 2 | [Phạm vi MVP](SmartWait%20-%20Phạm%20vi%20MVP.md) | Kịch bản demo, danh sách tính năng F01–F20 theo mức ưu tiên, user stories, những gì không làm | Cả nhóm |
+| 3 | [Cây tính năng](SmartWait%20-%20Cây%20tính%20năng.jpg) ([bản sửa được](SmartWait%20-%20Cây%20tính%20năng.drawio)) | Tính năng F01–F20 nhóm theo người dùng | Cả nhóm |
 | 4 | [Luồng nghiệp vụ và quy tắc phân luồng](SmartWait%20-%20Luồng%20nghiệp%20vụ%20và%20quy%20tắc%20phân%20luồng.md) | Vòng đời một lượt, quy tắc R1–R10, ví dụ tính tay | Lõi điều phối, backend |
 | 4b | [Công thức thời gian chờ](SmartWait%20-%20Công%20thức%20thời%20gian%20chờ.md) | Cách tính thời gian chờ và giờ hoàn tất, `t_tb` lấy từ đâu, code đang làm tới đâu | Lõi điều phối, backend |
-| 5 | [Danh sách màn hình](SmartWait%20-%20Danh%20sách%20màn%20hình.md) | Màn hình S01–S10, route, nội dung chính, điều hướng | Frontend |
+| 5 | [Danh sách màn hình](SmartWait%20-%20Danh%20sách%20màn%20hình.md) | Màn hình S01–S11, route, nội dung chính, điều hướng | Frontend |
 | 6 | [Mô hình dữ liệu và API](SmartWait%20-%20Mô%20hình%20dữ%20liệu%20và%20API.md) | Bảng dữ liệu, endpoint REST, luồng SSE, dữ liệu mẫu | Backend, frontend |
 | 6b | [Quy ước response API](SmartWait%20-%20Quy%20ước%20response%20API.md) | Dạng response thành công và lỗi, mã lỗi, định dạng SSE | Backend, frontend |
 | 7 | [Tech stack và cách làm việc nhóm](SmartWait%20-%20Tech%20stack%20và%20cách%20làm%20việc%20nhóm.md) | Công nghệ, cấu trúc thư mục, quy ước nhánh và commit, phân công, mốc thời gian | Cả nhóm |
@@ -26,9 +26,9 @@ Các tài liệu dẫn chiếu lẫn nhau bằng mã. Ghi mã này trong tên nh
 
 | Mã | Ý nghĩa | Định nghĩa tại |
 |---|---|---|
-| `F01`–`F19` | Tính năng | Phạm vi MVP, mục 3 |
+| `F01`–`F20` | Tính năng | Phạm vi MVP, mục 3 |
 | `R1`–`R10` | Quy tắc nghiệp vụ | Luồng nghiệp vụ, mục 4 |
-| `S01`–`S10` | Màn hình | Danh sách màn hình |
+| `S01`–`S11` | Màn hình | Danh sách màn hình |
 
 Mức ưu tiên: Phải có, Nên có, Có thì tốt.
 
