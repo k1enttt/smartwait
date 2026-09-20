@@ -4,23 +4,23 @@
 
 ## 1. Bảng việc
 
-| Mã | Việc | Người | Vùng code | Chờ việc | Xong khi |
+| Người | Mã | Việc | Vùng code | Chờ việc | Xong khi |
 |---|---|---|---|---|---|
-| T01 | R4: thời gian chờ đầy đủ (thời gian còn lại của lượt đang làm, thời gian di chuyển) | Kiên | `core/` | | Test R4 qua, số phút khớp ví dụ trong tài liệu luồng nghiệp vụ |
-| T02 | R5: ràng buộc thứ tự y khoa (F06) | Kiên | `core/` | | Lượt chưa đủ điều kiện có `blockedBy` và không được đề xuất |
-| T03 | R6: đề xuất phòng tiếp theo, kèm phá hoà | Kiên | `core/` | T01, T02 | Phiếu CD-0002 (siêu âm bụng trước nước tiểu) được đề xuất đúng thứ tự |
-| T04 | R9: giờ dự kiến hoàn tất (F05) | Kiên | `core/` | T01, T03 | Ví dụ CD-0001 ra 9:00 như tài liệu |
-| T05 | CI trên GitHub Actions: `npm ci`, typecheck, test mỗi pull request | Kiên | `.github/` | | Pull request hiện dấu kiểm xanh |
-| T06 | Thay phần tính giản lược trong `server/store.ts` bằng `core/rules.ts` | Khánh | `server/` | T01–T04 | Không còn comment `ponytail:` về R4/R6 trong `store.ts` |
-| T07 | R7: vắng mặt, API `POST /tickets/:id/absent` (F10) | Khánh | `server/` | | Vắng 1 lần lùi 3 chỗ, vắng 3 lần chuyển `CANCELLED` |
-| T08 | Web Push phía server (F08): khoá VAPID, lưu đăng ký, gửi theo R8 | Khánh | `server/` | | Điện thoại thật nhận được thông báo khi lượt sắp tới |
-| T09 | Đăng nhập nhân viên cho S04, S05 (chờ nhóm chốt, xem mục 4) | Khánh | `server/`, `web/` | | Không đăng nhập thì không gọi được API của kỹ thuật viên |
-| T10 | S02 hoàn chỉnh: giờ dự kiến hoàn tất, lý do bị chặn, trạng thái giữ chỗ | Phong | `web/` | T04, T06 | Ba thông tin trên hiện đúng trên điện thoại |
-| T11 | Service worker, xin quyền, nhận và bấm thông báo (F08 phía trình duyệt) | Phong | `web/` | T08 | Khoá màn hình vẫn nhận thông báo; bấm vào mở đúng S03 |
-| T12 | S03: chi tiết lượt, sơ đồ tầng SVG, hướng dẫn bằng chữ (F09) | Phong | `web/` | | Mỗi phòng có sơ đồ đánh dấu vị trí, vẽ từ `mock/hospital-map.json` |
-| T13 | Script bệnh nhân ảo và kỹ thuật viên ảo (F11) | Nhân | `server/` | | Bật lên thì mọi phòng có hàng chờ tự chạy, chỉ gọi qua API công khai |
-| T14 | S05: bật/tắt mô phỏng, chỉnh tốc độ, danh sách mã phiếu mẫu | Nhân | `web/` | T13 | Bật và tắt được khi demo, tắt là dừng hẳn |
-| T15 | Nút "Vắng mặt" ở S04 | Nhân | `web/` | T07 | Bấm thì lượt lùi hàng, màn hình cập nhật ngay |
+| **Kiên** | T01 | R4: thời gian chờ đầy đủ (thời gian còn lại của lượt đang làm, thời gian di chuyển) | `core/` | | Test R4 qua, số phút khớp ví dụ trong tài liệu luồng nghiệp vụ |
+| | T02 | R5: ràng buộc thứ tự y khoa (F06) | `core/` | | Lượt chưa đủ điều kiện có `blockedBy` và không được đề xuất |
+| | T03 | R6: đề xuất phòng tiếp theo, kèm phá hoà | `core/` | T01, T02 | Phiếu CD-0002 (siêu âm bụng trước nước tiểu) được đề xuất đúng thứ tự |
+| | T04 | R9: giờ dự kiến hoàn tất (F05) | `core/` | T01, T03 | Ví dụ CD-0001 ra 9:00 như tài liệu |
+| | T05 | CI trên GitHub Actions: `npm ci`, typecheck, test mỗi pull request | `.github/` | | Pull request hiện dấu kiểm xanh |
+| **Khánh** | T06 | Thay phần tính giản lược trong `server/store.ts` bằng `core/rules.ts` | `server/` | T01–T04 | Không còn comment `ponytail:` về R4/R6 trong `store.ts` |
+| | T07 | R7: vắng mặt, API `POST /tickets/:id/absent` (F10) | `server/` | | Vắng 1 lần lùi 3 chỗ, vắng 3 lần chuyển `CANCELLED` |
+| | T08 | Web Push phía server (F08): khoá VAPID, lưu đăng ký, gửi theo R8 | `server/` | | Điện thoại thật nhận được thông báo khi lượt sắp tới |
+| | T09 | Đăng nhập nhân viên cho S04, S05 (chờ nhóm chốt, xem mục 4) | `server/`, `web/` | | Không đăng nhập thì không gọi được API của kỹ thuật viên |
+| **Phong** | T10 | S02 hoàn chỉnh: giờ dự kiến hoàn tất, lý do bị chặn, trạng thái giữ chỗ | `web/` | T04, T06 | Ba thông tin trên hiện đúng trên điện thoại |
+| | T11 | Service worker, xin quyền, nhận và bấm thông báo (F08 phía trình duyệt) | `web/` | T08 | Khoá màn hình vẫn nhận thông báo; bấm vào mở đúng S03 |
+| | T12 | S03: chi tiết lượt, sơ đồ tầng SVG, hướng dẫn bằng chữ (F09) | `web/` | | Mỗi phòng có sơ đồ đánh dấu vị trí, vẽ từ `mock/hospital-map.json` |
+| **Nhân** | T13 | Script bệnh nhân ảo và kỹ thuật viên ảo (F11) | `server/` | | Bật lên thì mọi phòng có hàng chờ tự chạy, chỉ gọi qua API công khai |
+| | T14 | S05: bật/tắt mô phỏng, chỉnh tốc độ, danh sách mã phiếu mẫu | `web/` | T13 | Bật và tắt được khi demo, tắt là dừng hẳn |
+| | T15 | Nút "Vắng mặt" ở S04 | `web/` | T07 | Bấm thì lượt lùi hàng, màn hình cập nhật ngay |
 
 ## 2. Thứ tự
 
