@@ -27,7 +27,7 @@ Ba thư mục dùng chung một `package.json`, import lẫn nhau bằng đườ
 - **`core/types.ts`** là hợp đồng dữ liệu, nguồn chính xác duy nhất cho cả server và web. Đổi một kiểu ở đây là đổi cả ba nơi: server, web, và tài liệu `docs/SmartWait - Quy ước response API.md`. `core/contract.test.ts` giữ `mock/api/*.json` khớp với kiểu.
 - **`server/store.ts`** giữ toàn bộ trạng thái trong bộ nhớ (mảng `tickets`), nạp lại từ `mock/` mỗi lần khởi động hoặc `reset()`. Một tiến trình duy nhất nên mỗi thao tác chạy trọn vẹn — đó là cách R2 được đảm bảo mà không cần khoá. Ném `ApiFail(status, code, message)` để trả lỗi; `server/main.ts` chuyển thành body `{ error: { code, message } }`.
 - **`server/sse.ts`**: mỗi URL là một kênh. Mọi thao tác ghi đi qua `mutate()` trong `main.ts`, gọi `publishAll()` để đẩy lại **toàn bộ snapshot** xuống mọi kênh đang mở — không có bản vá từng phần. Snapshot ném lỗi thì kênh bị đóng (ví dụ sau `reset`).
-- **`web/src`**: màn hình lấy dữ liệu qua `useSse<T>(url)` trong `api.ts`, thao tác ghi qua `api('POST', ...)`. Không có thư viện quản lý dữ liệu; server đã đẩy đủ mỗi lần thay đổi. Route đặt trong `main.tsx`, file màn hình đặt tên theo mã `S01`–`S10`.
+- **`web/src`**: màn hình lấy dữ liệu qua `useSse<T>(url)` trong `api.ts`, thao tác ghi qua `api('POST', ...)`. Không có thư viện quản lý dữ liệu; server đã đẩy đủ mỗi lần thay đổi. Route đặt trong `main.tsx`, file màn hình đặt tên theo mã `S01`–`S11`.
 
 Đường dẫn của web (ví dụ `/journey/CD-0001`) do `setNotFoundHandler` trả `index.html` khi có bản build — React Router xử lý phía client.
 
@@ -45,9 +45,9 @@ Xem `docs/SmartWait - Quy ước response API.md`. Điểm dễ sai:
 
 `docs/` là nguồn yêu cầu, không phải ghi chép phụ. Đọc tài liệu liên quan trước khi sửa nghiệp vụ; đổi một quyết định thì sửa mọi tài liệu nhắc tới nó trong cùng pull request. Mã dùng trong tên nhánh, PR, issue, comment code:
 
-- `F01`–`F19` tính năng — *Phạm vi MVP*
+- `F01`–`F20` tính năng — *Phạm vi MVP*
 - `R1`–`R10` quy tắc nghiệp vụ — *Luồng nghiệp vụ và quy tắc phân luồng*
-- `S01`–`S10` màn hình — *Danh sách màn hình*
+- `S01`–`S11` màn hình — *Danh sách màn hình*
 
 ## Trạng thái hiện tại
 

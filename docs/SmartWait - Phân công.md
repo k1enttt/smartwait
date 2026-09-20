@@ -2,7 +2,7 @@
 
 > Giai đoạn: hoàn thành các tính năng `Phải có` trên nền bộ khung đã chạy. Mỗi dòng là một việc, một người có nhiều dòng.
 >
-> Danh sách tính năng và mức ưu tiên: [Phạm vi MVP](SmartWait%20-%20Ph%E1%BA%A1m%20vi%20MVP.md) (F01–F19), xem nhanh ở [Cây tính năng](SmartWait%20-%20C%C3%A2y%20t%C3%ADnh%20n%C4%83ng.jpg). Quy tắc R1–R10: [Luồng nghiệp vụ](SmartWait%20-%20Lu%E1%BB%93ng%20nghi%E1%BB%87p%20v%E1%BB%A5%20v%C3%A0%20quy%20t%E1%BA%AFc%20ph%C3%A2n%20lu%E1%BB%93ng.md). Màn hình S01–S10: [Danh sách màn hình](SmartWait%20-%20Danh%20s%C3%A1ch%20m%C3%A0n%20h%C3%ACnh.md).
+> Danh sách tính năng và mức ưu tiên: [Phạm vi MVP](SmartWait%20-%20Ph%E1%BA%A1m%20vi%20MVP.md) (F01–F20), xem nhanh ở [Cây tính năng](SmartWait%20-%20C%C3%A2y%20t%C3%ADnh%20n%C4%83ng.jpg). Quy tắc R1–R10: [Luồng nghiệp vụ](SmartWait%20-%20Lu%E1%BB%93ng%20nghi%E1%BB%87p%20v%E1%BB%A5%20v%C3%A0%20quy%20t%E1%BA%AFc%20ph%C3%A2n%20lu%E1%BB%93ng.md). Màn hình S01–S11: [Danh sách màn hình](SmartWait%20-%20Danh%20s%C3%A1ch%20m%C3%A0n%20h%C3%ACnh.md).
 
 ## 1. Mỗi người làm gì
 
@@ -23,7 +23,7 @@
 | **Khánh** | T06 | Thay phần tính giản lược trong `server/store.ts` bằng `core/rules.ts` | `server/` | T01–T04 | Không còn comment `ponytail:` về R4/R6 trong `store.ts` |
 | | T07 | R7: vắng mặt, API `POST /tickets/:id/absent` (F10) | `server/` | | Vắng 1 lần lùi 3 chỗ, vắng 3 lần chuyển `CANCELLED` |
 | | T08 | Web Push phía server (F08): khoá VAPID, lưu đăng ký, gửi theo R8 | `server/` | | Điện thoại thật nhận được thông báo khi lượt sắp tới |
-| | T09 | Đăng nhập nhân viên cho S04, S05 (chờ nhóm chốt, xem mục 5) | `server/`, `web/` | | Không đăng nhập thì không gọi được API của kỹ thuật viên |
+| | T09 | F20: đăng nhập nhân viên cho S04, S05, S06 và màn hình S11 | `server/`, `web/` | | Không đăng nhập thì không gọi được API lẫn luồng SSE của nhân viên |
 | **Phong** | T10 | S02 hoàn chỉnh: giờ dự kiến hoàn tất, lý do bị chặn, trạng thái giữ chỗ | `web/` | T04, T06 | Ba thông tin trên hiện đúng trên điện thoại |
 | | T11 | Service worker, xin quyền, nhận và bấm thông báo (F08 phía trình duyệt) | `web/` | T08 | Khoá màn hình vẫn nhận thông báo; bấm vào mở đúng S03 |
 | | T12 | S03: chi tiết lượt, sơ đồ tầng SVG, hướng dẫn bằng chữ (F09) | `web/` | | Mỗi phòng có sơ đồ đánh dấu vị trí, vẽ từ `mock/hospital-map.json` |
@@ -52,7 +52,6 @@ Hai việc nên bắt đầu sớm nhất:
 
 | Việc | Đề xuất |
 |---|---|
-| Đăng nhập nhân viên (T09) | Chưa có mã tính năng. Đề xuất thêm **F20, mức Phải có**, vì link công khai thì ai cũng bấm được "Gọi tiếp" |
 | SQLite | **Hoãn.** Dữ liệu nạp lại được từ `mock/`, MVP không cần lưu lâu dài. Chỉ làm nếu Living Lab chạy nhiều ngày |
 | Wireframe S01–S05 | Đã có design system và trang xem trước. Wireframe riêng có thể bỏ, vì giao diện thật đã theo đúng bộ token |
 
