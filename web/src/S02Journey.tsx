@@ -48,6 +48,13 @@ export function JourneyScreen() {
               </div>
             )}
             <span className={STATUS_CLASS[t.status]}>{STATUS_LABEL[t.status]}</span>
+            {t.status !== 'DONE' && t.status !== 'CANCELLED' && (
+              <div>
+                <Link className="card__link" to={`/journey/${data.orderCode}/${t.id}`}>
+                  Xem đường đi
+                </Link>
+              </div>
+            )}
           </li>
         ))}
       </ul>
