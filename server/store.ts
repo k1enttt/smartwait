@@ -2,6 +2,19 @@
 // Server chạy một tiến trình nên mỗi thao tác chạy trọn vẹn rồi mới tới thao tác sau (R2).
 import { randomUUID } from 'node:crypto'
 import hospitalMap from '../mock/hospital-map.json' with { type: 'json' }
+import serviceRulesFile from '../mock/service-rules.json' with { type: 'json' }
+import {
+  blockedBy,
+  isReady as readyByRules,
+  recommendOrder,
+  schedule,
+  waitMinutes as waitByRules,
+  type BusyAt,
+  type OwnTicket,
+  type PlanTicket,
+  type RoomLoad,
+  type ServiceRule,
+} from '../core/rules.ts'
 import type {
   ErrorCode,
   HoldReason,
@@ -39,6 +52,10 @@ interface Ticket {
 
 const ABSENT_SKIP = 3 // R7: lùi lại sau 3 lượt sẵn sàng kế tiếp
 const ABSENT_LIMIT = 3 // R7: vắng lần thứ 3 thì huỷ lượt
+const LOBBY_FLOOR = 1 // chưa biết bệnh nhân đứng đâu thì coi như đang ở sảnh
+
+const serviceRules: ServiceRule[] = serviceRulesFile.rules
+const travel = hospitalMap.travelMinutes
 
 const services = new Map(hospitalMap.services.map((s) => [s.code, s]))
 const rooms: RoomSummary[] = hospitalMap.floors.flatMap((f) =>
@@ -88,10 +105,48 @@ const activeIn = (roomCode: string) =>
     .filter((t) => t.roomCode === roomCode && isActive(t))
     .sort((a, b) => a.queueOrder - b.queueOrder)
 
-/** R1 rút gọn: bệnh nhân không đang được gọi ở phòng khác. Chưa có ràng buộc thứ tự R5. */
-const isReady = (t: Ticket) =>
-  t.orderCode === null ||
-  !tickets.some((o) => o.orderCode === t.orderCode && o.id !== t.id && o.status === 'CALLED')
+/** Các lượt cùng phiếu, dạng R1/R5 cần. Lượt giả không thuộc phiếu nào nên chỉ có chính nó. */
+// ponytail: quét cả mảng tickets mỗi lần gọi; gom theo orderCode nếu hàng chờ lớn lên.
+const ownOf = (t: Ticket): OwnTicket[] =>
+  t.orderCode === null ? [t] : tickets.filter((o) => o.orderCode === t.orderCode)
+
+/** R1 + R5: bệnh nhân đang rảnh và đã xong mọi dịch vụ phải làm trước lượt này. */
+const isReady = (t: Ticket) => readyByRules(t, ownOf(t), serviceRules)
+
+/** Lý do một lượt bị giữ chỗ: chưa đủ thứ tự y khoa, hay đang bận phòng khác (R5, R7). */
+const holdReasonOf = (t: Ticket): HoldReason =>
+  blockedBy(t.serviceCode, ownOf(t), serviceRules).length > 0
+    ? 'WAITING_FOR_PREREQUISITE'
+    : 'BUSY_IN_OTHER_ROOM'
+
+const minutesSince = (iso: string | null, now: number) =>
+  iso === null ? null : (now - Date.parse(iso)) / 60_000
+
+/** Hàng chờ phòng của một lượt, dạng R4 cần. */
+function roomLoad(t: Ticket, now: number): RoomLoad {
+  const inRoom = tickets.find((o) => o.roomCode === t.roomCode && o.status === 'CALLED')
+  return {
+    avgMinutes: services.get(t.serviceCode)!.avgMinutes,
+    floor: roomByCode.get(t.roomCode)!.floor,
+    peopleAhead: isActive(t)
+      ? activeIn(t.roomCode).filter((o) => o.queueOrder < t.queueOrder).length
+      : 0,
+    inServiceMinutes: inRoom ? (minutesSince(inRoom.calledAt, now) ?? 0) : null,
+  }
+}
+
+/** Lượt bệnh nhân đang làm ở phòng khác: sớm nhất có mặt là lúc xong rồi đi bộ sang (R4). */
+function busyOf(own: Ticket[], now: number): BusyAt | null {
+  const inRoom = own.find((o) => o.status === 'CALLED' || o.status === 'IN_SERVICE')
+  if (!inRoom) return null
+  return {
+    floor: roomByCode.get(inRoom.roomCode)!.floor,
+    remainingMinutes: Math.max(
+      0,
+      services.get(inRoom.serviceCode)!.avgMinutes - (minutesSince(inRoom.calledAt, now) ?? 0),
+    ),
+  }
+}
 
 function room(roomCode: string) {
   const r = roomByCode.get(roomCode)
@@ -116,43 +171,75 @@ export function journeySnapshot(orderCode: string): JourneySnapshot {
   if (!order || own.length === 0)
     throw new ApiFail(404, 'ORDER_NOT_FOUND', `Phiếu ${orderCode} chưa bốc số`)
 
-  // ponytail: R4/R6 giản lược (người phía trước × thời gian TB, chọn lượt chờ ít nhất), chưa có R9.
-  // Thay bằng core/rules.ts khi làm R1–R9.
-  const view: JourneyTicket[] = own.map((t) => {
-    const r = roomByCode.get(t.roomCode)!
-    const s = services.get(t.serviceCode)!
-    const peopleAhead = isActive(t)
-      ? activeIn(t.roomCode).filter((o) => o.queueOrder < t.queueOrder).length
-      : 0
+  const now = Date.now()
+  const busy = busyOf(own, now)
+  const fromFloor = busy?.floor ?? LOBBY_FLOOR
+  // Số liệu chỉ server mới biết, tính một lần rồi dùng cho cả R6/R9 lẫn response
+  const calc = new Map(
+    own.map((t) => {
+      const load = roomLoad(t, now)
+      return [
+        t.id,
+        {
+          peopleAhead: load.peopleAhead,
+          // Lượt đang được gọi hoặc đã xong thì không còn phải chờ
+          waitMinutes: isActive(t) ? waitByRules(load, busy, travel) : 0,
+        },
+      ]
+    }),
+  )
+
+  const plan: PlanTicket[] = own.map((t) => {
+    const service = services.get(t.serviceCode)!
     return {
       id: t.id,
       serviceCode: t.serviceCode,
-      serviceName: s.name,
+      status: t.status,
+      floor: roomByCode.get(t.roomCode)!.floor,
+      avgMinutes: service.avgMinutes,
+      waitMinutes: calc.get(t.id)!.waitMinutes,
+      doEarly: service.doEarly,
+    }
+  })
+
+  // R6 xếp thứ tự nên đi, R9 mô phỏng lịch đi theo đúng thứ tự đó
+  const route = recommendOrder(plan, fromFloor, travel, serviceRules)
+  const steps = schedule(route, fromFloor, travel)
+  const stepById = new Map(steps.map((x) => [x.ticketId, x]))
+  const at = (minutes: number) => new Date(now + minutes * 60_000).toISOString()
+
+  const view: JourneyTicket[] = own.map((t) => {
+    const r = roomByCode.get(t.roomCode)!
+    const step = stepById.get(t.id)
+    return {
+      id: t.id,
+      serviceCode: t.serviceCode,
+      serviceName: services.get(t.serviceCode)!.name,
       roomCode: r.code,
       roomName: r.name,
       floor: r.floor,
       number: t.number,
       status: t.status,
       holdReason: t.holdReason,
-      peopleAhead,
-      waitMinutes: peopleAhead * s.avgMinutes,
+      peopleAhead: calc.get(t.id)!.peopleAhead,
+      waitMinutes: calc.get(t.id)!.waitMinutes,
       ready: isReady(t),
-      blockedBy: [],
-      estimatedStartAt: null,
-      estimatedEndAt: null,
+      blockedBy: blockedBy(t.serviceCode, own, serviceRules),
+      estimatedStartAt: step ? at(step.startMinutes) : null,
+      estimatedEndAt: step ? at(step.endMinutes) : null,
     }
   })
-  const pending = view.filter((t) => t.status === 'WAITING' || t.status === 'HELD')
-  const recommended = pending.sort((a, b) => a.waitMinutes - b.waitMinutes)[0]
+
+  const finish = steps.at(-1)?.endMinutes
   return {
     orderCode,
     patient: { code: order.patient.code, fullName: order.patient.fullName },
     status: own.every((t) => t.status === 'DONE' || t.status === 'CANCELLED')
       ? 'DONE'
       : 'IN_PROGRESS',
-    computedAt: new Date().toISOString(),
-    estimatedFinishAt: null,
-    recommendedTicketId: recommended?.id ?? null,
+    computedAt: new Date(now).toISOString(),
+    estimatedFinishAt: finish === undefined ? null : at(finish),
+    recommendedTicketId: route[0]?.id ?? null,
     tickets: view,
   }
 }
@@ -202,7 +289,7 @@ export function callNext(roomCode: string) {
     for (const t of active) {
       if (t.status === 'WAITING' && t.queueOrder < next.queueOrder && !isReady(t)) {
         t.status = 'HELD'
-        t.holdReason = 'BUSY_IN_OTHER_ROOM'
+        t.holdReason = holdReasonOf(t)
       }
     }
     next.status = 'CALLED'

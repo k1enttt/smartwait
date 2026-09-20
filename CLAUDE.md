@@ -53,7 +53,7 @@ Xem `docs/SmartWait - Quy ước response API.md`. Điểm dễ sai:
 
 Bộ khung chạy được, chưa phải MVP. Những chỗ code lệch so với tài liệu — đừng tưởng là thiếu sót cần "sửa" khi không được yêu cầu:
 
-- `core/rules.ts` có R1, R4, R5, R6, R9 (T01–T04) và **server chưa dùng tới** — nối vào `store.ts` là việc T06. `store.ts` vẫn chạy bản rút gọn: R1 giản lược (`isReady`), R4/R6 tính thô trong `journeySnapshot`, R7 đã làm (`absent`), R8/R9/R10 chưa làm — `blockedBy`, `estimatedStartAt`, `estimatedEndAt`, `estimatedFinishAt` luôn `null`.
+- `core/rules.ts` giữ R1, R4, R5, R6, R9; `store.ts` gọi vào đó, không tự tính. R7 làm trong `store.ts` (`absent`). R8/R10 chưa làm. Số liệu chỉ server biết (`peopleAhead`, `inServiceMinutes`, lượt đang bận ở phòng khác) gom trong `roomLoad`/`busyOf` rồi truyền vào `core/`.
 - Tài liệu tech stack nêu Tailwind, SQLite, Firebase Auth, Web Push, PWA. Code hiện dùng CSS thuần (`web/src/styles.css`) và bộ nhớ trong tiến trình; chưa có phần nào còn lại.
 - Hàng chờ có "lượt giả" (`orderCode: null`) để hàng chờ không trống khi demo.
 - Comment bắt đầu bằng `ponytail:` đánh dấu chỗ đơn giản hoá có chủ ý, kèm hướng nâng cấp.
