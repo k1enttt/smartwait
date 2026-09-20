@@ -53,6 +53,13 @@ export interface RoomSummary {
   serviceCode: string
 }
 
+/** Phiếu chỉ định do HIS cấp. POST /api/orders (F13) trả về phiếu vừa tạo. */
+export interface Order {
+  code: string
+  patient: { code: string; fullName: string }
+  services: string[]
+}
+
 /** GET /api/journeys/:orderCode và luồng SSE /api/journeys/:orderCode/events */
 export interface JourneySnapshot {
   orderCode: string

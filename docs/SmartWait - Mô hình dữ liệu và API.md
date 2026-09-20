@@ -185,13 +185,15 @@ Mọi route dưới đây cần đăng nhập nhân viên (F20): ID token của 
 
 ### Mô phỏng và HIS giả lập (S05, S07, S08)
 
+Đây là màn hình của nhóm demo và nhân viên, không phải của bệnh nhân, nên mọi route dưới đây cũng cần đăng nhập nhân viên (F20) như mục trên.
+
 | Method | Route | Mô tả | Response | Mức |
 |---|---|---|---|---|
 | `GET` | `/simulation` | Cấu hình và trạng thái mô phỏng | Định nghĩa khi làm S05 | Phải có |
 | `PUT` | `/simulation` | Bật/tắt, chỉnh tốc độ, chọn phòng tự động | Định nghĩa khi làm S05 | Phải có |
 | `POST` | `/simulation/reset` | Xoá toàn bộ lượt trong ngày để demo lại từ đầu | `OkResponse` | Phải có |
 | `GET` | `/orders?simulated=false` | Danh sách phiếu mẫu để đưa cho giám khảo (F01) | Định nghĩa khi làm S05 | Phải có |
-| `POST` | `/orders` | Tạo phiếu chỉ định từ form bác sĩ (F13) | Định nghĩa khi làm S07 | Nên có |
+| `POST` | `/orders` | Tạo phiếu chỉ định từ form bác sĩ (F13). Body `{ patientName, services[] }`; dịch vụ phải có phòng làm và không trùng nhau | `Order` – phiếu vừa tạo, kèm mã phiếu mới | Nên có |
 | `POST` | `/simulation/compare` | Chạy thí nghiệm so sánh, trả về số liệu cho biểu đồ (F16) | Định nghĩa khi làm S08 | Nên có |
 
 ### Quản lý (S06, S10)
