@@ -4,14 +4,13 @@ import { useEffect, useState } from 'react'
 import { api } from './api.ts'
 
 /** iPhone ngoài màn hình chính không có `Notification`, đọc thẳng `.permission` sẽ ném lỗi */
-export const pushSupported = () =>
+const pushSupported = () =>
   'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window
 
 /** Khoá VAPID server trả về dạng base64url, `pushManager` lại cần `Uint8Array` */
 export function decodeKey(base64url: string) {
-  const base64 = (base64url + '='.repeat((4 - (base64url.length % 4)) % 4))
-    .replace(/-/g, '+')
-    .replace(/_/g, '/')
+  // atob nhận chuỗi thiếu dấu '=' ở cuối, chỉ cần đổi hai ký tự riêng của base64url
+  const base64 = base64url.replace(/-/g, '+').replace(/_/g, '/')
   return Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))
 }
 
@@ -57,5 +56,5 @@ export function usePush(orderCode: string) {
     }
   }
 
-  return { supported, permission, failed, ask }
+  return { permission, failed, ask }
 }

@@ -25,7 +25,7 @@ export function JourneyScreen() {
       {data.status === 'DONE' && (
         <p className="banner banner--info">Bạn đã hoàn tất cận lâm sàng.</p>
       )}
-      {push.supported && push.permission === 'default' && data.status !== 'DONE' && (
+      {push.permission === 'default' && data.status !== 'DONE' && (
         <p className="banner banner--info">
           Bật thông báo để rời khu chờ mà không sợ lỡ lượt.{' '}
           <button className="link" onClick={push.ask}>
