@@ -126,7 +126,6 @@ Trạng thái tính theo nhánh `main` cộng các pull request đang mở. Cậ
 
 **F11.** Là nhóm phát triển, chúng tôi cần bệnh nhân ảo để hàng chờ có người khi demo.
 
-- Cấu hình được tốc độ bệnh nhân đến (người/phút) và thời gian thực hiện trung bình của từng dịch vụ.
 - Bệnh nhân ảo và bác sĩ ảo chỉ thao tác qua API công khai, giống người thật.
 - Bật hoặc tắt script mà không ảnh hưởng dữ liệu của bệnh nhân thật.
 

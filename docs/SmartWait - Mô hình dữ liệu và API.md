@@ -141,7 +141,6 @@ Dùng cho dashboard (F14: phòng không gọi số mới quá lâu), thí nghi�
 | Trường | Kiểu | Ghi chú |
 |---|---|---|
 | `running` | bool | |
-| `arrivals_per_minute` | numeric | Tốc độ sinh bệnh nhân ảo |
 | `auto_rooms` | text[] | Phòng do bác sĩ ảo điều khiển; phòng không có trong danh sách do người thật bấm |
 | `speed` | numeric | Hệ số tua nhanh thời gian khi demo, `1` là thời gian thật |
 
