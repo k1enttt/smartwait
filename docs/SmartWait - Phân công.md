@@ -28,7 +28,7 @@
 | | T11 | Service worker, xin quyền, nhận và bấm thông báo (F08 phía trình duyệt). **Kiên làm thay** | `web/` | T08 | Khoá màn hình vẫn nhận thông báo; bấm vào mở đúng S03 |
 | | T12 | S03: chi tiết lượt, sơ đồ tầng SVG, hướng dẫn bằng chữ (F09) | `web/` | | Mỗi phòng có sơ đồ đánh dấu vị trí, vẽ từ `mock/hospital-map.json` |
 | **Nhân** | T13 | Script bệnh nhân ảo và kỹ thuật viên ảo (F11) | `server/` | | Bật lên thì mọi phòng có hàng chờ tự chạy, chỉ gọi qua API công khai |
-| | T14 | S05: bật/tắt mô phỏng, chỉnh tốc độ, danh sách mã phiếu mẫu | `web/` | T13 | Bật và tắt được khi demo, tắt là dừng hẳn |
+| | T14 | S05: bật/tắt mô phỏng, xoá làm lại, danh sách mã phiếu mẫu. Tốc độ đặt bằng biến môi trường, không làm ô chỉnh trên màn hình | `web/` | T13 | Bật và tắt được khi demo, tắt là dừng hẳn |
 | | T15 | Nút "Vắng mặt" ở S04 | `web/` | T07 | Bấm thì lượt lùi hàng, màn hình cập nhật ngay |
 
 ## 3. Thứ tự

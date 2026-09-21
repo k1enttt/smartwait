@@ -160,6 +160,7 @@ app.post<{ Params: { ticketId: string } }>(
   staffOnly,
   async (req) => mutate(() => store.absent(req.params.ticketId)),
 )
+app.get('/api/simulation', staffOnly, async () => ({ running: simulate.isRunning() }))
 app.post('/api/simulation/start', staffOnly, async () => (await simulate.start(internalToken), ok))
 app.post('/api/simulation/stop', staffOnly, async () => (simulate.stop(), ok))
 app.post('/api/simulation/reset', staffOnly, async () =>
