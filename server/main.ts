@@ -3,7 +3,7 @@ import Fastify, { type FastifyError } from 'fastify'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import type { PushSubscription } from 'web-push'
-import type { ApiError, OkResponse } from '../core/types.ts'
+import type { ApiError, OkResponse, SimulationStatus } from '../core/types.ts'
 import { bookableServiceCodes, createOrder } from './adapters.ts'
 import { internalToken, requireStaff } from './auth.ts'
 import * as push from './push.ts'
@@ -160,10 +160,24 @@ app.post<{ Params: { ticketId: string } }>(
   staffOnly,
   async (req) => mutate(() => store.absent(req.params.ticketId)),
 )
-app.post('/api/simulation/start', staffOnly, async () => (await simulate.start(internalToken), ok))
-app.post('/api/simulation/stop', staffOnly, async () => (simulate.stop(), ok))
+const simulationStatus = (): SimulationStatus => ({ running: simulate.isRunning() })
+
+app.get('/api/simulation', staffOnly, async () => simulationStatus())
+app.post('/api/simulation/start', staffOnly, async () => {
+  await simulate.start(internalToken)
+  return simulationStatus()
+})
+app.post('/api/simulation/stop', staffOnly, async () => {
+  simulate.stop()
+  return simulationStatus()
+})
 app.post('/api/simulation/reset', staffOnly, async () =>
-  mutate(() => (store.reset(), push.resetNotices(), ok)),
+  mutate(() => {
+    simulate.stop()
+    store.reset()
+    push.resetNotices()
+    return simulationStatus()
+  }),
 )
 
 await app.listen({ port: Number(process.env.PORT ?? 3000), host: '0.0.0.0' })

@@ -4,12 +4,14 @@
 import { describe, expect, it } from 'vitest'
 import journeyMock from '../mock/api/journey-CD-0001.json'
 import roomMock from '../mock/api/room-T3-SA01.json'
+import simulationMock from '../mock/api/simulation.json'
 import {
   HOLD_REASONS,
   JOURNEY_STATUSES,
   TICKET_STATUSES,
   type JourneySnapshot,
   type RoomQueueSnapshot,
+  type SimulationStatus,
 } from './types.ts'
 
 /** Nới các union chuỗi thành `string` để so cấu trúc với dữ liệu JSON */
@@ -23,6 +25,7 @@ type Loose<T> = T extends string
 
 const journey: Loose<JourneySnapshot> = journeyMock
 const room: Loose<RoomQueueSnapshot> = roomMock
+const simulation: Loose<SimulationStatus> = simulationMock
 
 const oneOf = (values: readonly string[], value: string | null) =>
   expect(values, `giá trị lạ: ${value}`).toContain(value)
@@ -40,5 +43,9 @@ describe('mock/api khớp hợp đồng dữ liệu', () => {
   it('room-T3-SA01.json', () => {
     if (room.current) oneOf(TICKET_STATUSES, room.current.status)
     for (const h of room.held) oneOf(HOLD_REASONS, h.holdReason)
+  })
+
+  it('simulation.json', () => {
+    expect(simulation.running).toBe(false)
   })
 })

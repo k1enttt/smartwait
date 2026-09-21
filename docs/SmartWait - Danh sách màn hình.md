@@ -39,8 +39,8 @@ S04. Gọi số của phòng
 
 S05. Điều khiển mô phỏng
 
-- Bật/tắt bệnh nhân ảo, chỉnh tốc độ đến và thời gian thực hiện trung bình (F11).
-- Danh sách mã phiếu mẫu để đưa cho giám khảo nhập thử (F01).
+- Bật/tắt bệnh nhân ảo và kỹ thuật viên ảo (F11).
+- Đặt lại dữ liệu hàng chờ để bắt đầu lại buổi demo.
 
 S11. Đăng nhập nhân viên
 

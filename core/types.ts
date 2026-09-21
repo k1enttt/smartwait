@@ -40,9 +40,14 @@ export interface JourneyTicket {
   estimatedEndAt: IsoDateTime | null
 }
 
-/** GET /api/health, POST /api/simulation/reset: thao tác không gắn với dữ liệu cụ thể */
+/** GET /api/health: thao tác không gắn với dữ liệu cụ thể */
 export interface OkResponse {
   ok: true
+}
+
+/** Trạng thái trả về khi đọc, bật, tắt hoặc đặt lại mô phỏng (S05) */
+export interface SimulationStatus {
+  running: boolean
 }
 
 /** Phần tử của GET /api/rooms */

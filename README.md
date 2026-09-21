@@ -17,7 +17,7 @@ Dự án dự thi **RE:ACT – Youth Innovation for Resilient Communities** (NIC
 | Bốc số cho mọi dịch vụ từ một mã phiếu | Service worker nhận thông báo trên trình duyệt |
 | Đăng nhập nhân viên cho màn hình gọi số (F20) | Quét QR mã phiếu, dashboard quản lý |
 | Ràng buộc thứ tự y khoa (R5), giờ dự kiến hoàn tất (R9) | Chỉ đường trên sơ đồ tầng (S03) |
-| Hàng chờ, gọi số, hoàn tất, vắng mặt | Mô phỏng bệnh nhân ảo (S05) |
+| Hàng chờ, gọi số, hoàn tất, vắng mặt; bật/tắt mô phỏng (S05) | |
 | Giữ chỗ khi bệnh nhân đang ở phòng khác | Lưu trữ lâu dài (đang giữ dữ liệu trong bộ nhớ) |
 | Cập nhật thời gian thực bằng SSE, gửi Web Push phía server | |
 
@@ -101,6 +101,7 @@ Bản trên Render dùng gói miễn phí nên **ngủ sau khoảng 15 phút kh�
 | `/doctor` | Form bác sĩ chỉ định, cấp mã phiếu mới (S07) | Bác sĩ, cần đăng nhập |
 | `/room` | Chọn phòng | Kỹ thuật viên |
 | `/room/:roomCode` | Gọi số của phòng (S04) | Kỹ thuật viên |
+| `/simulation` | Bật, tắt và đặt lại mô phỏng (S05) | Nhóm demo, cần đăng nhập |
 
 ## Cấu trúc thư mục
 
@@ -124,8 +125,10 @@ Khởi động lại server là dữ liệu trở về trạng thái ban đầu.
 
 ### Mô phỏng
 
-Bệnh nhân ảo và kỹ thuật viên ảo chạy ngay trong tiến trình server, bật tắt bằng
-`POST /api/simulation/start` và `/stop`. Hai route này là của nhân viên nên cần đăng nhập.
+Bệnh nhân ảo và kỹ thuật viên ảo chạy ngay trong tiến trình server. Sau khi đăng nhập,
+nhóm demo bật, tắt hoặc đặt lại dữ liệu tại `/simulation`. Các thao tác tương ứng dùng
+`POST /api/simulation/start`, `/stop` và `/reset`; trạng thái hiện tại đọc từ
+`GET /api/simulation`.
 
 Mô phỏng gọi số và hoàn tất qua đúng API mà kỹ thuật viên thật dùng, nên nó cũng phải qua cửa
 đăng nhập. Nó đi bằng một vé riêng mà server tự sinh lúc khởi động, không phải cấu hình gì.

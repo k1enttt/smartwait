@@ -10,6 +10,9 @@ import { TicketScreen } from './Ticket.tsx'
 const DoctorScreen = lazy(() => import('./Doctor.tsx').then((m) => ({ default: m.DoctorScreen })))
 const RoomPicker = lazy(() => import('./Room.tsx').then((m) => ({ default: m.RoomPicker })))
 const RoomScreen = lazy(() => import('./Room.tsx').then((m) => ({ default: m.RoomScreen })))
+const SimulationScreen = lazy(() =>
+  import('./Simulation.tsx').then((m) => ({ default: m.SimulationScreen })),
+)
 const LoginScreen = lazy(() => import('./Login.tsx').then((m) => ({ default: m.LoginScreen })))
 const RequireStaff = lazy(() => import('./Login.tsx').then((m) => ({ default: m.RequireStaff })))
 
@@ -37,6 +40,7 @@ createRoot(document.getElementById('root')!).render(
         />
         <Route path="/room" element={staff(<RoomPicker />)} />
         <Route path="/room/:roomCode" element={staff(<RoomScreen />)} />
+        <Route path="/simulation" element={staff(<SimulationScreen />)} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,
