@@ -295,3 +295,59 @@ button.link {
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* Thanh tiêu đề phía bệnh nhân. Tràn hết bề ngang: bù lại padding của body */
+.appbar {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-4);
+  padding: 0 var(--space-4);
+  background: var(--primary);
+  color: var(--surface);
+  font-weight: 600;
+}
+
+/* Thanh điều hướng dưới phía bệnh nhân (S01–S03). Chữ, không biểu tượng: design system chưa có icon */
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+/* Chừa chỗ cho thanh dưới để nội dung cuối trang không bị che */
+body:has(.tabbar) {
+  padding-bottom: calc(64px + var(--space-4));
+}
+
+.tabbar__item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  color: var(--primary-strong);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tabbar__item.active {
+  background: var(--primary-bg);
+  box-shadow: inset 0 3px 0 var(--primary);
+}
+
+/* Như nút bị khoá: mờ 50%, không đổi màu chữ */
+.tabbar__item[aria-disabled='true'] {
+  opacity: 0.5;
+}
+
+.tabbar__item:focus-visible {
+  outline-offset: -4px;
+}

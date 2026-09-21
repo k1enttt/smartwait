@@ -85,9 +85,15 @@ flowchart LR
     S01["S01 Nhập mã phiếu"] --> S02["S02 Hành trình"]
     S02 --> S03["S03 Chi tiết lượt"]
     S03 --> S02
+    S02 --> S01
     N(["Thông báo đẩy"]) --> S03
     S04["S04 Gọi số của phòng"]
     S05["S05 Điều khiển mô phỏng"] --> S08["S08 So sánh"]
 ```
 
-Bấm vào thông báo đẩy mở thẳng S03 của lượt tương ứng. S04 và S05 là các màn hình độc lập, mở trực tiếp bằng route.
+Ba màn hình bệnh nhân dùng chung thanh điều hướng dưới, hai nút:
+
+- **Hành trình**: mở S02 của phiếu xem gần nhất trên máy này. Chưa nhập mã lần nào, hoặc phiếu đã lưu không còn trên server, thì mở S01. Mã phiếu lưu trong trình duyệt, không gửi đi đâu.
+- **Đi tiếp**: mở S03 của lượt nên đi tiếp theo (R6). Không có lượt được đề xuất thì nút bị khoá.
+
+Đổi sang phiếu khác bằng link "Đổi phiếu" cạnh mã phiếu ở S02, không đặt ở thanh dưới vì cả buổi khám làm cùng lắm một lần. Bấm vào thông báo đẩy mở thẳng S03 của lượt tương ứng. S04 và S05 là các màn hình độc lập, mở trực tiếp bằng route.

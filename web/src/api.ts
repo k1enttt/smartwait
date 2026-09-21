@@ -39,13 +39,14 @@ export async function api<T>(
  *
  * `token`: luồng của nhân viên (F20). `EventSource` không đặt được header nên token đi qua query.
  * `null` nghĩa là chưa sẵn sàng, chưa mở luồng. Bỏ trống với màn hình bệnh nhân.
+ * `url` null: chưa có gì để theo dõi (ví dụ S01 chưa nhập mã phiếu lần nào).
  */
-export function useSse<T>(url: string, token?: string | null) {
+export function useSse<T>(url: string | null, token?: string | null) {
   const [data, setData] = useState<T | null>(null)
   const [failed, setFailed] = useState(false)
-  const full = token ? `${url}?token=${encodeURIComponent(token)}` : url
+  const full = url && token ? `${url}?token=${encodeURIComponent(token)}` : url
   useEffect(() => {
-    if (token === null) return
+    if (full === null || token === null) return
     setData(null)
     setFailed(false)
     const es = new EventSource(full)

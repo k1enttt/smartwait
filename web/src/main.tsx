@@ -5,6 +5,7 @@ import { BrowserRouter, Route, Routes } from 'react-router'
 import { OrderCodeScreen } from './OrderCode.tsx'
 import { JourneyScreen } from './Journey.tsx'
 import { TicketScreen } from './Ticket.tsx'
+import { PatientLayout } from './PatientLayout.tsx'
 
 // Màn hình nhân viên kéo theo Firebase Auth. Tải riêng để bệnh nhân không phải tải (F20, S04, S07, S11).
 const DoctorScreen = lazy(() => import('./Doctor.tsx').then((m) => ({ default: m.DoctorScreen })))
@@ -23,9 +24,11 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<OrderCodeScreen />} />
-        <Route path="/journey/:orderCode" element={<JourneyScreen />} />
-        <Route path="/journey/:orderCode/:ticketId" element={<TicketScreen />} />
+        <Route element={<PatientLayout />}>
+          <Route path="/" element={<OrderCodeScreen />} />
+          <Route path="/journey/:orderCode" element={<JourneyScreen />} />
+          <Route path="/journey/:orderCode/:ticketId" element={<TicketScreen />} />
+        </Route>
         <Route path="/doctor" element={staff(<DoctorScreen />)} />
         <Route
           path="/login"
