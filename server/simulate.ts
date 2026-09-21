@@ -1,4 +1,4 @@
-// Bệnh nhân ảo và kỹ thuật viên ảo (F11, việc T13).
+// Bệnh nhân ảo và bác sĩ ảo (F11, việc T13).
 // Chạy trong tiến trình server, bật tắt bằng POST /api/simulation/start và /stop.
 // Vẫn chỉ gọi API công khai, giống hệt người thật, nên mô phỏng cũng là một bài test chạy liên tục.
 // Chạy rời từ máy khác: `npm run simulate`, đặt SMARTWAIT_URL trỏ tới server.

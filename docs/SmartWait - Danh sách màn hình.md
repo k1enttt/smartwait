@@ -9,9 +9,9 @@
 | S01 | Nhập mã phiếu | `/` | Bệnh nhân / điện thoại | F03 |
 | S02 | Hành trình | `/journey/:orderCode` | Bệnh nhân / điện thoại | F04, F05, F07, F08 |
 | S03 | Chi tiết lượt và chỉ đường | `/journey/:orderCode/:ticketId` | Bệnh nhân / điện thoại | F09 |
-| S04 | Gọi số của phòng | `/room/:roomCode` | Kỹ thuật viên / máy tính bảng | F10 |
+| S04 | Gọi số của phòng | `/room/:roomCode` | Bác sĩ / máy tính bảng | F10 |
 | S05 | Điều khiển mô phỏng | `/simulation` | Nhóm demo / laptop | F01, F11 |
-| S11 | Đăng nhập nhân viên | `/login` | Kỹ thuật viên, Quản lý / máy tính bảng, laptop | F20 |
+| S11 | Đăng nhập nhân viên | `/login` | Bác sĩ, Quản lý / máy tính bảng, laptop | F20 |
 
 S01. Nhập mã phiếu
 

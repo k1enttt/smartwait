@@ -6,7 +6,7 @@
 
 Dự án dự thi **RE:ACT – Youth Innovation for Resilient Communities** (NIC và UNDP tổ chức, Samsung hỗ trợ).
 
-**Bản chạy thử: https://smartwait-a4km.onrender.com** — nhập mã phiếu `CD-0001` để xem thử. Màn hình kỹ thuật viên ở [/room](https://smartwait-a4km.onrender.com/room).
+**Bản chạy thử: https://smartwait-a4km.onrender.com** — nhập mã phiếu `CD-0001` để xem thử. Màn hình bác sĩ ở [/room](https://smartwait-a4km.onrender.com/room).
 
 ## Trạng thái
 
@@ -28,7 +28,7 @@ Yêu cầu **Node 26** (xem `.nvmrc`).
 ```bash
 npm install
 
-# Màn hình kỹ thuật viên cần đăng nhập. Chưa có khoá Firebase thì tắt đi để chạy thử:
+# Màn hình bác sĩ cần đăng nhập. Chưa có khoá Firebase thì tắt đi để chạy thử:
 echo "STAFF_AUTH=off" > .env
 
 # Terminal 1: API
@@ -41,7 +41,7 @@ npm run dev:web
 `.env` không có trên git, mỗi người tự tạo trên máy mình. Ai cần đăng nhập thật thì xem bảng
 biến môi trường ở cuối mục này.
 
-Mở http://localhost:5173 rồi nhập mã phiếu mẫu, ví dụ `CD-0001`. Màn hình kỹ thuật viên ở `/room`.
+Mở http://localhost:5173 rồi nhập mã phiếu mẫu, ví dụ `CD-0001`. Màn hình bác sĩ ở `/room`.
 
 Chạy như khi triển khai, một tiến trình phục vụ cả web lẫn API (đây cũng là cách bản trên Render chạy):
 
@@ -52,7 +52,7 @@ npm start          # http://localhost:3000
 
 Các lệnh khác: `npm run typecheck`, `npm test`.
 
-Màn hình kỹ thuật viên (`/room`) cần đăng nhập. Chưa cấu hình Firebase thì API nhân viên trả
+Màn hình bác sĩ (`/room`) cần đăng nhập. Chưa cấu hình Firebase thì API nhân viên trả
 503 chứ **không tự mở ra**. Chạy thử trên máy mình mà chưa có Firebase thì đặt `STAFF_AUTH=off`
 trong `.env`; đừng đặt dòng này trên bản triển khai.
 
@@ -99,15 +99,15 @@ Bản trên Render dùng gói miễn phí nên **ngủ sau khoảng 15 phút kh�
 | `/journey/:orderCode` | Hành trình: các lượt, thời gian chờ, lượt nên đi tiếp (S02) | Bệnh nhân |
 | `/journey/:orderCode/:ticketId` | Chi tiết lượt, sơ đồ tầng và chỉ đường (S03) | Bệnh nhân |
 | `/doctor` | Form bác sĩ chỉ định, cấp mã phiếu mới (S07) | Bác sĩ, cần đăng nhập |
-| `/room` | Chọn phòng | Kỹ thuật viên |
-| `/room/:roomCode` | Gọi số của phòng (S04) | Kỹ thuật viên |
+| `/room` | Chọn phòng | Bác sĩ |
+| `/room/:roomCode` | Gọi số của phòng (S04) | Bác sĩ |
 
 ## Cấu trúc thư mục
 
 ```
 core/     Hợp đồng dữ liệu và lõi điều phối (hàm thuần, không đọc DB, không gọi mạng)
 server/   Node + Fastify: API, SSE, dữ liệu trong bộ nhớ, HIS và hệ thống bốc số giả lập
-web/      React + Vite: giao diện bệnh nhân và kỹ thuật viên
+web/      React + Vite: giao diện bệnh nhân và bác sĩ
 mock/     Dữ liệu giả lập: sơ đồ bệnh viện, phiếu chỉ định, quy tắc thứ tự
 docs/     Tài liệu dự án
 ```
@@ -124,10 +124,10 @@ Khởi động lại server là dữ liệu trở về trạng thái ban đầu.
 
 ### Mô phỏng
 
-Bệnh nhân ảo và kỹ thuật viên ảo chạy ngay trong tiến trình server, bật tắt bằng
+Bệnh nhân ảo và bác sĩ ảo chạy ngay trong tiến trình server, bật tắt bằng
 `POST /api/simulation/start` và `/stop`. Hai route này là của nhân viên nên cần đăng nhập.
 
-Mô phỏng gọi số và hoàn tất qua đúng API mà kỹ thuật viên thật dùng, nên nó cũng phải qua cửa
+Mô phỏng gọi số và hoàn tất qua đúng API mà bác sĩ thật dùng, nên nó cũng phải qua cửa
 đăng nhập. Nó đi bằng một vé riêng mà server tự sinh lúc khởi động, không phải cấu hình gì.
 Chỉ khi chạy mô phỏng **từ máy khác** (`npm run simulate` với `SMARTWAIT_URL` trỏ tới server)
 mới cần đặt `SMARTWAIT_TOKEN` giống hệt nhau ở cả hai đầu.

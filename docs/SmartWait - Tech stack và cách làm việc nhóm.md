@@ -12,6 +12,7 @@
 | Frontend                       | React + Vite, React Router                                          | Dữ liệu màn hình lấy từ luồng SSE, giữ bằng `useState`                                                                                                                                                                        |
 | PWA, Web Push phía trình duyệt | `public/manifest.json` và `public/sw.js` viết tay                   | Service worker chỉ xử lý nhận thông báo và bấm vào thông báo; MVP không cần chạy offline                                                                                                                                      |
 | Giao diện                      | Tailwind CSS                                                        |                                                                                                                                                                                                                               |
+| Biểu tượng                     | lucide-react                                                        | Bộ icon SVG dạng component React. Import từng icon nên chỉ icon được dùng mới vào bundle. Dùng cho nút và nhãn trạng thái; sơ đồ tầng (F09) vẫn vẽ SVG tay                                                    |
 | Sơ đồ tầng (F09)               | SVG vẽ từ `mock/hospital-map.json`                                  | Không dùng thư viện bản đồ                                                                                                                                                                                                    |
 | Backend                        | Node + Fastify, chạy TypeScript bằng `tsx`                          | Có thể thay bằng Express nếu nhóm quen hơn                                                                                                                                                                                    |
 | Realtime                       | Server-Sent Events (SSE), dùng `EventSource` có sẵn của trình duyệt | 3 luồng, xem mục 3 tài liệu Mô hình dữ liệu và API                                                                                                                                                                            |
@@ -29,7 +30,8 @@
 - Node thay vì Python hay Go: lõi điều phối và kiểu dữ liệu API viết một lần bằng TypeScript, dùng chung cho backend và frontend. Server chạy một tiến trình nên các lệnh "gọi tiếp" tự nối tiếp nhau, đảm bảo R2 (không gọi trùng bệnh nhân) mà không cần khoá.
 - SSE thay vì Socket.io hay WebSocket: server chỉ đẩy dữ liệu một chiều xuống màn hình, còn thao tác đi qua REST. SSE có sẵn trong trình duyệt, tự kết nối lại, mỗi URL là một luồng nên không cần thư viện hay cơ chế "room".
 - SQLite thay vì Supabase: logic R1–R9 viết bằng TypeScript có test dễ hơn viết bằng SQL. Dữ liệu demo nhỏ và nạp lại được từ `mock/`.
-- Firebase chỉ dùng cho đăng nhập nhân viên: khi triển khai lên mạng, ai biết đường dẫn màn hình kỹ thuật viên hay mô phỏng cũng có thể thao tác. Firebase Authentication miễn phí, không phải tự làm phần lưu mật khẩu. Không dùng Firestore và FCM để giữ kiến trúc một tiến trình (R2) và tránh phụ thuộc hạn mức gói miễn phí.
+- Firebase chỉ dùng cho đăng nhập nhân viên: khi triển khai lên mạng, ai biết đường dẫn màn hình bác sĩ hay mô phỏng cũng có thể thao tác. Firebase Authentication miễn phí, không phải tự làm phần lưu mật khẩu. Không dùng Firestore và FCM để giữ kiến trúc một tiến trình (R2) và tránh phụ thuộc hạn mức gói miễn phí.
+- lucide-react thay vì tự vẽ từng SVG: bộ icon một nét, cùng kích thước và độ dày, khớp với design system sẵn có. Nhẹ vì import theo tên icon, không kéo cả bộ; và không phải thêm font icon chỉ để có vài hình.
 - Không dùng thư viện quản lý dữ liệu (TanStack Query) và plugin PWA: server đã đẩy dữ liệu đầy đủ mỗi lần thay đổi, và service worker chỉ cần vài chục dòng để nhận thông báo.
 
 ### Giới hạn đã biết
@@ -98,35 +100,31 @@ Dùng GitHub Projects gắn với repo, dạng bảng với các cột: Backlog 
 
 | Mảng                            | Nội dung                                                                        | Người phụ trách |
 | ------------------------------- | ------------------------------------------------------------------------------- | --------------- |
-| Lõi điều phối                   | `core/`: R1–R9 và test                                                          |                 |
-| Backend                         | API, SSE, Web Push, SQLite, adapter HIS và bốc số, kiểm tra đăng nhập nhân viên |                 |
-| Frontend bệnh nhân              | S01–S03, PWA, service worker                                                    |                 |
-| Frontend vận hành và triển khai | S04, S05, màn hình đăng nhập nhân viên, mô phỏng F11, triển khai lên Render     |                 |
+| Lõi điều phối                   | `core/`: R1–R9 và test                                                          | Kiên           |
+| Backend                         | API, SSE, Web Push, SQLite, adapter HIS và bốc số, kiểm tra đăng nhập nhân viên | Khánh          |
+| Frontend bệnh nhân              | S01–S03, PWA, service worker                                                    | Phong          |
+| Frontend vận hành và triển khai | S04, S05, màn hình đăng nhập nhân viên, mô phỏng F11, triển khai lên Render     | Nhân           |
 
 
 Trưởng nhóm: Tạ Thúc Trung Kiên.
 
 ## 6. Mốc thời gian
 
-Hạn nộp: [điền theo thể lệ]. Kế hoạch dưới đây tính theo tuần kể từ khi bắt đầu code; điền ngày cụ thể khi có hạn nộp.
+Hạn nộp hồ sơ: **23:59 ngày 22/09/2026** (tài liệu Đối chiếu thể lệ, mục 0).
 
+Gantt ở file [SmartWait - Mốc thời gian.xlsx](<SmartWait - Mốc thời gian.xlsx>), hai sheet:
 
-| Tuần | Ngày | Mục tiêu                                                                                     | Xong khi                                                     |
-| ---- | ---- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| 1    |      | Dựng khung repo; `core` R1–R4 và test; S01, S02 chạy trên dữ liệu mẫu; schema và nạp dữ liệu | Test ví dụ CD-0001 (mục 5 tài liệu luồng nghiệp vụ) chạy qua |
-| 2    |      | API bệnh nhân và kỹ thuật viên; S04; SSE; R5–R7                                              | Bấm "Gọi tiếp" ở S04 thì S02 trên điện thoại khác cập nhật   |
-| 3    |      | Web Push (F08); S03 và sơ đồ tầng (F09); R8, R9; mô phỏng F11 và S05                         | Khoá màn hình điện thoại vẫn nhận được thông báo             |
-| 4    |      | Triển khai lên Render; chạy thử trọn kịch bản demo (mục 1 tài liệu Phạm vi MVP); sửa lỗi     | Kịch bản demo chạy trọn trên bản triển khai. MVP xong        |
-| 5    |      | Nên có: F12, F14, F13, F16                                                                   | Theo tiêu chí từng tính năng                                 |
-| 6    |      | Quay video demo, hoàn thiện thuyết minh, đối chiếu thể lệ                                    | Nộp bài                                                      |
+- **Nước rút** – theo từng ngày 19–22/09/2026: việc đã xong, việc còn lại trước hạn nộp, và mốc nộp.
+- **Living Lab** – theo từng tháng 10/2026–4/2027: lộ trình của ban tổ chức sau khi được chọn.
 
+Kế hoạch 6 tuần cũ đã bỏ. Nó coi tuần 6 là "nộp bài", trong khi RE:ACT là hành trình Living Labs 6 tháng: nộp hồ sơ chỉ là bước đầu, phần thử nghiệm thực tế mới là phần dài nhất.
 
 ## 7. Việc cần làm ngay
 
-- [ ] Đọc lại thể lệ: hạn nộp, tiêu chí chấm, yêu cầu về demo và video. Điền hạn nộp vào mục 6.
-- [ ] Phân công mục 5.
-- [ ] Bật bảo vệ nhánh `main` trên GitHub (bắt buộc pull request và 1 người duyệt).
+- [x] Đọc lại thể lệ: hạn nộp, tiêu chí chấm, yêu cầu về demo và video. Điền hạn nộp vào mục 6.
+- [x] Phân công mục 5.
+- [ ] Bật bảo vệ nhánh `main` trên GitHub (bắt buộc pull request và 1 người duyệt). **Gói miễn phí không bật được cho repo riêng tư**: hoặc chuyển repo sang công khai, hoặc giữ quy ước bằng thoả thuận trong nhóm.
 - [ ] Tạo GitHub Project và các issue từ tài liệu Danh sách màn hình và Luồng nghiệp vụ.
-- [ ] Dựng khung repo theo mục 2.
-- [ ] Tạo project Firebase, bật đăng nhập bằng email và mật khẩu, tạo tài khoản cho kỹ thuật viên và nhóm demo.
+- [x] Dựng khung repo theo mục 2.
+- [x] Tạo project Firebase, bật đăng nhập bằng email và mật khẩu, tạo tài khoản cho bác sĩ và nhóm demo.
 

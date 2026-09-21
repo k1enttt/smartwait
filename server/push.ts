@@ -131,7 +131,7 @@ async function send(orderCode: string, notices: Notice[]) {
 
 /**
  * Sau mỗi thay đổi dữ liệu: xét mọi phiếu có thiết bị đăng ký và gửi phần cần gửi.
- * Không chờ kết quả, để thao tác của kỹ thuật viên không phải đợi mạng.
+ * Không chờ kết quả, để thao tác của bác sĩ không phải đợi mạng.
  */
 export function notifyAll(snapshot: (orderCode: string) => JourneySnapshot) {
   for (const orderCode of devices.keys()) {

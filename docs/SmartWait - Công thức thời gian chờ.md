@@ -48,7 +48,7 @@ flowchart TD
 
 **Đề bài.** Bây giờ là 8:46. Bạn được chỉ định ba dịch vụ: xét nghiệm máu, siêu âm bụng và X-quang.
 
-- Bạn chọn đi lấy máu trước. Lúc 8:44 kỹ thuật viên gọi bạn vào phòng lấy máu ở tầng 2, bạn vẫn đang trong phòng. Một lượt lấy máu trung bình 5 phút.
+- Bạn chọn đi lấy máu trước. Lúc 8:44 bác sĩ gọi bạn vào phòng lấy máu ở tầng 2, bạn vẫn đang trong phòng. Một lượt lấy máu trung bình 5 phút.
 - Phòng X-quang ở tầng 1: không ai đang chờ, trong phòng có một người đã vào được 1 phút. Một lượt X-quang trung bình 4 phút.
 - Phòng siêu âm ở tầng 3: có một người chờ trước bạn, trong phòng có một người đã vào được 6 phút. Một lượt siêu âm trung bình 10 phút.
 

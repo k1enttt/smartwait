@@ -29,7 +29,7 @@ flowchart TD
     I --> V{"Có mặt?"}
     V -- "Không" --> W["Vắng mặt: lùi lượt hoặc huỷ (R7)"]
     W --> F
-    V -- "Có" --> J["Thực hiện, kỹ thuật viên bấm hoàn tất"]
+    V -- "Có" --> J["Thực hiện, bác sĩ bấm hoàn tất"]
     J --> K{"Còn lượt chưa hoàn tất?"}
     K -- Còn --> E
     K -- Hết --> L["Hoàn tất cận lâm sàng, quay lại bác sĩ"]
@@ -49,10 +49,10 @@ stateDiagram-v2
     GIU_CHO --> DUOC_GOI: Sẵn sàng, được gọi ưu tiên
     CHO --> DUOC_GOI: Gọi tiếp
     DUOC_GOI --> DANG_THUC_HIEN: Bệnh nhân vào phòng
-    DUOC_GOI --> VANG_MAT: Kỹ thuật viên báo vắng
+    DUOC_GOI --> VANG_MAT: Bác sĩ báo vắng
     VANG_MAT --> CHO: Xếp lại hàng
     VANG_MAT --> HUY: Vắng quá số lần cho phép
-    DANG_THUC_HIEN --> HOAN_TAT: Kỹ thuật viên bấm hoàn tất
+    DANG_THUC_HIEN --> HOAN_TAT: Bác sĩ bấm hoàn tất
     HOAN_TAT --> [*]
     HUY --> [*]
 ```
@@ -67,7 +67,7 @@ stateDiagram-v2
 | `HOAN_TAT` | Xong dịch vụ | Đánh dấu hoàn tất |
 | `HUY` | Bị huỷ do vắng quá số lần | "Lượt đã bị huỷ, vui lòng liên hệ quầy hướng dẫn" |
 
-Bước `DUOC_GOI` → `DANG_THUC_HIEN`: trong MVP, kỹ thuật viên bấm "Gọi tiếp" rồi bấm "Hoàn tất", chưa có nút riêng xác nhận bệnh nhân đã vào phòng. Lượt được coi là `DANG_THUC_HIEN` ngay khi được gọi, trừ khi kỹ thuật viên bấm "Vắng mặt".
+Bước `DUOC_GOI` → `DANG_THUC_HIEN`: trong MVP, bác sĩ bấm "Gọi tiếp" rồi bấm "Hoàn tất", chưa có nút riêng xác nhận bệnh nhân đã vào phòng. Lượt được coi là `DANG_THUC_HIEN` ngay khi được gọi, trừ khi bác sĩ bấm "Vắng mặt".
 
 ## 4. Quy tắc
 
@@ -84,7 +84,7 @@ Nếu hai phòng cùng gọi một bệnh nhân gần như đồng thời, phòn
 
 ### R3. Thứ tự gọi trong một phòng (nút "Gọi tiếp", F10)
 
-Khi kỹ thuật viên bấm "Gọi tiếp", hệ thống xét các lượt `CHO` và `GIU_CHO` của phòng theo thứ tự:
+Khi bác sĩ bấm "Gọi tiếp", hệ thống xét các lượt `CHO` và `GIU_CHO` của phòng theo thứ tự:
 
 1. Lượt `GIU_CHO` đã sẵn sàng, theo số thứ tự tăng dần.
 2. Lượt `CHO` theo số thứ tự tăng dần.
@@ -124,7 +124,7 @@ Xét các lượt chưa hoàn tất của bệnh nhân mà mọi dịch vụ ph�
 
 ### R7. Vắng mặt
 
-Kỹ thuật viên bấm "Vắng mặt" cho lượt `DUOC_GOI` khi bệnh nhân không vào phòng. Trường hợp bệnh nhân đang bận ở phòng khác không xảy ra ở đây, vì R3 đã tự chuyển sang giữ chỗ.
+Bác sĩ bấm "Vắng mặt" cho lượt `DUOC_GOI` khi bệnh nhân không vào phòng. Trường hợp bệnh nhân đang bận ở phòng khác không xảy ra ở đây, vì R3 đã tự chuyển sang giữ chỗ.
 
 - Lượt chuyển sang `VANG_MAT`, rồi quay lại `CHO` ở vị trí **sau 3 lượt sẵn sàng kế tiếp**.
 - Bệnh nhân nhận thông báo đẩy "Bạn đã lỡ lượt ở phòng X".
@@ -150,7 +150,7 @@ Mô phỏng bệnh nhân đi lần lượt theo đề xuất R6, mỗi bước l
 
 ### R10. Ca ưu tiên (F18, Có thì tốt)
 
-Kỹ thuật viên đánh dấu một lượt là ưu tiên (người cao tuổi, người khuyết tật, trẻ nhỏ). Lượt ưu tiên xếp sau nhóm `GIU_CHO` sẵn sàng và trước nhóm `CHO` thường ở R3. Ca cấp cứu đi theo luồng cấp cứu riêng của bệnh viện, không qua SmartWait.
+Bác sĩ đánh dấu một lượt là ưu tiên (người cao tuổi, người khuyết tật, trẻ nhỏ). Lượt ưu tiên xếp sau nhóm `GIU_CHO` sẵn sàng và trước nhóm `CHO` thường ở R3. Ca cấp cứu đi theo luồng cấp cứu riêng của bệnh viện, không qua SmartWait.
 
 ## 5. Ví dụ
 

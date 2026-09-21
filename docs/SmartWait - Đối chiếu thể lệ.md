@@ -53,7 +53,7 @@ Chủ đề nhấn mạnh **thu hẹp khoảng cách số** và **hỗ trợ nh�
 
 | Tiêu chí | Mô tả của ban tổ chức | Đã có | Còn thiếu |
 |---|---|---|---|
-| Phù hợp nhu cầu cộng đồng | Giải quyết vấn đề thực tiễn, xuất phát từ nhu cầu người dùng | Số liệu quá tải có nguồn (Tóm tắt ý tưởng mục 1) | **Khảo sát người dùng thật**: phỏng vấn bệnh nhân, người nhà, kỹ thuật viên tại bệnh viện |
+| Phù hợp nhu cầu cộng đồng | Giải quyết vấn đề thực tiễn, xuất phát từ nhu cầu người dùng | Số liệu quá tải có nguồn (Tóm tắt ý tưởng mục 1) | **Khảo sát người dùng thật**: phỏng vấn bệnh nhân, người nhà, bác sĩ tại bệnh viện |
 | Công nghệ và đổi mới sáng tạo | Ứng dụng công nghệ sáng tạo, tạo giá trị thiết thực | Điều phối nhiều hàng chờ song song, ràng buộc thứ tự y khoa, thời gian chờ cập nhật liên tục (Tóm tắt ý tưởng mục 5) | Kết quả thí nghiệm so sánh (F16) để chứng minh bằng số |
 | Tính khả thi | Sẵn sàng thử nghiệm theo mô hình Living Labs | HIS và hệ thống bốc số giả lập, dễ thay bằng hệ thống thật (tài liệu API mục 4) | **Bệnh viện đối tác** cho thử nghiệm; **kế hoạch thử nghiệm** (xem mục 5 dưới đây) |
 | Mức độ sẵn sàng | Đã có MVP hoạt động, sẵn sàng thử nghiệm với người dùng | Tài liệu đầy đủ, dữ liệu mẫu | **MVP chạy được** |
@@ -71,7 +71,7 @@ MVP hiện tại dựa trên HIS và hệ thống bốc số giả lập. Khi th
 
 Đề xuất: bắt đầu bằng hướng **độc lập** ở một khu nhỏ, đo kết quả, rồi đề xuất tích hợp. Hướng này đưa F13 (form bác sĩ chỉ định) từ Nên có lên Phải có.
 
-Nội dung kế hoạch cần có: bệnh viện và khu thử nghiệm, số bệnh nhân và thời gian thử, chỉ số đo (trước và sau), cách thu phản hồi, dự toán dùng khoản hỗ trợ (máy tính bảng cho kỹ thuật viên, màn hình TV sảnh, hosting, đi lại).
+Nội dung kế hoạch cần có: bệnh viện và khu thử nghiệm, số bệnh nhân và thời gian thử, chỉ số đo (trước và sau), cách thu phản hồi, dự toán dùng khoản hỗ trợ (máy tính bảng cho bác sĩ, màn hình TV sảnh, hosting, đi lại).
 
 ## 6. Việc cần làm
 
