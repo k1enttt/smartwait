@@ -61,6 +61,7 @@ trong `.env`; đừng đặt dòng này trên bản triển khai.
 FIREBASE_PROJECT_ID=...
 FIREBASE_CLIENT_EMAIL=...        # từ service account JSON
 FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+SMARTWAIT_TOKEN=...              # tuỳ chọn, chỉ cần khi chạy mô phỏng từ máy khác
 # .env — cho web, Vite đọc lúc build
 VITE_FIREBASE_API_KEY=...
 VITE_FIREBASE_AUTH_DOMAIN=...
@@ -120,6 +121,16 @@ TypeScript, React + Vite, Node + Fastify, Server-Sent Events. Chi tiết và lý
 Toàn bộ dữ liệu là **giả lập**, không phải dữ liệu bệnh viện thật: sơ đồ 12 tầng với 40 phòng, 20 phiếu chỉ định, thời gian thực hiện trung bình của 13 dịch vụ. `CD-0001` đến `CD-0006` là các phiếu cố định dùng để demo.
 
 Khởi động lại server là dữ liệu trở về trạng thái ban đầu. Muốn nạp lại giữa chừng: `POST /api/simulation/reset`.
+
+### Mô phỏng
+
+Bệnh nhân ảo và kỹ thuật viên ảo chạy ngay trong tiến trình server, bật tắt bằng
+`POST /api/simulation/start` và `/stop`. Hai route này là của nhân viên nên cần đăng nhập.
+
+Mô phỏng gọi số và hoàn tất qua đúng API mà kỹ thuật viên thật dùng, nên nó cũng phải qua cửa
+đăng nhập. Nó đi bằng một vé riêng mà server tự sinh lúc khởi động, không phải cấu hình gì.
+Chỉ khi chạy mô phỏng **từ máy khác** (`npm run simulate` với `SMARTWAIT_URL` trỏ tới server)
+mới cần đặt `SMARTWAIT_TOKEN` giống hệt nhau ở cả hai đầu.
 
 ## Tài liệu
 
