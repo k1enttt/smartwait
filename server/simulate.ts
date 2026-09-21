@@ -8,6 +8,9 @@
 //   SMARTWAIT_SPEED  nhanh gấp mấy lần thực tế, mặc định 20 (lượt 4 phút hết 12 giây)
 //   SMARTWAIT_ROOMS  chỉ mô phỏng vài phòng, cách nhau bằng dấu phẩy. Để trống là mọi phòng.
 //                    Dùng khi người demo muốn tự bấm "Gọi tiếp" ở một phòng.
+//   SMARTWAIT_TOKEN  vé qua cửa đăng nhập nhân viên (F20), chỉ cần khi chạy rời từ máy khác:
+//                    đặt giống hệt biến cùng tên trên server. Chạy trong tiến trình thì
+//                    server tự truyền vé vào, không phải đặt gì.
 import type { RoomQueueSnapshot, RoomSummary } from '../core/types.ts'
 
 const BASE = process.env.SMARTWAIT_URL ?? `http://localhost:${process.env.PORT ?? 3000}`
@@ -16,6 +19,9 @@ const ONLY = (process.env.SMARTWAIT_ROOMS ?? '')
   .split(',')
   .map((s) => s.trim())
   .filter(Boolean)
+
+// Gọi số và hoàn tất là API của nhân viên (F20), mọi request phải mang vé
+let token = process.env.SMARTWAIT_TOKEN ?? ''
 
 const NEW_PATIENT_MS = 10_000 // khoảng cách giữa hai bệnh nhân mới
 const RETRY_MS = 5_000 // phòng hết người chờ, hoặc lỗi mạng
@@ -40,7 +46,10 @@ async function call(method: string, path: string, signal?: AbortSignal, body?: u
   const res = await fetch(BASE + path, {
     method,
     signal,
-    headers: body ? { 'content-type': 'application/json' } : undefined,
+    headers: {
+      ...(token ? { authorization: `Bearer ${token}` } : {}),
+      ...(body ? { 'content-type': 'application/json' } : {}),
+    },
     body: body ? JSON.stringify(body) : undefined,
   })
   const data = await res.json()
@@ -94,8 +103,9 @@ let running: AbortController | null = null
 export const isRunning = () => running !== null
 
 /** Bật mô phỏng. Gọi lại khi đang chạy thì không làm gì. */
-export async function start() {
+export async function start(staffToken?: string) {
   if (running) return
+  if (staffToken) token = staffToken
   const controller = new AbortController()
   running = controller
   const rooms = (await call('GET', '/api/rooms', controller.signal)) as RoomSummary[]

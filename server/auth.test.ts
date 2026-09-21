@@ -1,6 +1,6 @@
 // F20: cửa chặn route nhân viên. Việc kiểm token do Firebase làm, không test ở đây.
 import { expect, it } from 'vitest'
-import { requireStaff } from './auth.ts'
+import { internalToken, requireStaff } from './auth.ts'
 import { ApiFail } from './store.ts'
 
 const req = (headers = {}, query = {}) => ({ headers, query }) as never
@@ -16,4 +16,12 @@ it('chưa cấu hình thì API nhân viên đóng lại, không tự mở ra', a
 it('token gửi lên vẫn bị chặn khi máy chủ chưa cấu hình', async () => {
   const withToken = req({ authorization: 'Bearer abc' }, { token: 'abc' })
   await expect(requireStaff(withToken)).rejects.toBeInstanceOf(ApiFail)
+})
+
+/** Mô phỏng (F11) không có tài khoản Firebase, phải qua được bằng vé riêng */
+it('vé riêng của mô phỏng qua cửa, kể cả khi chưa cấu hình Firebase', async () => {
+  await expect(
+    requireStaff(req({ authorization: `Bearer ${internalToken}` })),
+  ).resolves.toBeUndefined()
+  await expect(requireStaff(req({}, { token: internalToken }))).resolves.toBeUndefined()
 })
