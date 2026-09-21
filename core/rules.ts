@@ -1,6 +1,6 @@
 // Quy tắc nghiệp vụ dạng hàm thuần: không đọc dữ liệu, không gọi mạng, không phụ thuộc đồng hồ.
 // R1, R5: docs/SmartWait - Luồng nghiệp vụ và quy tắc phân luồng.md
-// R4: docs/SmartWait - Công thức thời gian chờ.md, mục 2
+// R4: docs/Kỹ thuật/SmartWait - Công thức thời gian chờ.md, mục 2
 import type { TicketStatus } from './types.ts'
 
 /** Một dòng của mock/service-rules.json: `before` phải hoàn tất trước `after`. */

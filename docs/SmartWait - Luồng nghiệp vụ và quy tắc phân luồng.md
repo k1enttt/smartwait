@@ -95,7 +95,7 @@ Chỉ lượt đã thực sự tới lượt mới được giữ chỗ. Lượt
 
 ### R4. Thời gian chờ dự kiến (F04)
 
-`T_cho = con_lai(X) + nguoi_truoc × t_tb`, cộng thêm ràng buộc khi bệnh nhân đang bận ở phòng khác. Công thức đầy đủ và ví dụ: [Công thức thời gian chờ](SmartWait%20-%20C%C3%B4ng%20th%E1%BB%A9c%20th%E1%BB%9Di%20gian%20ch%E1%BB%9D.md), mục 2.
+`T_cho = con_lai(X) + nguoi_truoc × t_tb`, cộng thêm ràng buộc khi bệnh nhân đang bận ở phòng khác. Công thức đầy đủ và ví dụ: [Công thức thời gian chờ](K%E1%BB%B9%20thu%E1%BA%ADt/SmartWait%20-%20C%C3%B4ng%20th%E1%BB%A9c%20th%E1%BB%9Di%20gian%20ch%E1%BB%9D.md), mục 2.
 
 `T_cho` được tính lại mỗi khi hàng chờ của phòng thay đổi (gọi, hoàn tất, vắng mặt, có lượt mới).
 
@@ -130,7 +130,7 @@ Bác sĩ bấm "Vắng mặt" cho lượt `DUOC_GOI` khi bệnh nhân không và
 - Bệnh nhân nhận thông báo đẩy "Bạn đã lỡ lượt ở phòng X".
 - Vắng lần thứ 3 ở cùng một lượt: chuyển sang `HUY`.
 
-Mô tả đầy đủ cho người không đọc code, kèm rủi ro của con số 3: [Cơ chế vắng mặt](SmartWait%20-%20C%C6%A1%20ch%E1%BA%BF%20v%E1%BA%AFng%20m%E1%BA%B7t.md).
+Mô tả đầy đủ cho người không đọc code, kèm rủi ro của con số 3: [Cơ chế vắng mặt](K%E1%BB%B9%20thu%E1%BA%ADt/SmartWait%20-%20C%C6%A1%20ch%E1%BA%BF%20v%E1%BA%AFng%20m%E1%BA%B7t.md).
 
 ### R8. Thông báo (F08)
 
@@ -146,7 +146,7 @@ Không gửi "Sắp đến lượt" khi bệnh nhân đang `DANG_THUC_HIEN` ở 
 
 ### R9. Giờ dự kiến hoàn tất (F05)
 
-Mô phỏng bệnh nhân đi lần lượt theo đề xuất R6, mỗi bước lấy thời điểm muộn hơn giữa "đi bộ tới nơi" và "hàng chờ tới lượt". Công thức: [Công thức thời gian chờ](SmartWait%20-%20C%C3%B4ng%20th%E1%BB%A9c%20th%E1%BB%9Di%20gian%20ch%E1%BB%9D.md), mục 3.
+Mô phỏng bệnh nhân đi lần lượt theo đề xuất R6, mỗi bước lấy thời điểm muộn hơn giữa "đi bộ tới nơi" và "hàng chờ tới lượt". Công thức: [Công thức thời gian chờ](K%E1%BB%B9%20thu%E1%BA%ADt/SmartWait%20-%20C%C3%B4ng%20th%E1%BB%A9c%20th%E1%BB%9Di%20gian%20ch%E1%BB%9D.md), mục 3.
 
 ### R10. Ca ưu tiên (F18, Có thì tốt)
 
