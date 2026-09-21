@@ -11,8 +11,9 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(notice.title, {
       body: notice.body,
-      // Chỉ badge: Android lấy icon lớn bên trái từ app đã cài, đặt thêm `icon` là hiện hai lần
-      badge: '/icon-192.png',
+      // Chỉ badge: Android lấy icon lớn bên trái từ app đã cài, đặt thêm `icon` là hiện hai lần.
+      // Badge là ảnh riêng, trắng trên nền trong suốt, vì Android chỉ lấy hình bóng.
+      badge: '/badge-96.png',
       data: { url: notice.url },
     }),
   )
