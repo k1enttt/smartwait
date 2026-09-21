@@ -87,7 +87,7 @@ flowchart LR
     S03 --> S02
     S02 --> S01
     N(["Thông báo đẩy"]) --> S03
-    S04["S04 Gọi số của phòng"]
+    S04["S04 Gọi số của phòng"] <--> S07["S07 Form bác sĩ chỉ định"]
     S05["S05 Điều khiển mô phỏng"] --> S08["S08 So sánh"]
 ```
 
@@ -96,4 +96,12 @@ Ba màn hình bệnh nhân dùng chung thanh điều hướng dưới, hai nút:
 - **Hành trình**: mở S02 của phiếu xem gần nhất trên máy này. Chưa nhập mã lần nào, hoặc phiếu đã lưu không còn trên server, thì mở S01. Mã phiếu lưu trong trình duyệt, không gửi đi đâu.
 - **Đi tiếp**: mở S03 của lượt nên đi tiếp theo (R6). Không có lượt được đề xuất thì nút bị khoá.
 
-Đổi sang phiếu khác bằng link "Đổi phiếu" cạnh mã phiếu ở S02, không đặt ở thanh dưới vì cả buổi khám làm cùng lắm một lần. Bấm vào thông báo đẩy mở thẳng S03 của lượt tương ứng. S04 và S05 là các màn hình độc lập, mở trực tiếp bằng route.
+Đổi sang phiếu khác bằng link "Đổi phiếu" cạnh mã phiếu ở S02, không đặt ở thanh dưới vì cả buổi khám làm cùng lắm một lần. Bấm vào thông báo đẩy mở thẳng S03 của lượt tương ứng.
+
+Màn hình nhân viên dùng chung thanh điều hướng **trên**, không đặt dưới như phía bệnh nhân: nhân viên dùng máy tính bảng, laptop, và thanh dưới nằm sát các nút "Gọi tiếp", "Hoàn tất", "Vắng mặt" của S04, dễ bấm nhầm.
+
+- **Gọi số**: mở S04 của phòng mở gần nhất trên máy này, vì mỗi máy tính bảng đặt cố định ở một phòng. Chưa mở phòng nào, hoặc phòng đã lưu không còn, thì mở màn chọn phòng.
+- **Chỉ định**: mở S07.
+- **Đăng xuất**, căn phải.
+
+Đổi phòng bằng link "Đổi phòng" ở S04. Chưa có mục cho S05 và S06 vì hai màn này chưa làm; thêm một dòng khi làm. Chưa ẩn mục theo vai trò vì F20 mới có một cửa đăng nhập chung.
