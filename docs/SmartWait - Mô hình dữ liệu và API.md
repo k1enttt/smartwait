@@ -142,7 +142,7 @@ Dùng cho dashboard (F14: phòng không gọi số mới quá lâu), thí nghi�
 |---|---|---|
 | `running` | bool | |
 | `arrivals_per_minute` | numeric | Tốc độ sinh bệnh nhân ảo |
-| `auto_rooms` | text[] | Phòng do kỹ thuật viên ảo điều khiển; phòng không có trong danh sách do người thật bấm |
+| `auto_rooms` | text[] | Phòng do bác sĩ ảo điều khiển; phòng không có trong danh sách do người thật bấm |
 | `speed` | numeric | Hệ số tua nhanh thời gian khi demo, `1` là thời gian thật |
 
 ### Dữ liệu tính toán (không lưu)
@@ -163,7 +163,7 @@ Tất cả route có tiền tố `/api`. Body và response là JSON, trường t
 | `POST` | `/journeys/:orderCode/push-subscriptions` | Body là `PushSubscription` của trình duyệt. Mã phiếu chưa bốc số thì 404, không nhận đăng ký | `OkResponse` | S02 | F08 |
 | `GET` | `/push/public-key` | Khoá công khai VAPID, trình duyệt cần để đăng ký nhận thông báo | `{ "publicKey": "..." }` | S02 | F08 |
 
-### Kỹ thuật viên (S04)
+### Bác sĩ (S04)
 
 Mọi route dưới đây cần đăng nhập nhân viên (F20): ID token của Firebase đặt ở header `Authorization: Bearer <token>`, riêng luồng SSE truyền qua `?token=` vì `EventSource` không đặt được header. Thiếu hoặc sai thì 401 `UNAUTHORIZED`.
 
@@ -190,7 +190,7 @@ Mọi route dưới đây cần đăng nhập nhân viên (F20): ID token của 
 | Method | Route | Mô tả | Response | Mức |
 |---|---|---|---|---|
 | `GET` | `/simulation` | Mô phỏng đang chạy hay không | `{ "running": true }` | Phải có |
-| `POST` | `/simulation/start` | Bật bệnh nhân ảo và kỹ thuật viên ảo | `OkResponse` | Phải có |
+| `POST` | `/simulation/start` | Bật bệnh nhân ảo và bác sĩ ảo | `OkResponse` | Phải có |
 | `POST` | `/simulation/stop` | Tắt, mọi vòng lặp dừng ngay | `OkResponse` | Phải có |
 | `POST` | `/simulation/reset` | Xoá toàn bộ lượt trong ngày để demo lại từ đầu | `OkResponse` | Phải có |
 | `POST` | `/orders` | Tạo phiếu chỉ định từ form bác sĩ (F13). Body `{ patientName, services[] }`; dịch vụ phải có phòng làm và không trùng nhau | `Order` – phiếu vừa tạo, kèm mã phiếu mới | Nên có |

@@ -12,7 +12,7 @@ MVP được coi là xong khi chạy trọn kịch bản sau:
 2. Giám khảo đóng vai bệnh nhân, mở web app trên điện thoại, nhập mã phiếu `CD-0001` (gồm xét nghiệm máu, siêu âm bụng, X-quang ngực).
 3. App hiện 3 số thứ tự kèm phòng, thời gian chờ dự kiến từng phòng, phòng nên đi trước và giờ dự kiến hoàn tất.
 4. Giám khảo khoá màn hình điện thoại. Khi gần tới lượt ở phòng lấy máu, điện thoại nhận thông báo đẩy kèm chỉ đường.
-5. Một thành viên đóng vai kỹ thuật viên phòng lấy máu, bấm gọi và hoàn tất.
+5. Một thành viên đóng vai bác sĩ phòng lấy máu, bấm gọi và hoàn tất.
 6. Trong lúc bệnh nhân đang ở phòng siêu âm, phòng X-quang tới lượt: bệnh nhân được giữ chỗ và được gọi lại ngay khi xong siêu âm.
 7. Xong cả 3 dịch vụ, app báo hoàn tất.
 
@@ -21,13 +21,15 @@ MVP được coi là xong khi chạy trọn kịch bản sau:
 | Vai trò | Mô tả |
 |---|---|
 | Bệnh nhân | Dùng web app (PWA) trên điện thoại, không cần đăng nhập, truy cập bằng mã phiếu chỉ định |
-| Kỹ thuật viên | Dùng màn hình gọi số của phòng mình |
+| Bác sĩ | Chỉ định dịch vụ cận lâm sàng (S07) và gọi số ở phòng mình phụ trách (S04) |
 | Quản lý | Xem tình hình tải các phòng (mức Nên có) |
 | HIS (giả lập) | Cung cấp phiếu chỉ định: bệnh nhân là ai, cần làm dịch vụ nào |
 | Hệ thống bốc số (giả lập) | Hệ thống có sẵn của bệnh viện: cấp số thứ tự và gán phòng cho từng dịch vụ |
-| Script mô phỏng | Sinh bệnh nhân ảo và thao tác thay kỹ thuật viên ở các phòng không có người điều khiển |
+| Script mô phỏng | Sinh bệnh nhân ảo và thao tác thay bác sĩ ở các phòng không có người điều khiển |
 
-Phần giả lập được gọi qua một hàm duy nhất cho mỗi hệ thống (ví dụ `layPhieuChiDinh()`, `bocSo()`), để khi tích hợp thật chỉ cần thay phần bên trong. Bệnh nhân ảo và kỹ thuật viên ảo đi qua đúng các API mà người thật dùng.
+Chốt ngày 21/09/2026: **gộp kỹ thuật viên vào vai trò bác sĩ**. Ở phòng cận lâm sàng, người bấm gọi số thường chính là bác sĩ phụ trách phòng đó. Tách hai vai chỉ làm tài liệu dài thêm mà không đổi gì trong code: cả hai vốn đã đi chung một cửa đăng nhập nhân viên (F20). Còn lại ba vai trò người dùng: bệnh nhân, bác sĩ, quản lý.
+
+Phần giả lập được gọi qua một hàm duy nhất cho mỗi hệ thống (ví dụ `layPhieuChiDinh()`, `bocSo()`), để khi tích hợp thật chỉ cần thay phần bên trong. Bệnh nhân ảo và bác sĩ ảo đi qua đúng các API mà người thật dùng.
 
 ## 3. Danh sách tính năng
 
@@ -39,22 +41,22 @@ Trạng thái tính theo nhánh `main` cộng các pull request đang mở. Cậ
 | F02 | Hệ thống bốc số giả lập: cấp số và gán phòng cho từng dịch vụ | Hệ thống bốc số (giả lập) | Phải có | Hoàn thành |
 | F03 | Nhập mã phiếu, nhận số thứ tự cho mọi dịch vụ | Bệnh nhân | Phải có | Hoàn thành |
 | F04 | Trang lộ trình: số, phòng, người phía trước, thời gian chờ dự kiến từng phòng, phòng nên đi tiếp | Bệnh nhân | Phải có | Hoàn thành |
-| F05 | Giờ dự kiến hoàn tất tất cả dịch vụ | Bệnh nhân | Phải có | Hoàn thành |
+| F05 | Giờ dự kiến hoàn tất tất cả dịch vụ | Bệnh nhân | Phải có | Đang làm |
 | F06 | Ràng buộc thứ tự giữa các dịch vụ | Hệ thống | Phải có | Hoàn thành |
-| F07 | Giữ chỗ khi trùng lượt hoặc chưa đủ điều kiện thứ tự | Hệ thống, Kỹ thuật viên | Phải có | Hoàn thành |
+| F07 | Giữ chỗ khi trùng lượt hoặc chưa đủ điều kiện thứ tự | Hệ thống, Bác sĩ | Phải có | Hoàn thành |
 | F08 | Thông báo sắp đến lượt: trên trang và Web Push | Bệnh nhân | Phải có | Hoàn thành |
 | F09 | Chỉ đường bằng sơ đồ tĩnh | Bệnh nhân | Phải có | Hoàn thành |
-| F10 | Màn hình kỹ thuật viên: gọi số tiếp theo, hoàn tất, báo vắng mặt | Kỹ thuật viên | Phải có | Hoàn thành |
-| F11 | Script bệnh nhân ảo và kỹ thuật viên ảo | Script mô phỏng | Phải có | Hoàn thành |
+| F10 | Màn hình bác sĩ: gọi số tiếp theo, hoàn tất, báo vắng mặt | Bác sĩ | Phải có | Hoàn thành |
+| F11 | Script bệnh nhân ảo và bác sĩ ảo | Script mô phỏng | Phải có | Đang làm |
 | F12 | Quét QR mã phiếu bằng camera | Bệnh nhân | Nên có | Chưa làm |
 | F13 | Form bác sĩ chỉ định (thay dữ liệu mẫu cố định) | HIS (giả lập) | Nên có | Hoàn thành |
-| F14 | Dashboard quản lý: tải, thời gian chờ từng phòng, cảnh báo quá tải hoặc phòng đứng yên | Quản lý | Nên có | Đang làm |
+| F14 | Dashboard quản lý: tải, thời gian chờ từng phòng, cảnh báo quá tải hoặc phòng đứng yên | Quản lý | Nên có | Chưa làm |
 | F15 | Nhắc chuẩn bị trước khi tới lượt (nhịn tiểu, nhịn ăn...) | Bệnh nhân | Nên có | Chưa làm |
 | F16 | Thí nghiệm so sánh: bệnh nhân tự chọn thứ tự và theo lộ trình SmartWait | Script mô phỏng | Nên có | Chưa làm |
 | F17 | Màn hình TV ở sảnh hiển thị số đang gọi | Bệnh nhân | Có thì tốt | Chưa làm |
-| F18 | Ca ưu tiên chen hàng (người cao tuổi, cấp cứu) | Kỹ thuật viên | Có thì tốt | Chưa làm |
+| F18 | Ca ưu tiên chen hàng (người cao tuổi, cấp cứu) | Bác sĩ | Có thì tốt | Chưa làm |
 | F19 | Báo cáo thời gian chờ theo giờ, theo ngày | Quản lý | Có thì tốt | Chưa làm |
-| F20 | Đăng nhập nhân viên cho màn hình kỹ thuật viên, bác sĩ, mô phỏng và quản lý | Kỹ thuật viên, Bác sĩ, Quản lý | Phải có | Đang làm |
+| F20 | Đăng nhập nhân viên cho màn hình bác sĩ, mô phỏng và quản lý | Bác sĩ, Quản lý | Phải có | Hoàn thành |
 
 ## 4. User stories
 
@@ -71,7 +73,7 @@ Trạng thái tính theo nhánh `main` cộng các pull request đang mở. Cậ
 - Mỗi dịch vụ hiện: phòng, số thứ tự, số người phía trước, thời gian chờ dự kiến (phút), trạng thái (đang chờ / giữ chỗ / đang thực hiện / hoàn tất).
 - Có một dịch vụ được đánh dấu "nên đi tiếp theo".
 - Có giờ dự kiến hoàn tất tất cả dịch vụ.
-- Khi kỹ thuật viên ở bất kỳ phòng nào bấm gọi hoặc hoàn tất, trang cập nhật trong vòng 5 giây mà không cần tải lại.
+- Khi bác sĩ ở bất kỳ phòng nào bấm gọi hoặc hoàn tất, trang cập nhật trong vòng 5 giây mà không cần tải lại.
 
 **F08.** Là bệnh nhân, tôi muốn được báo khi sắp tới lượt để yên tâm rời khu chờ.
 
@@ -96,18 +98,18 @@ Trạng thái tính theo nhánh `main` cộng các pull request đang mở. Cậ
 
 - Phòng X gọi tới bệnh nhân đang thực hiện ở phòng khác, hoặc chưa đủ điều kiện thứ tự: hệ thống tự bỏ qua, phòng X gọi người kế tiếp.
 - Bệnh nhân giữ nguyên quyền ưu tiên. Khi sẵn sàng, bệnh nhân được xếp lên đầu hàng phòng X.
-- Màn hình kỹ thuật viên phòng X thấy bệnh nhân đó ở trạng thái "giữ chỗ", kèm lý do.
+- Màn hình bác sĩ phòng X thấy bệnh nhân đó ở trạng thái "giữ chỗ", kèm lý do.
 
-### Kỹ thuật viên
+### Bác sĩ
 
-**F10.** Là kỹ thuật viên, tôi muốn gọi số và ghi nhận kết quả bằng một chạm để phục vụ nhanh.
+**F10.** Là bác sĩ, tôi muốn gọi số và ghi nhận kết quả bằng một chạm để phục vụ nhanh.
 
 - Nút "Gọi tiếp": gọi người đứng đầu hàng đã sẵn sàng, bỏ qua người đang giữ chỗ.
 - Nút "Hoàn tất": kết thúc lượt hiện tại, cập nhật lộ trình của bệnh nhân.
 - Nút "Vắng mặt": áp dụng quy tắc vắng mặt (xem mục 6).
 - Màn hình hiện danh sách hàng chờ của phòng, người đang giữ chỗ và lý do.
 
-**F20.** Là kỹ thuật viên, tôi muốn màn hình gọi số chỉ mở được sau khi đăng nhập, để người ngoài không bấm loạn hàng chờ.
+**F20.** Là bác sĩ, tôi muốn màn hình gọi số chỉ mở được sau khi đăng nhập, để người ngoài không bấm loạn hàng chờ.
 
 - Chưa đăng nhập mà mở S04, S05 hoặc S06: chuyển sang màn hình đăng nhập, không gọi được API của nhân viên.
 - Đăng nhập xong: quay lại đúng màn hình vừa định mở, phiên giữ qua lần tải lại trang.
@@ -125,7 +127,7 @@ Trạng thái tính theo nhánh `main` cộng các pull request đang mở. Cậ
 **F11.** Là nhóm phát triển, chúng tôi cần bệnh nhân ảo để hàng chờ có người khi demo.
 
 - Cấu hình được tốc độ bệnh nhân đến (người/phút) và thời gian thực hiện trung bình của từng dịch vụ.
-- Bệnh nhân ảo và kỹ thuật viên ảo chỉ thao tác qua API công khai, giống người thật.
+- Bệnh nhân ảo và bác sĩ ảo chỉ thao tác qua API công khai, giống người thật.
 - Bật hoặc tắt script mà không ảnh hưởng dữ liệu của bệnh nhân thật.
 
 ## 5. Không làm

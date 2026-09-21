@@ -36,7 +36,7 @@ Không công cụ nào nhìn thấy toàn bộ hành trình của một bệnh n
 | Nhóm người dùng                              | Nỗi đau hiện tại                                                  | Điều họ cần                                                                                       |
 | -------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | Bệnh nhân                                    | Không biết đi phòng nào trước, chờ bao lâu, phòng ở đâu           | Biết đi đâu, lúc nào, chờ bao lâu để yên tâm rời khu chờ, chuẩn bị đúng và không phải làm lại     |
-| Kỹ thuật viên / nhân viên phòng cận lâm sàng | Gọi số không thấy người, bệnh nhân hỏi đường, hỏi thứ tự liên tục | Gọi số tiếp theo nhanh, biết bệnh nhân nào đang bận ở phòng khác                                  |
+| Bác sĩ phòng cận lâm sàng | Gọi số không thấy người, bệnh nhân hỏi đường, hỏi thứ tự liên tục | Gọi số tiếp theo nhanh, biết bệnh nhân nào đang bận ở phòng khác                                  |
 | Quản lý khoa / bệnh viện                     | Không thấy được phòng nào đang quá tải                            | Thấy sớm phòng quá tải hoặc gặp sự cố để điều động người kịp thời; có số liệu để xếp ca và đầu tư |
 
 
@@ -57,7 +57,7 @@ SmartWait là ứng dụng giúp bệnh nhân đi hết các dịch vụ cận l
 2. Bệnh nhân mở ứng dụng trên điện thoại, nhập hoặc quét mã phiếu chỉ định, rồi nhận số thứ tự ở tất cả các phòng liên quan.
 3. Hệ thống đề xuất phòng nên đến trước, hiển thị thời gian chờ dự kiến ở từng phòng và chỉ đường tới phòng.
 4. Khi bệnh nhân đang ở phòng này mà phòng khác gọi tới lượt, bệnh nhân được giữ chỗ và gọi lại ngay khi xong phòng hiện tại.
-5. Kỹ thuật viên gọi số và ghi nhận hoàn tất; hệ thống cập nhật lộ trình cho đến khi bệnh nhân làm xong mọi dịch vụ.
+5. Bác sĩ gọi số và ghi nhận hoàn tất; hệ thống cập nhật lộ trình cho đến khi bệnh nhân làm xong mọi dịch vụ.
 
 ```mermaid
 flowchart TD
@@ -69,7 +69,7 @@ flowchart TD
     F --> G{"Bệnh nhân đang ở phòng khác,<br/>hoặc chưa đủ điều kiện thứ tự?"}
     G -- Có --> H["Giữ chỗ, phòng X gọi người kế tiếp.<br/>Gọi lại bệnh nhân ngay khi sẵn sàng"]
     H --> F
-    G -- Không --> I["Bệnh nhân vào phòng X, kỹ thuật viên ghi nhận hoàn tất"]
+    G -- Không --> I["Bệnh nhân vào phòng X, bác sĩ ghi nhận hoàn tất"]
     I --> J{"Còn dịch vụ chưa làm?"}
     J -- Còn --> E
     J -- Hết --> K["Hoàn tất cận lâm sàng, quay lại bác sĩ"]
@@ -133,7 +133,7 @@ Thời gian dự kiến của SmartWait được tính lại theo thời gian th
 - Xếp lộ trình theo thời gian chờ + ràng buộc thứ tự
 - Dự đoán thời gian chờ, thông báo sắp đến lượt
 - Chỉ đường bằng sơ đồ tĩnh
-- Màn hình gọi số cho kỹ thuật viên
+- Màn hình gọi số cho bác sĩ
 
 ### Hướng phát triển
 
