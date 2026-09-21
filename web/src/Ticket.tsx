@@ -3,15 +3,14 @@ import { Link, useParams } from 'react-router'
 // ponytail: sơ đồ tầng là dữ liệu tĩnh nên nhúng thẳng vào bundle.
 // Đổi sang API khi bệnh viện có sơ đồ thật và sơ đồ đổi theo thời gian.
 import hospitalMap from '../../mock/hospital-map.json'
-import type { JourneySnapshot } from '../../core/types.ts'
-import { STATUS_CLASS, STATUS_LABEL, useSse } from './api.ts'
+import { STATUS_CLASS, STATUS_LABEL } from './api.ts'
+import { useJourney } from './PatientLayout.tsx'
 
 const { floorPlan } = hospitalMap
 
 export function TicketScreen() {
   const { orderCode, ticketId } = useParams()
-  const { data, failed } = useSse<JourneySnapshot>(`/api/journeys/${orderCode}/events`)
-  const back = <Link to={`/journey/${orderCode}`}>Quay lại hành trình</Link>
+  const { data, failed } = useJourney()
 
   if (failed)
     return (
@@ -27,7 +26,7 @@ export function TicketScreen() {
     return (
       <main>
         <p className="banner banner--error">Không có lượt này trong phiếu {orderCode}.</p>
-        {back}
+        <Link to={`/journey/${orderCode}`}>Quay lại hành trình</Link>
       </main>
     )
 
@@ -63,7 +62,6 @@ export function TicketScreen() {
       ) : (
         <p className="muted">Chưa có sơ đồ tầng {ticket.floor}.</p>
       )}
-      {back}
     </main>
   )
 }

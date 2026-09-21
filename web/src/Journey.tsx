@@ -1,12 +1,12 @@
 // S02 – Hành trình (F04, F05, F07, F08)
 import { Link, useParams } from 'react-router'
-import type { JourneySnapshot } from '../../core/types.ts'
-import { STATUS_CLASS, STATUS_LABEL, useSse } from './api.ts'
+import { STATUS_CLASS, STATUS_LABEL } from './api.ts'
+import { useJourney } from './PatientLayout.tsx'
 import { usePush } from './push.ts'
 
 export function JourneyScreen() {
   const { orderCode } = useParams()
-  const { data, failed } = useSse<JourneySnapshot>(`/api/journeys/${orderCode}/events`)
+  const { data, failed } = useJourney()
   const push = usePush(orderCode!)
 
   if (failed)
@@ -21,7 +21,9 @@ export function JourneyScreen() {
   return (
     <main>
       <h1>{data.patient.fullName}</h1>
-      <p className="muted">Phiếu {data.orderCode}</p>
+      <p className="muted">
+        Phiếu {data.orderCode} · <Link to="/">Đổi phiếu</Link>
+      </p>
       {data.status === 'DONE' && (
         <p className="banner banner--info">Bạn đã hoàn tất cận lâm sàng.</p>
       )}

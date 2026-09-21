@@ -3,10 +3,12 @@ import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import type { JourneySnapshot } from '../../core/types.ts'
 import { api, ApiRequestError } from './api.ts'
+import { savedOrderCode } from './PatientLayout.tsx'
 
 export function OrderCodeScreen() {
   const navigate = useNavigate()
-  const [code, setCode] = useState('')
+  // Vào từ "Đổi phiếu" thì điền sẵn mã đang xem, chỉ cần sửa vài ký tự
+  const [code, setCode] = useState(savedOrderCode() ?? '')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -30,7 +32,7 @@ export function OrderCodeScreen() {
 
   return (
     <main>
-      <h1>SmartWait</h1>
+      <h1>Tra cứu lộ trình</h1>
       <form onSubmit={submit}>
         <label htmlFor="code">Nhập mã phiếu chỉ định</label>
         <input
