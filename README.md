@@ -73,6 +73,21 @@ Thông báo đẩy cần một cặp khoá VAPID. Không có thì server tự si
 màn hình; chép hai dòng đó vào `.env` để đăng ký trên điện thoại còn dùng được sau khi
 khởi động lại. `.env` không được commit.
 
+### Thử thông báo đẩy trên điện thoại
+
+Thông báo đẩy chỉ chạy trên HTTPS. `localhost` được miễn, còn IP mạng nội bộ
+(`192.168.x.x`) thì không — mở kiểu đó trên điện thoại sẽ không đăng ký được. Thử trên bản
+Render, hoặc một đường hầm HTTPS.
+
+Trên **iPhone**, Safari chỉ cho nhận thông báo khi trang đã được thêm vào màn hình chính:
+mở trang, bấm nút Chia sẻ, chọn "Thêm vào Màn hình chính", rồi mở app từ biểu tượng vừa tạo.
+Mở thẳng trong Safari thì nút "Bật thông báo" không làm gì cả. Android và máy tính không cần
+bước này. Đăng ký thông báo gắn với từng mã phiếu, nên mỗi phiếu bật một lần.
+
+Đăng ký chỉ nằm trong bộ nhớ máy chủ: khởi động lại là mất, bệnh nhân phải mở lại trang một
+lần để đăng ký lại (trang tự làm, không phải bấm gì). Bản trên Render ngủ sau 15 phút nên cứ
+coi như mỗi buổi demo phải mở lại trang một lượt.
+
 Bản trên Render dùng gói miễn phí nên **ngủ sau khoảng 15 phút không có truy cập**, lần mở đầu tiên sau đó sẽ chờ khoảng nửa phút. Mở trước vài phút khi cần demo.
 
 ## Màn hình
@@ -82,6 +97,7 @@ Bản trên Render dùng gói miễn phí nên **ngủ sau khoảng 15 phút kh�
 | `/` | Nhập mã phiếu (S01) | Bệnh nhân |
 | `/journey/:orderCode` | Hành trình: các lượt, thời gian chờ, lượt nên đi tiếp (S02) | Bệnh nhân |
 | `/journey/:orderCode/:ticketId` | Chi tiết lượt, sơ đồ tầng và chỉ đường (S03) | Bệnh nhân |
+| `/doctor` | Form bác sĩ chỉ định, cấp mã phiếu mới (S07) | Bác sĩ, cần đăng nhập |
 | `/room` | Chọn phòng | Kỹ thuật viên |
 | `/room/:roomCode` | Gọi số của phòng (S04) | Kỹ thuật viên |
 

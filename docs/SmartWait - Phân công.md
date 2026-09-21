@@ -25,7 +25,7 @@
 | | T08 | Web Push phía server (F08): khoá VAPID, lưu đăng ký, gửi theo R8 | `server/` | | Điện thoại thật nhận được thông báo khi lượt sắp tới |
 | | T09 | F20: đăng nhập nhân viên cho S04, S05, S06 và màn hình S11 | `server/`, `web/` | | Không đăng nhập thì không gọi được API lẫn luồng SSE của nhân viên |
 | **Phong** | T10 | S02 hoàn chỉnh: giờ dự kiến hoàn tất, lý do bị chặn, trạng thái giữ chỗ | `web/` | T04, T06 | Ba thông tin trên hiện đúng trên điện thoại |
-| | T11 | Service worker, xin quyền, nhận và bấm thông báo (F08 phía trình duyệt) | `web/` | T08 | Khoá màn hình vẫn nhận thông báo; bấm vào mở đúng S03 |
+| | T11 | Service worker, xin quyền, nhận và bấm thông báo (F08 phía trình duyệt). **Kiên làm thay** | `web/` | T08 | Khoá màn hình vẫn nhận thông báo; bấm vào mở đúng S03 |
 | | T12 | S03: chi tiết lượt, sơ đồ tầng SVG, hướng dẫn bằng chữ (F09) | `web/` | | Mỗi phòng có sơ đồ đánh dấu vị trí, vẽ từ `mock/hospital-map.json` |
 | **Nhân** | T13 | Script bệnh nhân ảo và kỹ thuật viên ảo (F11) | `server/` | | Bật lên thì mọi phòng có hàng chờ tự chạy, chỉ gọi qua API công khai |
 | | T14 | S05: bật/tắt mô phỏng, chỉnh tốc độ, danh sách mã phiếu mẫu | `web/` | T13 | Bật và tắt được khi demo, tắt là dừng hẳn |
