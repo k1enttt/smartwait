@@ -2,8 +2,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import type { RoomQueueSnapshot, RoomSummary } from '../../core/types.ts'
-import { api, ApiRequestError, useSse } from './api.ts'
-import { logout, useStaffToken } from './auth.ts'
+import { api, ApiRequestError, store, useSse } from './api.ts'
+import { useStaffToken } from './auth.ts'
+import { ROOM_KEY } from './StaffLayout.tsx'
 
 export function RoomPicker() {
   const [rooms, setRooms] = useState<RoomSummary[]>([])
@@ -31,6 +32,12 @@ export function RoomScreen() {
   const { roomCode } = useParams()
   const token = useStaffToken()
   const { data, failed } = useSse<RoomQueueSnapshot>(`/api/rooms/${roomCode}/events`, token)
+
+  // Nhớ phòng để nút "Gọi số" trên thanh điều hướng quay lại đúng đây; phòng không còn thì quên
+  useEffect(() => {
+    if (data) store(ROOM_KEY, data.roomCode)
+    else if (failed) store(ROOM_KEY, null)
+  }, [data, failed])
   const [error, setError] = useState('')
 
   // Không cần dùng response: luồng SSE sẽ đẩy dữ liệu mới về
@@ -60,11 +67,7 @@ export function RoomScreen() {
       <h1>{data.roomName}</h1>
       <p className="muted">
         Tầng {data.floor} · khoảng {data.avgMinutes} phút mỗi lượt ·{' '}
-        <Link to="/room">Đổi phòng</Link> ·{' '}
-        {/* Đăng xuất xong RequireStaff tự đá về S11, không cần tự điều hướng */}
-        <button className="link" onClick={() => void logout()}>
-          Đăng xuất
-        </button>
+        <Link to="/room">Đổi phòng</Link>
       </p>
       <div className="card">
         <h2 style={{ marginTop: 0 }}>Đang phục vụ</h2>

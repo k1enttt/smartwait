@@ -8,17 +8,14 @@ import { TicketScreen } from './Ticket.tsx'
 import { PatientLayout } from './PatientLayout.tsx'
 
 // Màn hình nhân viên kéo theo Firebase Auth. Tải riêng để bệnh nhân không phải tải (F20, S04, S07, S11).
+const StaffLayout = lazy(() =>
+  import('./StaffLayout.tsx').then((m) => ({ default: m.StaffLayout })),
+)
 const DoctorScreen = lazy(() => import('./Doctor.tsx').then((m) => ({ default: m.DoctorScreen })))
 const RoomPicker = lazy(() => import('./Room.tsx').then((m) => ({ default: m.RoomPicker })))
 const RoomScreen = lazy(() => import('./Room.tsx').then((m) => ({ default: m.RoomScreen })))
 const LoginScreen = lazy(() => import('./Login.tsx').then((m) => ({ default: m.LoginScreen })))
 const RequireStaff = lazy(() => import('./Login.tsx').then((m) => ({ default: m.RequireStaff })))
-
-const staff = (children: React.ReactNode) => (
-  <Suspense fallback={<main className="muted">Đang tải...</main>}>
-    <RequireStaff>{children}</RequireStaff>
-  </Suspense>
-)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -29,7 +26,19 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/journey/:orderCode" element={<JourneyScreen />} />
           <Route path="/journey/:orderCode/:ticketId" element={<TicketScreen />} />
         </Route>
-        <Route path="/doctor" element={staff(<DoctorScreen />)} />
+        <Route
+          element={
+            <Suspense fallback={<main className="muted">Đang tải...</main>}>
+              <RequireStaff>
+                <StaffLayout />
+              </RequireStaff>
+            </Suspense>
+          }
+        >
+          <Route path="/doctor" element={<DoctorScreen />} />
+          <Route path="/room" element={<RoomPicker />} />
+          <Route path="/room/:roomCode" element={<RoomScreen />} />
+        </Route>
         <Route
           path="/login"
           element={
@@ -38,8 +47,6 @@ createRoot(document.getElementById('root')!).render(
             </Suspense>
           }
         />
-        <Route path="/room" element={staff(<RoomPicker />)} />
-        <Route path="/room/:roomCode" element={staff(<RoomScreen />)} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,
