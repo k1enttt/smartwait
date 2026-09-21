@@ -33,6 +33,25 @@ export async function api<T>(
   return res.json() as Promise<T>
 }
 
+/** Giá trị lưu trên máy này. Trình duyệt chặn lưu (ví dụ chế độ ẩn danh) thì coi như chưa có. */
+export function stored(key: string) {
+  try {
+    return localStorage.getItem(key)
+  } catch {
+    return null
+  }
+}
+
+/** Lưu, hoặc xoá khi `value` là null. Không lưu được thì thôi: chỉ mất phần "nhớ lần trước". */
+export function store(key: string, value: string | null) {
+  try {
+    if (value) localStorage.setItem(key, value)
+    else localStorage.removeItem(key)
+  } catch {
+    // Chế độ ẩn danh chặn lưu
+  }
+}
+
 /**
  * Mở luồng SSE, trả về dữ liệu mới nhất.
  * `failed`: server từ chối luồng (ví dụ mã không tồn tại). Rớt mạng thì EventSource tự kết nối lại.

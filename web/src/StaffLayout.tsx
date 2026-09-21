@@ -3,34 +3,17 @@
 // nằm sát các nút "Gọi tiếp", "Hoàn tất", "Vắng mặt" của S04, dễ bấm nhầm.
 import { Suspense } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { stored } from './api.ts'
 import { logout } from './auth.ts'
 
-const ROOM_KEY = 'smartwait.roomCode'
-
-/** Phòng mở gần nhất trên máy này. Mỗi máy tính bảng đặt cố định ở một phòng. */
-function savedRoomCode() {
-  try {
-    return localStorage.getItem(ROOM_KEY)
-  } catch {
-    return null
-  }
-}
-
-/** Gọi khi mở được phòng (lưu) hoặc phòng không còn (xoá). Không lưu được thì "Gọi số" về màn chọn phòng. */
-export function saveRoomCode(code: string | null) {
-  try {
-    if (code) localStorage.setItem(ROOM_KEY, code)
-    else localStorage.removeItem(ROOM_KEY)
-  } catch {
-    // Chế độ ẩn danh chặn lưu: không ảnh hưởng gì khác
-  }
-}
+/** Phòng mở gần nhất trên máy này, vì mỗi máy tính bảng đặt cố định ở một phòng. */
+export const ROOM_KEY = 'smartwait.roomCode'
 
 export function StaffLayout() {
   const { pathname } = useLocation()
   // Đang ở một phòng thì dùng luôn phòng đó: RoomScreen lưu sau khi tải xong, lúc ấy thanh này đã vẽ rồi
-  const roomCode = /^\/room\/([^/]+)/.exec(pathname)?.[1] ?? savedRoomCode()
-  const onRoom = pathname === '/room' || pathname.startsWith('/room/')
+  const roomCode = /^\/room\/([^/]+)/.exec(pathname)?.[1] ?? stored(ROOM_KEY)
+  const onRoom = pathname.startsWith('/room')
 
   return (
     <>

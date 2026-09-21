@@ -2,13 +2,13 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import type { JourneySnapshot } from '../../core/types.ts'
-import { api, ApiRequestError } from './api.ts'
-import { savedOrderCode } from './PatientLayout.tsx'
+import { api, ApiRequestError, stored } from './api.ts'
+import { ORDER_KEY } from './PatientLayout.tsx'
 
 export function OrderCodeScreen() {
   const navigate = useNavigate()
   // Vào từ "Đổi phiếu" thì điền sẵn mã đang xem, chỉ cần sửa vài ký tự
-  const [code, setCode] = useState(savedOrderCode() ?? '')
+  const [code, setCode] = useState(stored(ORDER_KEY) ?? '')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 

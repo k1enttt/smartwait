@@ -2,9 +2,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import type { RoomQueueSnapshot, RoomSummary } from '../../core/types.ts'
-import { api, ApiRequestError, useSse } from './api.ts'
+import { api, ApiRequestError, store, useSse } from './api.ts'
 import { useStaffToken } from './auth.ts'
-import { saveRoomCode } from './StaffLayout.tsx'
+import { ROOM_KEY } from './StaffLayout.tsx'
 
 export function RoomPicker() {
   const [rooms, setRooms] = useState<RoomSummary[]>([])
@@ -35,8 +35,8 @@ export function RoomScreen() {
 
   // Nhớ phòng để nút "Gọi số" trên thanh điều hướng quay lại đúng đây; phòng không còn thì quên
   useEffect(() => {
-    if (data) saveRoomCode(data.roomCode)
-    else if (failed) saveRoomCode(null)
+    if (data) store(ROOM_KEY, data.roomCode)
+    else if (failed) store(ROOM_KEY, null)
   }, [data, failed])
   const [error, setError] = useState('')
 

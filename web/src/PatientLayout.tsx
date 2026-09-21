@@ -4,27 +4,10 @@
 import { useEffect } from 'react'
 import { NavLink, Outlet, useOutletContext, useParams } from 'react-router'
 import type { JourneySnapshot } from '../../core/types.ts'
-import { useSse } from './api.ts'
+import { store, stored, useSse } from './api.ts'
 
-const ORDER_KEY = 'smartwait.orderCode'
-
-/** Mã phiếu xem gần nhất trên máy này. Trình duyệt chặn lưu (ví dụ chế độ ẩn danh) thì coi như chưa nhập. */
-export function savedOrderCode() {
-  try {
-    return localStorage.getItem(ORDER_KEY)
-  } catch {
-    return null
-  }
-}
-
-function saveOrderCode(code: string | null) {
-  try {
-    if (code) localStorage.setItem(ORDER_KEY, code)
-    else localStorage.removeItem(ORDER_KEY)
-  } catch {
-    // Không lưu được thì nút "Hành trình" dẫn về S01, không ảnh hưởng gì khác
-  }
-}
+/** Mã phiếu xem gần nhất trên máy này. Không lưu được thì nút "Hành trình" dẫn về S01. */
+export const ORDER_KEY = 'smartwait.orderCode'
 
 type Journey = { data: JourneySnapshot | null; failed: boolean }
 
@@ -34,7 +17,7 @@ export const useJourney = () => useOutletContext<Journey>()
 export function PatientLayout() {
   const params = useParams()
   // Ở S01 vẫn mở luồng của phiếu đã lưu, để nút "Đi tiếp" biết lượt nào
-  const orderCode = params.orderCode ?? savedOrderCode()
+  const orderCode = params.orderCode ?? stored(ORDER_KEY)
   const sse = useSse<JourneySnapshot>(orderCode ? `/api/journeys/${orderCode}/events` : null)
   // Vừa đổi phiếu thì luồng cũ còn giữ dữ liệu một lượt render, đừng để S02 vẽ nhầm người
   const data = sse.data?.orderCode === orderCode ? sse.data : null
@@ -43,8 +26,8 @@ export function PatientLayout() {
   // Lưu khi phiếu mở được, kể cả khi vào thẳng bằng link từ thông báo đẩy.
   // Phiếu đã lưu không còn trên server (khởi động lại, reset) thì xoá, lần sau về S01.
   useEffect(() => {
-    if (data) saveOrderCode(data.orderCode)
-    else if (journey.failed && savedOrderCode() === orderCode) saveOrderCode(null)
+    if (data) store(ORDER_KEY, data.orderCode)
+    else if (journey.failed && stored(ORDER_KEY) === orderCode) store(ORDER_KEY, null)
   }, [data, journey.failed, orderCode])
 
   const journeyTo = orderCode && !journey.failed ? `/journey/${orderCode}` : '/'
