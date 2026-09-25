@@ -21,6 +21,15 @@
 | 7b | [Phân công](SmartWait%20-%20Phân%20công.md) | Ai làm gì, bảng việc T01–T15 theo người, thứ tự làm, quy tắc tránh giẫm chân. Đối chiếu với Phạm vi MVP và Cây tính năng | Cả nhóm |
 | 8 | [Đối chiếu thể lệ](SmartWait%20-%20Đối%20chiếu%20thể%20lệ.md) | Thể lệ RE:ACT (hạn nộp 23:59 ngày 22/09/2026), đối chiếu 6 tiêu chí lựa chọn, những gì còn thiếu, kế hoạch thử nghiệm Living Lab | Cả nhóm |
 
+### Hồ sơ đăng ký RE:ACT
+
+Các mục nộp vào form đăng ký, trong thư mục [Hồ sơ đăng ký](Hồ%20sơ%20đăng%20ký).
+
+| Tài liệu | Nội dung |
+|---|---|
+| [Giải pháp công nghệ](Hồ%20sơ%20đăng%20ký/Giải%20pháp%20công%20nghệ.md) | Ba ô của form: xác định vấn đề, mô tả giải pháp, kết quả kỳ vọng và cách đo |
+| [Động lực và nhu cầu](Hồ%20sơ%20đăng%20ký/Động%20lực%20và%20nhu%20cầu.md) | Hai ô của form: động lực tham gia RE:ACT, thách thức của giải pháp |
+
 Người mới vào dự án: đọc 1, 2, 7, 8 trước, sau đó đọc tài liệu theo mảng mình phụ trách.
 
 ## Mã tham chiếu
