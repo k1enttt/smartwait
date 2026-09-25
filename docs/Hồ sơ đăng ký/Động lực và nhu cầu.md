@@ -28,9 +28,9 @@ Mục tiêu sau cùng: người bệnh, nhất là người cao tuổi và ngư�
 
 > *Khoảng 250 từ. Giải pháp đã gặp phải những thách thức gì trong quá trình xây dựng và triển khai?*
 
-- **Không có hệ thống thật để kết nối.** Nhóm không được truy cập phần mềm quản lý bệnh viện và hệ thống bốc số, nên giả lập cả hai. SmartWait nối với hệ thống thật qua đúng hai điểm, và vẫn chạy độc lập được nếu bệnh viện chưa sẵn sàng tích hợp.
-- **Kiến thức y khoa còn là giả định.** Thứ tự bắt buộc giữa các dịch vụ và thời gian thực hiện từng dịch vụ hiện do nhóm tự đặt, chưa có bác sĩ xác nhận.
-- **Người cần nhất lại khó dùng công nghệ nhất.** Người cao tuổi và người từ tỉnh xa ít quen dùng điện thoại thông minh. Nhóm chọn không bắt cài ứng dụng hay tạo tài khoản, cho người nhà theo dõi hộ, và dự kiến thêm màn hình TV ở sảnh.
-- **Chưa kiểm chứng với người dùng thật.** Ngoài trải nghiệm của các thành viên, nhóm chưa có bệnh viện đối tác và chưa khảo sát bệnh nhân, nhân viên y tế.
-- **Nguồn lực hạn chế.** Kinh phí của nhóm có hạn, nguyên mẫu chạy trên máy chủ miễn phí, chưa lưu dữ liệu lâu dài, và nhóm chưa đủ điều kiện mua thiết bị thử nghiệm (máy tính bảng, màn hình TV ở sảnh) hay trang trải chi phí đi lại để khảo sát tại bệnh viện. Nhóm bốn người dựng nguyên mẫu trong thời gian ngắn.
+- Nhóm không được truy cập phần mềm quản lý bệnh viện và hệ thống bốc số, nên giả lập cả hai. SmartWait nối với hệ thống thật qua đúng hai điểm, và vẫn chạy độc lập được nếu bệnh viện chưa sẵn sàng tích hợp.
+- Thứ tự bắt buộc giữa các dịch vụ và thời gian thực hiện từng dịch vụ hiện do nhóm tự đặt, chưa có bác sĩ xác nhận.
+- Người cao tuổi và người từ tỉnh xa ít quen dùng điện thoại thông minh. Nhóm chọn không bắt cài ứng dụng hay tạo tài khoản, cho người nhà theo dõi hộ, và dự kiến thêm màn hình TV ở sảnh.
+- Ngoài trải nghiệm của các thành viên, nhóm chưa có bệnh viện đối tác và chưa khảo sát bệnh nhân, nhân viên y tế.
+- Kinh phí của nhóm có hạn, nguyên mẫu chạy trên máy chủ miễn phí, chưa lưu dữ liệu lâu dài, và nhóm chưa đủ điều kiện mua thiết bị thử nghiệm. Nhóm bốn người dựng nguyên mẫu trong thời gian ngắn.
 
